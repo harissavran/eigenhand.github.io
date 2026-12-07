@@ -75,3 +75,23 @@ details p{margin-top:10px;color:var(--muted);font-size:16px}
 footer{background:var(--green-d);color:#C7D6CE;font-size:14px;margin-top:10px}
 footer .row{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:30px 24px}
 footer a{color:#fff}
+
+/* Suchauftrag (Käufer) */
+.sa-form{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 24px}
+.sa-form fieldset{border:0;padding:0;margin:18px 0 0}
+.sa-form legend{font-weight:700;margin-bottom:8px}
+.sa-form label{display:block;font-size:15px;font-weight:600;color:var(--ink);margin-top:14px}
+.sa-in{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-weight:400;background:#fff;color:var(--ink)}
+.sa-in:focus{outline:2px solid var(--mint);border-color:var(--green)}
+.sa-row{display:flex;gap:18px;flex-wrap:wrap}
+.sa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 14px}
+.sa-two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:600px){.sa-two{grid-template-columns:1fr}}
+.sa-form label.sa-chk{display:flex;align-items:flex-start;gap:9px;font-weight:500;margin-top:8px;cursor:pointer}
+.sa-chk input{margin-top:5px;accent-color:var(--green);width:17px;height:17px;flex:0 0 auto}
+.sa-form label.sa-ok{font-size:14px;color:var(--muted);margin-top:18px}
+.sa-form .btn{margin-top:20px;width:100%}
+.sa-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.sa-msg{margin-top:14px;font-weight:600;color:var(--muted)}
+.sa-msg.err{color:var(--warn)}
+.sa-msg.ok{background:var(--mint-bg);color:var(--green-d);border-radius:12px;padding:16px 18px}
