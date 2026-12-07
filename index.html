@@ -1130,7 +1130,13 @@ function sbMail(fields, subject){
   }).then(function(r){ if(!r.ok) throw new Error("send"); return "mail"; });
 }
 
+/* Herkunft merken, z. B. ?ref=flyer vom QR-Code auf dem Flyer */
+(function(){ try { var r = new URLSearchParams(location.search).get("ref"); if(r) sessionStorage.setItem("eh_ref", r.slice(0,40)); } catch(e){} })();
+function leadRef(){ try { return sessionStorage.getItem("eh_ref") || ""; } catch(e){ return ""; } }
+
 function sendLead(fields, subject){
+  var ref = leadRef();
+  if(ref){ fields.bemerkungen = (fields.bemerkungen ? fields.bemerkungen + " | " : "") + "Quelle: " + ref; subject = subject + " (" + ref + ")"; }
   /* Honeypot: Menschen sehen dieses Feld nicht. Ist es ausgefüllt, war es ein Bot. Wir tun so, als ob es geklappt hätte, und senden nichts. */
   if(fields.hp_field){ return Promise.resolve("sent"); }
   delete fields.hp_field;
