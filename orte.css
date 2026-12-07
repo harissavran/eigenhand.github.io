@@ -95,3 +95,4 @@ footer a{color:#fff}
 .sa-msg{margin-top:14px;font-weight:600;color:var(--muted)}
 .sa-msg.err{color:var(--warn)}
 .sa-msg.ok{background:var(--mint-bg);color:var(--green-d);border-radius:12px;padding:16px 18px}
+.sa-bez{font-size:13px;font-weight:700;color:var(--muted2);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 2px}

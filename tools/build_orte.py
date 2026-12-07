@@ -27,6 +27,12 @@ def esc(t):
              .replace(">", "&gt;").replace('"', "&quot;"))
 
 
+def nachbarn_von(o, alle, n=6):
+    gleich = [x for x in alle if x["slug"] != o["slug"] and x["bezirk"] == o["bezirk"]]
+    andere = [x for x in alle if x["slug"] != o["slug"] and x["bezirk"] != o["bezirk"]]
+    return (gleich + andere)[:n]
+
+
 def seite(o, alle):
     name, slug = o["name"], o["slug"]
     flaeche = o["beispiel_flaeche"]
@@ -44,7 +50,7 @@ def seite(o, alle):
               f"kostenlose Wertberechnung.")
     url = f"{BASE}/immobilie-verkaufen-{slug}.html"
 
-    nachbarn = [x for x in alle if x["slug"] != slug][:5]
+    nachbarn = nachbarn_von(o, alle)
     nachbar_links = " · ".join(
         f'<a href="immobilie-verkaufen-{n["slug"]}.html">{esc(n["name"])}</a>' for n in nachbarn)
 
@@ -302,10 +308,14 @@ def ld_crumb(teile):
 
 
 def sa_form(orte, sel=None):
-    boxes = "\n".join(
-        f'          <label class="sa-chk"><input type="checkbox" name="gemeinden" value="{esc(o["name"])}" '
-        f'data-slug="{o["slug"]}"{" checked" if o["slug"] == sel else ""}> {esc(o["name"])}</label>'
-        for o in orte)
+    teile = []
+    for bez in sorted({o["bezirk"] for o in orte}):
+        boxes_b = "\n".join(
+            f'          <label class="sa-chk"><input type="checkbox" name="gemeinden" value="{esc(o["name"])}" '
+            f'data-slug="{o["slug"]}"{" checked" if o["slug"] == sel else ""}> {esc(o["name"])}</label>'
+            for o in sorted([x for x in orte if x["bezirk"] == bez], key=lambda x: x["name"]))
+        teile.append(f'        <p class="sa-bez">Bezirk {esc(bez)}</p>\n        <div class="sa-grid">\n{boxes_b}\n        </div>')
+    boxes = "\n".join(teile)
     return f"""  <form class="sa-form" id="suchauftrag" novalidate>
     <h2>Ihr Suchauftrag</h2>
     <p class="body">Kostenlos und unverbindlich. Wir melden uns, sobald wir ein passendes Objekt
@@ -319,9 +329,8 @@ def sa_form(orte, sel=None):
         </div>
       </fieldset>
       <fieldset><legend>Wo?</legend>
-        <div class="sa-grid">
+        <label class="sa-chk"><input type="checkbox" name="gemeinden" value="Ganzer Kanton Zürich" data-slug="kanton"> Ganzer Kanton Zürich</label>
 {boxes}
-        </div>
         <input class="sa-in" type="text" name="weitere" placeholder="Weitere Gemeinden (optional)">
       </fieldset>
       <div class="sa-two">
@@ -384,7 +393,7 @@ def kaeufer_seite(o, alle):
          "verkaufen. Sie können den Suchauftrag jederzeit per E-Mail löschen lassen."),
     ]
     faq_html = "\n".join(f'    <details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq)
-    nachbarn = [x for x in alle if x["slug"] != slug][:5]
+    nachbarn = nachbarn_von(o, alle)
     links = " · ".join(f'<a href="immobilie-kaufen-{n["slug"]}.html">{esc(n["name"])}</a>' for n in nachbarn)
     return kopf(titel, beschr, url, f"Wohneigentum kaufen in {name}",
                 [ld_faq(faq), ld_crumb([("Startseite", BASE + "/"), ("Kaufen", BASE + "/kaufen.html"),
@@ -452,12 +461,12 @@ def kaeufer_seite(o, alle):
 
 def kaufen_seite(orte):
     url = f"{BASE}/kaufen.html"
-    titel = "Immobilie kaufen im Zürcher Unterland – Suchauftrag | Eigenhand"
-    beschr = ("Wohnung oder Haus kaufen in Kloten, Bülach, Opfikon und Umgebung: Hinterlegen Sie "
+    titel = "Immobilie kaufen im Zürcher Unterland und Glattal – Suchauftrag | Eigenhand"
+    beschr = ("Wohnung oder Haus kaufen in Kloten, Bülach, Dübendorf, Regensdorf und Umgebung: Hinterlegen Sie "
               "kostenlos einen Suchauftrag und erfahren Sie zuerst von passenden Objekten.")
     faq = [
         ("Was bringt mir ein Suchauftrag bei Eigenhand?",
-         "Eigenhand verkauft Wohnungen und Häuser für Eigentümer im Zürcher Unterland. Passt ein "
+         "Eigenhand verkauft Wohnungen und Häuser für Eigentümer im Zürcher Unterland und Glattal. Passt ein "
          "Objekt zu Ihrem Suchauftrag, informieren wir Sie direkt, oft noch bevor es auf den "
          "Portalen erscheint."),
         ("Was kostet der Suchauftrag?",
@@ -473,7 +482,7 @@ def kaufen_seite(orte):
 <div class="wrap">
   <p class="crumb"><a href="/">Eigenhand</a> › Kaufen</p>
   <div class="top">
-    <h1>Wohnung oder Haus kaufen im Zürcher Unterland</h1>
+    <h1>Wohnung oder Haus kaufen im Zürcher Unterland und Glattal</h1>
     <p class="lead">Hinterlegen Sie Ihren Suchauftrag. Passt ein Objekt, das wir verkaufen,
       melden wir uns bei Ihnen, oft noch bevor es auf den Portalen erscheint.</p>
     <div class="cta"><a href="#suchauftrag" class="btn">Suchauftrag hinterlegen</a></div>
