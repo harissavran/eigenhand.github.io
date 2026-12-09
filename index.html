@@ -303,11 +303,18 @@ table.who td.c{text-align:center;white-space:nowrap}
 @media(max-width:860px){.grid3{grid-template-columns:1fr}}
 
 /* About */
-.about{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:start;max-width:860px;margin:0 auto}
-.avatar{width:104px;height:104px;border-radius:50%;background:var(--green-d);color:var(--mint);display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800;letter-spacing:-.02em;overflow:hidden;flex:0 0 auto}
-.avatar img.photo{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;pointer-events:none;user-select:none;-webkit-user-select:none}
-.about p{color:var(--muted);font-size:17px;margin-top:12px}
-.about .sig{margin-top:18px;font-weight:700;color:var(--ink)}
+.about{max-width:720px;margin:0 auto}
+.about .h2{margin-top:6px}
+.about .hello{font-size:22px;line-height:1.45;font-weight:600;color:var(--ink);margin-top:22px}
+.about p{color:var(--muted);font-size:17px;margin-top:14px}
+.about .insight{margin:26px 0 8px;padding:22px 24px;background:var(--mint-bg);border-left:4px solid var(--green);border-radius:0 14px 14px 0}
+.about .insight b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin-bottom:6px}
+.about .insight p{margin:0;color:var(--ink);font-size:18px;line-height:1.5}
+.about .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.about .fact{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.about .fact b{display:block;font-size:16px;color:var(--ink)}
+.about .fact span{display:block;font-size:14px;color:var(--muted2);margin-top:2px}
+.about .sig{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-weight:700;color:var(--ink);font-size:18px}
 .about .sig span{display:block;font-weight:500;color:var(--muted2);font-size:14px}
 
 /* Guides */
@@ -431,8 +438,8 @@ footer a{color:#fff}
   .grid2{grid-template-columns:1fr}
   .cmp{grid-template-columns:1fr}
   .contact{grid-template-columns:1fr}
-  .about{grid-template-columns:1fr;text-align:left;gap:20px}
-  .avatar{width:76px;height:76px;font-size:28px}
+  .about .facts{grid-template-columns:1fr}
+  .about .hello{font-size:20px}
   .guarantee{flex-direction:column;gap:10px}
   .pricemail{flex-direction:column;align-items:flex-start;gap:14px}
   .pricemail .btn{width:100%;text-align:center}
@@ -815,18 +822,20 @@ footer a{color:#fff}
 <section id="ueber-uns">
   <div class="wrap">
     <div class="about">
-      <div class="avatar">
-        <img class="photo" src="img/haris.jpg" alt="Haris Savran, Gründer von Eigenhand" width="560" height="560">
+      <div class="eyebrow">Ihr Ansprechpartner</div>
+      <h2 class="h2">Eine Person, die Ihr Zuhause kennt. Kein Callcenter.</h2>
+      <p class="hello">Grüezi, ich bin Haris Savran aus Kloten. Als Immobilienvermittler habe ich Verkäufe vom ersten Preis bis zum Notartermin betreut.</p>
+      <div class="insight">
+        <b>Was ich dabei gelernt habe</b>
+        <p>Eine Wohnung für CHF 800'000 macht fast gleich viel Arbeit wie ein Haus für CHF 2 Millionen. Die Provision ist aber mehr als doppelt so hoch.</p>
       </div>
-      <div>
-        <div class="eyebrow">Ihr Ansprechpartner</div>
-        <h2 class="h2">Eine Person, die Ihr Zuhause kennt. Kein Callcenter.</h2>
-        <p>Grüezi, ich bin Haris Savran aus Kloten.</p>
-        <p>Als Immobilienvermittler habe ich Verkäufe vom ersten Preis bis zum Notartermin betreut. Dabei habe ich gesehen: Eine Wohnung für CHF 800'000 macht fast gleich viel Arbeit wie ein Haus für CHF 2 Millionen – die Provision ist aber mehr als doppelt so hoch.</p>
-        <p>Deshalb Eigenhand: dieselbe Arbeit, ein fester Preis, und die Entscheidungen bleiben bei Ihnen. Ich baue dieses Geschäft neu auf – darum lege ich mich für jeden Verkauf ins Zeug, denn mein Name hängt daran.</p>
-        <p>Jede Anfrage landet direkt bei mir. Vom ersten Mail bis zum Notartermin haben Sie dieselbe Ansprechperson.</p>
-        <div class="sig">Haris Savran<span>Gründer von Eigenhand · Kloten</span></div>
+      <p>Deshalb gibt es Eigenhand: dieselbe Arbeit, ein fester Preis, und die Entscheidungen bleiben bei Ihnen. Ich baue dieses Geschäft neu auf. Darum lege ich mich für jeden Verkauf ins Zeug, denn mein Name hängt daran.</p>
+      <div class="facts">
+        <div class="fact"><b>Eine Ansprechperson</b><span>Vom ersten Mail bis zum Notartermin</span></div>
+        <div class="fact"><b>Antwort innert 24 Stunden</b><span>Montag bis Samstag</span></div>
+        <div class="fact"><b>Aus Kloten</b><span>Für den ganzen Kanton Zürich</span></div>
       </div>
+      <div class="sig">Haris Savran<span>Gründer von Eigenhand · <a href="tel:+41787528177">078 752 81 77</a></span></div>
     </div>
   </div>
 </section>
