@@ -2344,9 +2344,9 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
   function abPkg(k){
     var P={
       selbst:{ name:"Selbst verkaufen", preis:"CHF 1'290 einmalig", invDesc:"Paket «Selbst verkaufen» – Verkauf zum Festpreis", invAmt:1290, split:false,
-        incl:["Preisschätzung mit Vergleichsobjekten","Professionelle Fotos","Exposé, Verkaufsdossier und eigene Objekt-Website","Inserat auf Homegate, ImmoScout24 und weiteren Portalen, bis verkauft ist, ohne Verlängerungsgebühren","Checklisten und Vorlagen für Besichtigung, Käuferprüfung und Notar","Persönliche Hilfe per Telefon und WhatsApp"] },
+        incl:["Preisschätzung mit Vergleichsobjekten","Fotos nach unserer Foto-Anleitung, professionell bearbeitet (wenn nötig kommen wir vorbei)","Exposé, Verkaufsdossier und eigene Objekt-Website","Inserat auf Homegate, ImmoScout24 und weiteren Portalen, bis verkauft ist, ohne Verlängerungsgebühren","Checklisten und Vorlagen für Besichtigung, Käuferprüfung und Notar","Persönliche Hilfe per Telefon und WhatsApp"] },
       begleitet:{ name:"Begleitet", preis:"CHF 5'400 (CHF 900 bei Start, CHF 4'500 erst bei Beurkundung)", invDesc:"Paket «Begleitet» – Anzahlung bei Start", invAmt:900, split:true,
-        incl:["Alles aus «Selbst verkaufen»","Wir beantworten alle Anfragen und führen die Besichtigungen durch, so viele wie nötig","Prüfung der Käufer inklusive Finanzierungsnachweis","Wir verhandeln den Preis in Ihrem Auftrag, die Zusage geben Sie","Unterlagen und Koordination bis zum Notartermin"] },
+        incl:["Alles aus «Selbst verkaufen»","Professionelle Fotos vor Ort","Wir beantworten alle Anfragen und führen die Besichtigungen durch, so viele wie nötig","Prüfung der Käufer inklusive Finanzierungsnachweis","Wir verhandeln den Preis in Ihrem Auftrag, die Zusage geben Sie","Unterlagen und Koordination bis zum Notartermin"] },
       bewertung:{ name:"Nur Bewertung", preis:"CHF 290", invDesc:"Immobilienbewertung", invAmt:290, split:false,
         incl:["Schriftliche Preiseinschätzung mit Vergleichsobjekten","Anrechenbar, falls Sie danach ein Paket buchen"] }
     };
@@ -2490,8 +2490,8 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
                      : "Du musst dich um nichts kümmern: Wir führen die Besichtigungen durch, prüfen die Käufer und verhandeln für dich. CHF 900 bei Start, CHF 4'500 erst, wenn der Verkauf beim Notar beurkundet ist.",
       pro: sie ? "Sie zeigen die Immobilie selbst, haben aber Profi-Fotos, eine detaillierte Marktanalyse und mich als Berater bei Angeboten und Verhandlung an Ihrer Seite."
                : "Du zeigst die Immobilie selbst, hast aber Profi-Fotos, eine detaillierte Marktanalyse und mich als Berater bei Angeboten und Verhandlung an deiner Seite.",
-      selbst: sie ? "Sie übernehmen Anfragen, Besichtigungen und Verhandlung selbst und sparen am meisten. Preisschätzung, Profi-Fotos, Exposé und das Inserat bis zum Verkauf kommen von uns."
-                  : "Du übernimmst Anfragen, Besichtigungen und Verhandlung selbst und sparst am meisten. Preisschätzung, Profi-Fotos, Exposé und das Inserat bis zum Verkauf kommen von uns."
+      selbst: sie ? "Sie übernehmen Anfragen, Besichtigungen und Verhandlung selbst und sparen am meisten. Preisschätzung, Bildbearbeitung, Exposé und das Inserat bis zum Verkauf kommen von uns."
+                  : "Du übernimmst Anfragen, Besichtigungen und Verhandlung selbst und sparst am meisten. Preisschätzung, Bildbearbeitung, Exposé und das Inserat bis zum Verkauf kommen von uns."
     }[pk];
     var name=(l.name||"").trim(), fn=name.split(/\s+/)[0]||"";
     var range = lo&&hi ? "CHF "+eiFmt(lo)+" bis CHF "+eiFmt(hi) : "[Spanne eintragen]";
