@@ -12,6 +12,18 @@
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://eigenhand.ch/objekt-erfassen.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://eigenhand.ch/foto-anleitung.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
   <!-- orte:start -->
   <url>
     <loc>https://eigenhand.ch/immobilie-verkaufen-kloten.html</loc>

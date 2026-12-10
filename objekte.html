@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Objekte verwalten | Eigenhand intern</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#123D2F">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/orte.css">
+<link rel="stylesheet" href="/selbst.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<style>
+.wrap{max-width:1100px}
+.list{display:grid;gap:10px}
+.item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.item:hover{border-color:var(--green)}
+.item b{display:block}
+.item small{color:var(--muted2)}
+.st{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--mint-bg);color:var(--green-d);white-space:nowrap}
+.st.erfasst{background:#FFF3D6;color:#7A5A00}
+.st.freigegeben{background:#FBEDE7;color:#7A3420}
+.st.online{background:var(--green);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.mailbox textarea{width:100%;min-height:220px;font:inherit;font-size:14px;padding:12px;border:1px solid var(--line);border-radius:10px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.acts .btn{padding:10px 14px;font-size:14px}
+.small{font-size:14px;color:var(--muted2)}
+.thumbs a{display:block}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="/cockpit.html"><img src="/img/logo.png" alt="" style="height:27px;width:auto;display:block">Eigenhand · Objekte</a>
+    <nav class="links"><a href="/cockpit.html">Cockpit</a><a href="#" id="logout">Abmelden</a></nav>
+  </div>
+</header>
+
+<div class="wrap" style="padding-top:24px">
+  <div class="card hidden" id="gate" style="max-width:420px;margin:30px auto">
+    <h2>Anmelden</h2>
+    <p class="sub">Gleicher Login wie im Cockpit.</p>
+    <div class="f" style="margin-bottom:12px"><label for="le">E-Mail</label><input id="le" type="email" autocomplete="username"></div>
+    <div class="f" style="margin-bottom:12px"><label for="lp">Passwort</label><input id="lp" type="password" autocomplete="current-password"></div>
+    <button class="btn" id="lb" style="width:100%">Einloggen</button>
+    <p class="small" id="lm" style="margin-top:10px"></p>
+  </div>
+
+  <div class="hidden" id="app">
+    <div id="listView">
+      <h1 style="font-size:30px;margin-bottom:6px">Online erfasste Objekte</h1>
+      <p class="small" style="margin-bottom:18px">Ablauf: erfasst → Exposé erstellen → <b>vorschau</b> (Kunde erhält Link) → <b>freigegeben</b> (QR-Rechnung senden) → <b>bezahlt</b> (prüfen und inserieren) → <b>online</b> (Bestätigung senden).</p>
+      <div class="list" id="list"><p class="small">Wird geladen …</p></div>
+    </div>
+
+    <div class="hidden" id="detail">
+      <p><button class="linkbtn" id="back">← Zur Liste</button></p>
+      <h1 id="dTitle" style="font-size:28px;margin:8px 0 4px"></h1>
+      <p class="small" id="dSub"></p>
+      <div class="two" style="margin-top:18px">
+        <div>
+          <div class="card"><h2>Angaben</h2><dl class="kv" id="dKv"></dl></div>
+          <div class="card"><h2>Fotos</h2><div class="thumbs" id="dFotos"></div><h3 style="margin-top:18px">Unterlagen</h3><div id="dDocs" class="small"></div></div>
+        </div>
+        <div>
+          <div class="card">
+            <h2>Bearbeiten</h2>
+            <div class="f" style="margin-bottom:12px"><label for="eStatus">Status</label>
+              <select id="eStatus"><option value="erfasst">erfasst – Exposé in Arbeit</option><option value="vorschau">vorschau – Kunde soll prüfen</option><option value="freigegeben">freigegeben – QR-Rechnung senden</option><option value="bezahlt">bezahlt – prüfen und inserieren</option><option value="online">online</option><option value="verkauft">verkauft</option><option value="storniert">storniert</option></select></div>
+            <div class="f" style="margin-bottom:12px"><label for="eVor">Vorschau-Link (Exposé oder Objektseite)</label><input id="eVor" placeholder="https://eigenhand.ch/objekt/....html"></div>
+            <div class="f" style="margin-bottom:12px"><label for="ePreis">Angebotspreis</label><input id="ePreis"></div>
+            <div class="f" style="margin-bottom:12px"><label for="eObj">Link Objekt-Website</label><input id="eObj"></div>
+            <div class="f" style="margin-bottom:12px"><label for="eHg">Link Homegate</label><input id="eHg"></div>
+            <div class="f" style="margin-bottom:12px"><label for="eIs">Link ImmoScout24</label><input id="eIs"></div>
+            <div class="f" style="margin-bottom:12px"><label for="eInt">Interne Notiz</label><textarea id="eInt"></textarea></div>
+            <button class="btn" id="save" style="width:100%">Speichern</button>
+            <p class="small" id="saveMsg" style="margin-top:8px"></p>
+          </div>
+          <div class="card mailbox">
+            <h2>Kunden-Mail</h2>
+            <div class="acts" id="mailBtns">
+              <button class="btn sec" data-m="vorschau">Vorschau bereit</button>
+              <button class="btn sec" data-m="bezahlt">Zahlung erhalten</button>
+              <button class="btn sec" data-m="online">Inserat ist online</button>
+            </div>
+            <textarea id="mailText" style="margin-top:12px" placeholder="Vorlage wählen"></textarea>
+            <div class="acts"><a class="btn" id="mailGo" href="#">Im Mailprogramm öffnen</a><button class="btn sec" id="copyLink">Kunden-Link kopieren</button></div>
+            <p class="small" style="margin-top:8px">QR-Rechnung erstellst du wie bisher im <a href="/cockpit.html">Cockpit</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+(function(){
+  var SB = window.supabase.createClient("https://mljsvtgzbkvqcnxcrdir.supabase.co", "sb_publishable_8lxy-lRs0zM1kZ3_qVESLw_Zidi1Q5w");
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return (s == null ? "" : String(s)).replace(/[&<>"]/g, function(c){ return { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]; }); }
+  function first(n){ n = (n || "").trim(); return n ? n.split(/\s+/)[0] : ""; }
+  function nachname(n){ n = (n || "").trim().split(/\s+/); return n.length > 1 ? n[n.length - 1] : n[0] || ""; }
+  var ALL = [], CUR = null, SUBJ = "";
+
+  function gate(){ $("gate").classList.remove("hidden"); $("app").classList.add("hidden"); }
+  function open(){ $("gate").classList.add("hidden"); $("app").classList.remove("hidden"); load(); }
+  SB.auth.getSession().then(function(r){ if (r.data && r.data.session) open(); else gate(); });
+  $("lb").addEventListener("click", function(){
+    SB.auth.signInWithPassword({ email: $("le").value.trim(), password: $("lp").value }).then(function(r){
+      if (r.error) $("lm").textContent = "Login fehlgeschlagen: " + r.error.message; else open();
+    });
+  });
+  $("lp").addEventListener("keydown", function(e){ if (e.key === "Enter") $("lb").click(); });
+  $("logout").addEventListener("click", function(e){ e.preventDefault(); SB.auth.signOut().then(gate); });
+
+  function load(){
+    SB.from("objekte").select("*").order("created_at", { ascending: false }).then(function(r){
+      if (r.error) { $("list").innerHTML = '<p class="warnnote">' + esc(r.error.message) + "</p>"; return; }
+      ALL = r.data || [];
+      $("list").innerHTML = ALL.length ? ALL.map(function(o, i){
+        var d = new Date(o.created_at).toLocaleDateString("de-CH");
+        return '<div class="item" data-i="' + i + '"><div><b>' + esc(o.art || "Objekt") + ", " + esc(o.plz || "") + " " + esc(o.gemeinde || "") + "</b><small>" + esc(o.name || "") + " · " + esc(o.paket || "") + " · " + d + " · " + (o.fotos ? o.fotos.length : 0) + ' Fotos</small></div><span class="st ' + esc(o.status) + '">' + esc(o.status) + "</span></div>";
+      }).join("") : '<p class="small">Noch keine Objekte. Kunden erfassen unter eigenhand.ch/objekt-erfassen.html.</p>';
+    });
+  }
+  $("list").addEventListener("click", function(e){ var it = e.target.closest(".item"); if (it) detail(ALL[+it.getAttribute("data-i")]); });
+  $("back").addEventListener("click", function(){ $("detail").classList.add("hidden"); $("listView").classList.remove("hidden"); load(); });
+
+  function detail(o){
+    CUR = o;
+    $("listView").classList.add("hidden"); $("detail").classList.remove("hidden"); window.scrollTo(0, 0);
+    $("dTitle").textContent = (o.art || "Objekt") + ", " + (o.plz || "") + " " + (o.gemeinde || "");
+    $("dSub").textContent = (o.paket || "") + " · erfasst am " + new Date(o.created_at).toLocaleString("de-CH") + (o.freigegeben_at ? " · freigegeben am " + new Date(o.freigegeben_at).toLocaleString("de-CH") : "");
+    var kv = [["Name", o.name], ["E-Mail", o.email], ["Telefon", o.tel], ["Strasse", o.strasse], ["Fläche", o.fl && o.fl + " m²"], ["Zimmer", o.zi], ["Baujahr", o.bj], ["Etage", o.etage],
+      ["Zustand", o.zustand], ["Renovationen", o.renovation], ["Ausstattung", o.ausstattung], ["Preisvorstellung", o.preis_vorstellung], ["Beschreibung", o.beschreibung], ["Kunde: Wünsche", o.kunde_kommentar]];
+    $("dKv").innerHTML = kv.filter(function(x){ return x[1]; }).map(function(x){ return "<dt>" + esc(x[0]) + '</dt><dd style="white-space:pre-wrap">' + esc(x[1]) + "</dd>"; }).join("");
+    $("eStatus").value = o.status; $("eVor").value = o.vorschau_url || ""; $("ePreis").value = o.angebotspreis || o.preis_vorstellung || "";
+    $("eObj").value = o.link_objekt || ""; $("eHg").value = o.link_homegate || ""; $("eIs").value = o.link_immoscout || ""; $("eInt").value = o.intern || "";
+    $("saveMsg").textContent = ""; $("mailText").value = ""; $("mailGo").href = "#";
+    var paths = (o.fotos || []).concat(o.unterlagen || []);
+    $("dFotos").innerHTML = (o.fotos || []).length ? '<p class="small">Lädt …</p>' : '<p class="small">Keine Fotos hochgeladen.</p>'; $("dDocs").textContent = (o.unterlagen || []).length ? "Lädt …" : "Keine.";
+    if (!paths.length) return;
+    SB.storage.from("objekt-uploads").createSignedUrls(paths, 3600).then(function(r){
+      var map = {}; (r.data || []).forEach(function(x){ map[x.path] = x.signedUrl; });
+      $("dFotos").innerHTML = (o.fotos || []).map(function(p){ var u = map[p]; return u ? '<a class="thumb" href="' + esc(u) + '" target="_blank" rel="noopener"><img src="' + esc(u) + '" alt=""></a>' : ""; }).join("");
+      $("dDocs").innerHTML = (o.unterlagen || []).map(function(p){ var u = map[p]; return u ? '<div><a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(p.split("/").pop()) + "</a></div>" : ""; }).join("") || "Keine.";
+    });
+  }
+
+  $("save").addEventListener("click", function(){
+    if (!CUR) return;
+    var st = $("eStatus").value, now = new Date().toISOString();
+    var upd = { status: st, vorschau_url: $("eVor").value.trim() || null, angebotspreis: $("ePreis").value.trim() || null,
+      link_objekt: $("eObj").value.trim() || null, link_homegate: $("eHg").value.trim() || null, link_immoscout: $("eIs").value.trim() || null, intern: $("eInt").value.trim() || null };
+    if (st === "bezahlt" && !CUR.bezahlt_at) upd.bezahlt_at = now;
+    if (st === "online" && !CUR.online_at) upd.online_at = now;
+    if (st === "vorschau" && !upd.vorschau_url) { $("saveMsg").textContent = "Für «vorschau» bitte zuerst den Vorschau-Link eintragen."; return; }
+    SB.from("objekte").update(upd).eq("id", CUR.id).select().then(function(r){
+      if (r.error) { $("saveMsg").textContent = "Fehler: " + r.error.message; return; }
+      CUR = r.data[0]; $("saveMsg").textContent = "Gespeichert.";
+      var m = { vorschau: "vorschau", bezahlt: "bezahlt", online: "online" }[st]; if (m) mail(m);
+    });
+  });
+
+  function link(){ return location.origin + "/freigabe.html?t=" + CUR.token; }
+  function mail(kind){
+    var o = CUR, hallo = "Guten Tag " + (o.name || ""), ort = (o.gemeinde || ""), L = [];
+    if (kind === "vorschau") {
+      SUBJ = "Ihr Exposé ist bereit zur Ansicht";
+      L = [hallo, "", "Ihr Exposé und Ihre Objekt-Website für " + (o.art || "Ihr Objekt") + " in " + ort + " sind fertig. Bitte schauen Sie sich alles in Ruhe an:", "", link(), "",
+        "Dort können Sie den Angebotspreis bestätigen, Änderungswünsche eintragen und die Veröffentlichung freigeben. Bezahlt wird erst nach Ihrer Freigabe" + (/begleit/i.test(o.paket || "") ? " (CHF 900, der Rest erst bei der Beurkundung)." : " (CHF 1'290 einmalig).")];
+    } else if (kind === "bezahlt") {
+      SUBJ = "Zahlung erhalten – wir prüfen Ihr Inserat";
+      L = [hallo, "", "vielen Dank, Ihre Zahlung ist eingegangen.", "", "Wir prüfen jetzt Fotos, Texte, Angaben und Preis ein letztes Mal. Ihr Inserat geht innert 2 Werktagen online. Sobald es so weit ist, erhalten Sie eine Bestätigung mit allen Links.", "", "Ihr Stand: " + link()];
+    } else {
+      SUBJ = "Ihr Inserat ist online";
+      L = [hallo, "", "Ihr Inserat für " + (o.art || "Ihr Objekt") + " in " + ort + " ist online:", ""];
+      if (o.link_homegate) L.push("Homegate: " + o.link_homegate);
+      if (o.link_immoscout) L.push("ImmoScout24: " + o.link_immoscout);
+      if (o.link_objekt) L.push("Ihre Objekt-Website: " + o.link_objekt);
+      L.push("", "Den Link zur Objekt-Website dürfen Sie gerne an Familie, Bekannte und Interessenten weiterleiten.");
+      if (/begleit/i.test(o.paket || "")) L.push("", "Ab jetzt beantworte ich alle Anfragen und organisiere die Besichtigungen. Ich halte Sie laufend auf dem Laufenden.");
+      else L.push("", "Anfragen von Interessenten leite ich Ihnen umgehend weiter. Ihre Checklisten für Besichtigung, Käuferprüfung und Notar finden Sie hier: https://eigenhand.ch/ratgeber.html", "Fragen? Rufen Sie mich jederzeit an oder schreiben Sie per WhatsApp.");
+      L.push("", "Ihr Stand: " + link());
+    }
+    L.push("", "Freundliche Grüsse", "Haris Savran", "Eigenhand", "078 752 81 77 · info@eigenhand.ch");
+    $("mailText").value = L.join("\n");
+    upd();
+  }
+  function upd(){ $("mailGo").href = "mailto:" + encodeURIComponent(CUR.email || "") + "?subject=" + encodeURIComponent(SUBJ) + "&body=" + encodeURIComponent($("mailText").value); }
+  $("mailText").addEventListener("input", function(){ if (CUR) upd(); });
+  $("mailBtns").addEventListener("click", function(e){ var b = e.target.closest("button"); if (b && CUR) mail(b.getAttribute("data-m")); });
+  $("copyLink").addEventListener("click", function(){ if (!CUR) return; var t = link();
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ $("copyLink").textContent = "Kopiert"; setTimeout(function(){ $("copyLink").textContent = "Kunden-Link kopieren"; }, 1500); }, function(){ prompt("Kunden-Link", t); });
+  });
+})();
+</script>
+</body>
+</html>

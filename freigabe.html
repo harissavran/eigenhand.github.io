@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mein Verkauf | Eigenhand</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#123D2F">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/orte.css">
+<link rel="stylesheet" href="/selbst.css">
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="/" aria-label="Eigenhand Startseite">
+      <img src="/img/logo.png" alt="" style="height:27px;width:auto;display:block">Eigenhand
+    </a>
+    <nav class="links" aria-label="Kontakt">
+      <a href="mailto:info@eigenhand.ch">info@eigenhand.ch</a>
+      <a href="tel:+41787528177" class="btn">078 752 81 77</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="top" style="padding-bottom:20px">
+    <p class="crumb" style="padding-top:0">Mein Verkauf</p>
+    <h1 id="title">Wird geladen …</h1>
+    <p class="lead" id="lead"></p>
+  </div>
+
+  <div class="card hidden" id="stand">
+    <h2>Ihr Stand</h2>
+    <ol class="flow" id="flow"></ol>
+  </div>
+
+  <!-- Vorschau und Freigabe -->
+  <div class="hidden" id="review">
+    <div class="card">
+      <h2>1. Exposé und Objekt-Website prüfen</h2>
+      <p class="sub">Schauen Sie sich alles in Ruhe an. Fehlt etwas oder stimmt etwas nicht, schreiben Sie es unten ins Feld oder rufen Sie an.</p>
+      <iframe class="prev hidden" id="prevFrame" title="Vorschau Ihres Exposés" loading="lazy"></iframe>
+      <p style="margin-top:12px"><a class="btn sec" id="prevLink" href="#" target="_blank" rel="noopener">Vorschau in neuem Fenster öffnen</a></p>
+    </div>
+
+    <div class="card">
+      <h2>2. Angaben bestätigen</h2>
+      <dl class="kv" id="kv"></dl>
+      <div class="fgrid" style="margin-top:18px">
+        <div class="f"><label for="preis">Angebotspreis im Inserat (CHF)</label><input id="preis" inputmode="numeric"><p class="err">Bitte Angebotspreis eingeben</p></div>
+        <div class="f full"><label for="komm">Änderungswünsche oder Bemerkungen <span class="opt">(optional)</span></label><textarea id="komm" placeholder="z. B. Bild 3 bitte weglassen, Heizung wurde 2022 ersetzt ..."></textarea></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Freigeben und bezahlen</h2>
+      <div class="pay">
+        <div>Jetzt fällig</div>
+        <div class="big" id="betrag"></div>
+        <div id="betragNote" style="color:var(--muted);margin-top:4px"></div>
+        <div style="margin-top:10px;color:var(--muted)">Zahlung per QR-Rechnung, bequem mit Ihrer Banking- oder TWINT-App. Die Rechnung erhalten Sie nach der Freigabe per E-Mail.</div>
+      </div>
+      <label class="consent" id="cBox" style="margin-top:16px"><input type="checkbox" id="ok"><span>Ich habe Exposé und Angaben geprüft und gebe die Veröffentlichung frei. Es gelten die <a href="/#agb" target="_blank" rel="noopener">AGB</a>.</span></label>
+      <div class="navrow"><span></span><button type="button" class="btn" id="go">Freigeben und bezahlen</button></div>
+      <p class="warnnote hidden" id="err" style="margin-top:12px"></p>
+    </div>
+  </div>
+
+  <!-- Nach der Freigabe -->
+  <div class="card hidden" id="thanks">
+    <div class="ok-box">
+      <div class="ic"><svg width="30" height="30" viewBox="0 0 20 20" fill="none" stroke="#1D5B46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg></div>
+      <h2>Danke, Ihre Freigabe ist bei uns.</h2>
+      <p>So geht es jetzt weiter:</p>
+    </div>
+    <ol class="flow" style="margin-top:20px">
+      <li class="now"><b>Zahlung</b>Sie erhalten innert 24 Stunden die QR-Rechnung über <span class="tBetrag"></span> per E-Mail.</li>
+      <li><b>Wir prüfen alles</b>Sobald Ihre Zahlung eingegangen ist, prüfen wir Fotos, Texte, Angaben und Preis ein letztes Mal.</li>
+      <li><b>Ihr Inserat geht online</b>Innert 2 Werktagen nach Zahlungseingang.</li>
+      <li><b>Bestätigung per E-Mail</b>Sobald es online ist, mit den Links zu Homegate, ImmoScout24 und Ihrer Objekt-Website.</li>
+    </ol>
+  </div>
+
+  <div class="card hidden" id="online">
+    <h2>Ihre Links</h2>
+    <p class="sub">Teilen Sie den Link zu Ihrer Objekt-Website gerne mit Familie, Bekannten und Interessenten.</p>
+    <div class="cta" id="links" style="margin-top:6px"></div>
+  </div>
+
+  <p style="color:var(--muted);font-size:15px;margin:10px 0 0">Fragen? <a href="tel:+41787528177">078 752 81 77</a> · <a href="mailto:info@eigenhand.ch">info@eigenhand.ch</a> · <a href="https://wa.me/41787528177" target="_blank" rel="noopener">WhatsApp</a></p>
+</div>
+
+<footer class="sf">
+  <div class="wrap">Eigenhand · 8302 Kloten · <a href="/#impressum">Impressum</a> · <a href="/#datenschutz">Datenschutz</a> · <a href="/#agb">AGB</a></div>
+</footer>
+
+<script src="/selbst.js"></script>
+<script>
+(function(){
+  function $(id){ return document.getElementById(id); }
+  var token = "";
+  try { token = new URLSearchParams(location.search).get("t") || ""; } catch(e){}
+  if (!/^[0-9a-f-]{36}$/i.test(token)) return fail("Dieser Link ist unvollständig. Bitte öffnen Sie ihn direkt aus unserer E-Mail.");
+
+  var O = null;
+  EH.rpc("objekt_stand", { p_token: token }).then(function(o){
+    if (!o) return fail("Wir finden zu diesem Link kein Objekt. Bitte melden Sie sich bei uns.");
+    O = o; render();
+  }, function(){ fail("Der Stand konnte nicht geladen werden. Bitte laden Sie die Seite neu."); });
+
+  function fail(msg){ $("title").textContent = "Mein Verkauf"; $("lead").textContent = msg; }
+  function isBegleitet(){ return /begleit/i.test(O.paket || ""); }
+  function betrag(){ return isBegleitet() ? "CHF 900" : "CHF 1'290"; }
+
+  function render(){
+    var ort = [O.plz, O.gemeinde].filter(Boolean).join(" ");
+    $("title").textContent = "Grüezi " + (EH.first(O.name) || "");
+    $("lead").textContent = (O.art || "Ihr Objekt") + (ort ? " in " + ort : "") + " · Paket «" + (O.paket || "") + "»";
+    var order = ["erfasst", "vorschau", "freigegeben", "bezahlt", "online"];
+    var idx = order.indexOf(O.status); if (O.status === "verkauft") idx = 5;
+    var steps = [
+      ["Objekt erfasst", "Ihre Angaben und Fotos sind bei uns."],
+      ["Exposé in Arbeit", "Wir bearbeiten Ihre Fotos und erstellen Exposé und Objekt-Website. Innert 2 Werktagen erhalten Sie den Link zur Vorschau."],
+      ["Ihre Freigabe", "Sie prüfen die Vorschau, geben frei und bezahlen " + betrag() + (isBegleitet() ? ". Der Rest von CHF 4'500 wird erst bei der Beurkundung fällig." : ".")],
+      ["Zahlung", "Wir senden Ihnen die QR-Rechnung per E-Mail."],
+      ["Prüfung und Veröffentlichung", "Nach Zahlungseingang prüfen wir Fotos, Texte, Angaben und Preis. Ihr Inserat geht innert 2 Werktagen online."],
+      ["Online", "Sie erhalten die Bestätigung per E-Mail mit allen Links."]
+    ];
+    var cur = { erfasst: 1, vorschau: 2, freigegeben: 3, bezahlt: 4, online: 5, verkauft: 5 }[O.status];
+    if (cur == null) cur = 1;
+    $("flow").innerHTML = steps.map(function(s, i){
+      return '<li class="' + (i === cur ? "now" : "") + '"' + (i < cur ? ' style="opacity:.6"' : "") + '><b>' + EH.esc(s[0]) + (i < cur ? " ✓" : "") + "</b>" + EH.esc(s[1]) + "</li>";
+    }).join("");
+    $("stand").classList.remove("hidden");
+
+    if (O.status === "vorschau") showReview();
+    if (O.status === "online" || O.status === "verkauft") showLinks();
+    if (O.status === "storniert") { $("stand").classList.add("hidden"); $("lead").textContent = "Dieser Auftrag ist abgeschlossen. Bei Fragen melden Sie sich gerne."; }
+  }
+
+  function showReview(){
+    var url = O.vorschau_url || "";
+    if (url) {
+      $("prevLink").href = url;
+      if (/^https:\/\/(www\.)?eigenhand\.ch\//.test(url) || url.charAt(0) === "/") { $("prevFrame").src = url; $("prevFrame").classList.remove("hidden"); }
+    } else { $("prevLink").classList.add("hidden"); }
+    var rows = [["Objekt", O.art], ["Ort", [O.strasse, [O.plz, O.gemeinde].filter(Boolean).join(" ")].filter(Boolean).join(", ")],
+                ["Wohnfläche", O.fl ? O.fl + " m²" : ""], ["Zimmer", O.zi], ["Fotos", O.anzahl_fotos ? O.anzahl_fotos + " hochgeladen" : ""], ["Paket", O.paket]];
+    $("kv").innerHTML = rows.filter(function(r){ return r[1]; }).map(function(r){ return "<dt>" + EH.esc(r[0]) + "</dt><dd>" + EH.esc(r[1]) + "</dd>"; }).join("");
+    $("preis").value = O.angebotspreis || O.preis_vorstellung || "";
+    $("betrag").textContent = betrag();
+    $("betragNote").textContent = isBegleitet() ? "Startbetrag «Begleitet». Die restlichen CHF 4'500 erst bei der Beurkundung. Ohne Verkauf entfallen sie." : "Einmalig. Keine Verlängerungsgebühren, Ihr Inserat läuft bis zum Verkauf.";
+    $("review").classList.remove("hidden");
+  }
+
+  function showLinks(){
+    var L = [["Ihre Objekt-Website", O.link_objekt], ["Auf Homegate", O.link_homegate], ["Auf ImmoScout24", O.link_immoscout]].filter(function(x){ return x[1]; });
+    if (!L.length) return;
+    $("links").innerHTML = L.map(function(x, i){ return '<a class="btn' + (i ? " sec" : "") + '" href="' + EH.esc(x[1]) + '" target="_blank" rel="noopener">' + EH.esc(x[0]) + "</a>"; }).join("");
+    $("online").classList.remove("hidden");
+  }
+
+  $("go").addEventListener("click", function(){
+    var p = ($("preis").value || "").trim(), c = $("ok").checked;
+    $("preis").closest(".f").classList.toggle("bad", !p); $("cBox").classList.toggle("bad", !c);
+    if (!p || !c) return;
+    $("go").disabled = true; $("go").textContent = "Wird gesendet …"; $("err").classList.add("hidden");
+    var komm = ($("komm").value || "").trim();
+    EH.rpc("objekt_freigeben", { p_token: token, p_preis: p, p_kommentar: komm }).then(function(ok){
+      if (!ok) throw new Error("not ok");
+      var ar = [
+        "Guten Tag " + EH.first(O.name) + ",",
+        "",
+        "vielen Dank fuer Ihre Freigabe (" + (O.art || "Objekt") + ", " + (O.gemeinde || "") + ", Angebotspreis CHF " + p + ").",
+        "",
+        "So geht es weiter:",
+        "1. Sie erhalten innert 24 Stunden die QR-Rechnung ueber " + betrag() + ". Bezahlen koennen Sie mit Ihrer Banking- oder TWINT-App.",
+        "2. Sobald Ihre Zahlung eingegangen ist, pruefen wir Fotos, Texte, Angaben und Preis.",
+        "3. Ihr Inserat geht innert 2 Werktagen nach Zahlungseingang online.",
+        "4. Sie erhalten eine Bestaetigung per E-Mail mit allen Links.",
+        "",
+        "Ihr Stand: " + location.href,
+        "",
+        "Freundliche Gruesse",
+        "Haris Savran, Eigenhand",
+        "info@eigenhand.ch / 078 752 81 77"
+      ].join("\n");
+      EH.mail({ name: O.name, email: O.email, paket: O.paket, objekt: (O.art || "") + ", " + (O.plz || "") + " " + (O.gemeinde || ""),
+                angebotspreis: "CHF " + p, aenderungswuensche: komm, faellig: betrag(), naechster_schritt: "QR-Rechnung im Cockpit erstellen und senden, dann in objekte.html auf 'bezahlt' setzen" },
+              "Freigabe erhalten: " + (O.gemeinde || "") + " (" + (O.paket || "") + ")", ar);
+      Array.prototype.forEach.call(document.querySelectorAll(".tBetrag"), function(s){ s.textContent = betrag(); });
+      $("review").classList.add("hidden"); $("stand").classList.add("hidden");
+      $("thanks").classList.remove("hidden"); window.scrollTo({ top: 0, behavior: "smooth" });
+    }).catch(function(){
+      $("go").disabled = false; $("go").textContent = "Freigeben und bezahlen";
+      $("err").textContent = "Das hat nicht geklappt. Bitte laden Sie die Seite neu oder rufen Sie uns an: 078 752 81 77.";
+      $("err").classList.remove("hidden");
+    });
+  });
+})();
+</script>
+</body>
+</html>

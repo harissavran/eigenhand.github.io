@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /cockpit.html
+Disallow: /objekte.html
+Disallow: /freigabe.html
 
 Sitemap: https://eigenhand.ch/sitemap.xml
