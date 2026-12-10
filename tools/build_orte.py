@@ -14,7 +14,7 @@ from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://eigenhand.ch"
-PREISE = {"Selbst": 1490, "Pro": 2490, "Begleitet": 6900}
+PREISE = {"Selbst": 1290, "Begleitet": 5400}
 PROVISION = 0.025  # Vergleichswert Maklerprovision
 
 
@@ -46,7 +46,7 @@ def seite(o, alle):
 
     titel = f"Immobilie verkaufen in {name} – ohne Makler, zum Festpreis | Eigenhand"
     beschr = (f"Wohnung oder Haus in {name} ohne Maklerprovision verkaufen: Festpreis ab "
-              f"CHF 1'490 statt rund {chf(prov)} Provision. Richtwerte, Ablauf und "
+              f"CHF 1'290 statt rund {chf(prov)} Provision. Richtwerte, Ablauf und "
               f"kostenlose Wertberechnung.")
     url = f"{BASE}/immobilie-verkaufen-{slug}.html"
 
@@ -56,8 +56,8 @@ def seite(o, alle):
 
     faq = [
         (f"Was kostet es, eine Immobilie in {name} ohne Makler zu verkaufen?",
-         f"Bei Eigenhand zahlen Sie einen Festpreis: CHF 1'490 für das Paket «Selbst», "
-         f"CHF 2'490 für «Pro» und CHF 6'900 für «Begleitet». Ein Makler verlangt bei einem "
+         f"Bei Eigenhand zahlen Sie einen Festpreis: CHF 1'290 für «Selbst verkaufen» oder "
+         f"CHF 5'400 für «Begleitet», das Inserat läuft jeweils bis zum Verkauf. Ein Makler verlangt bei einem "
          f"Objekt um {chf(wert)} mit 2.5 Prozent rund {chf(prov)}. Dazu kommen unabhängig vom "
          f"Anbieter die Notariats- und Grundbuchgebühren sowie die Grundstückgewinnsteuer."),
         (f"Wer beurkundet den Kaufvertrag in {name}?",
@@ -172,7 +172,7 @@ def seite(o, alle):
       <div class="row"><span>Makler, 2.5 % Provision</span><b>{chf(prov)}</b></div>
       <div class="row"><span>Eigenhand «Begleitet»<small>wir übernehmen Besichtigungen und Verhandlung</small></span><b>{chf(PREISE['Begleitet'])}</b></div>
       <div class="row tot"><span>Bleibt Ihnen mehr</span><b>{chf(spar_b)}</b></div>
-      <p class="note">Machen Sie mehr selbst («Selbst», {chf(PREISE['Selbst'])}), sind es bis {chf(spar_s)}.
+      <p class="note">Verkaufen Sie selbst («Selbst verkaufen», {chf(PREISE['Selbst'])}), sind es bis {chf(spar_s)}.
         Vor Steuern. Richtwerte, Stand November 2026, keine amtlichen Daten und keine verbindliche
         Bewertung.{' Bei Häusern ist der Landwert nicht eingerechnet.' if ist_haus else ''}</p>
     </div>
@@ -195,14 +195,12 @@ def seite(o, alle):
     <p class="body">Sie bleiben Verkäufer und entscheiden alles selbst. Eigenhand übernimmt genau
       so viel, wie Sie möchten.</p>
     <div class="pk">
-      <a href="/#preise"><span class="n">Selbst</span><span class="d">Exposé, Preisschätzung und
-        Inserate auf Homegate, ImmoScout24 und Acheter-Louer. Anfragen und Besichtigungen
-        übernehmen Sie.</span><span class="p">CHF 1'490</span></a>
-      <a href="/#preise"><span class="n">Pro</span><span class="d">Zusätzlich professionelle
-        Objektfotos, Marktanalyse und Verkaufsdossier. Inserat online, bis verkauft ist.</span><span class="p">CHF 2'490</span></a>
+      <a href="/#preise"><span class="n">Selbst verkaufen</span><span class="d">Preisschätzung, Profi-Fotos,
+        Exposé und Inserat auf Homegate, ImmoScout24 und weiteren Portalen, bis verkauft ist.
+        Anfragen und Besichtigungen übernehmen Sie.</span><span class="p">CHF 1'290</span></a>
       <a href="/#preise"><span class="n">Begleitet</span><span class="d">Wir führen die
         Besichtigungen in {esc(name)} durch, prüfen die Käufer, verhandeln und bereiten die
-        Notariatsunterlagen vor.</span><span class="p">CHF 6'900</span></a>
+        Notariatsunterlagen vor. CHF 900 beim Start, der Rest erst bei Beurkundung.</span><span class="p">CHF 5'400</span></a>
     </div>
     <p class="hint">{esc(o['lokal'])}</p>
   </section>

@@ -733,9 +733,8 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
         <div class="grid2">
           <div class="fld"><label class="fl">Paket</label>
             <select id="ab_pak">
-              <option value="selbst">Selbst – CHF 1'490</option>
-              <option value="pro" selected>Pro – CHF 2'490</option>
-              <option value="begleitet">Begleitet – CHF 6'900</option>
+              <option value="selbst">Selbst verkaufen – CHF 1'290</option>
+              <option value="begleitet" selected>Begleitet – CHF 5'400</option>
               <option value="bewertung">Nur Bewertung – CHF 290</option>
             </select>
           </div>
@@ -818,9 +817,9 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
           <select id="inv_preset" style="width:auto;flex:1;min-width:180px">
             <option value="">+ Leistung hinzufügen …</option>
             <option value="Immobilienbewertung|290">Immobilienbewertung – CHF 290</option>
-            <option value="Paket «Selbst» – Verkauf zum Festpreis|1490">Paket «Selbst» – CHF 1'490</option>
-            <option value="Paket «Pro» – Verkauf zum Festpreis|2490">Paket «Pro» – CHF 2'490</option>
-            <option value="Paket «Begleitet» – Verkauf zum Festpreis|6900">Paket «Begleitet» – CHF 6'900</option>
+            <option value="Paket «Selbst verkaufen» – Verkauf zum Festpreis|1290">Paket «Selbst verkaufen» – CHF 1'290</option>
+            <option value="Paket «Begleitet» – Anzahlung bei Start|900">Paket «Begleitet» – Anzahlung CHF 900</option>
+            <option value="Paket «Begleitet» – Restbetrag bei Beurkundung|4500">Paket «Begleitet» – Restbetrag CHF 4'500</option>
             <option value="Virtual Staging (pro Bild)|49">Virtual Staging / Bild – CHF 49</option>
             <option value="|">Eigene Position …</option>
           </select>
@@ -961,7 +960,7 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
       <div class="fld"><label class="fl">Marktwert von (CHF)</label><input id="ei_lo" inputmode="numeric"></div>
       <div class="fld"><label class="fl">bis (CHF)</label><input id="ei_hi" inputmode="numeric"></div>
       <div class="fld"><label class="fl">Empfehlung</label>
-        <select id="ei_pak"><option value="begleitet">Begleitet</option><option value="pro">Pro</option><option value="selbst">Selbst</option></select></div>
+        <select id="ei_pak"><option value="begleitet">Begleitet</option><option value="selbst">Selbst verkaufen</option></select></div>
     </div>
     <div class="grid2">
       <div class="fld"><label class="fl">Anrede</label><select id="ei_anr"><option value="sie" selected>Sie (formell)</option><option value="du">Du (locker)</option></select></div>
@@ -2344,16 +2343,14 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
   /* ---------- Abschluss-Mail ---------- */
   function abPkg(k){
     var P={
-      selbst:{ name:"Selbst", preis:"CHF 1'490", invDesc:"Paket «Selbst» – Verkauf zum Festpreis", invAmt:1490, split:false,
-        incl:["Ihre Fotos aufbereitet und ein professionelles Exposé","Inserat auf Homegate, ImmoScout24 und Acheter-Louer (90 Tage)","Preisschätzung mit Vergleichsobjekten","Alle Anfragen kommen zu Ihnen, Sie entscheiden, wen Sie einladen"] },
-      pro:{ name:"Pro", preis:"CHF 2'490", invDesc:"Paket «Pro» – Verkauf zum Festpreis", invAmt:2490, split:false,
-        incl:["Alles aus «Selbst»","Inserat online, bis verkauft ist – ohne Zeitlimit","Professionelle Objektfotos","Detaillierte Preiseinschätzung mit Marktanalyse","Ein fester Ansprechpartner während des ganzen Verkaufs","Beratung bei Kaufangeboten und Verhandlung"] },
-      begleitet:{ name:"Begleitet", preis:"CHF 6'900 (CHF 2'900 bei Start, CHF 4'000 erst beim Verkauf)", invDesc:"Paket «Begleitet» – Anzahlung bei Start", invAmt:2900, split:true,
-        incl:["Alles aus «Pro»","Wir führen die Besichtigungen durch (2 Tage inklusive)","Prüfung der Käufer inklusive Finanzierungsnachweis","Wir verhandeln den Preis in Ihrem Auftrag","Unterlagen und Koordination bis zum Notartermin"] },
+      selbst:{ name:"Selbst verkaufen", preis:"CHF 1'290 einmalig", invDesc:"Paket «Selbst verkaufen» – Verkauf zum Festpreis", invAmt:1290, split:false,
+        incl:["Preisschätzung mit Vergleichsobjekten","Professionelle Fotos","Exposé, Verkaufsdossier und eigene Objekt-Website","Inserat auf Homegate, ImmoScout24 und weiteren Portalen, bis verkauft ist, ohne Verlängerungsgebühren","Checklisten und Vorlagen für Besichtigung, Käuferprüfung und Notar","Persönliche Hilfe per Telefon und WhatsApp"] },
+      begleitet:{ name:"Begleitet", preis:"CHF 5'400 (CHF 900 bei Start, CHF 4'500 erst bei Beurkundung)", invDesc:"Paket «Begleitet» – Anzahlung bei Start", invAmt:900, split:true,
+        incl:["Alles aus «Selbst verkaufen»","Wir beantworten alle Anfragen und führen die Besichtigungen durch, so viele wie nötig","Prüfung der Käufer inklusive Finanzierungsnachweis","Wir verhandeln den Preis in Ihrem Auftrag, die Zusage geben Sie","Unterlagen und Koordination bis zum Notartermin"] },
       bewertung:{ name:"Nur Bewertung", preis:"CHF 290", invDesc:"Immobilienbewertung", invAmt:290, split:false,
         incl:["Schriftliche Preiseinschätzung mit Vergleichsobjekten","Anrechenbar, falls Sie danach ein Paket buchen"] }
     };
-    return P[k]||P.pro;
+    return P[k]||P.begleitet;
   }
   function abFirst(name){ name=(name||"").trim(); return name?name.split(/\s+/)[0]:""; }
   function buildAbschluss(){
@@ -2366,14 +2363,14 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
     var body;
     if(sie){
       var payS = p.split
-        ? "Für den Start sind CHF 2'900 fällig, die restlichen CHF 4'000 erst, wenn der Verkauf beim Notar beurkundet ist."
+        ? "Für den Start sind CHF 900 fällig, die restlichen CHF 4'500 erst, wenn der Verkauf beim Notar beurkundet ist."
         : "Den Betrag begleichen Sie am einfachsten per TWINT oder mit der beiliegenden QR-Rechnung über Ihre Banking-App.";
       var payS2 = p.split ? "Die Anzahlung begleichen Sie per TWINT oder mit der beiliegenden QR-Rechnung." : "";
       body =
 "Guten Tag "+(name||"")+"\n\n"+
 "schön, dass Sie sich für den Verkauf mit Eigenhand entschieden haben. Für "+objTxt+" passt das Paket «"+p.name+"» gut.\n\n"+
 "Im Paket enthalten:\n"+incl+"\n\n"+
-"Preis: "+p.preis+" als Festpreis, ohne Provision."+(p.name==="Selbst"?" Die Portalkosten für 90 Tage sind inbegriffen.":(p.name!=="Nur Bewertung"?" Die Portalkosten sind inbegriffen, bis verkauft ist.":""))+"\n\n"+
+"Preis: "+p.preis+" als Festpreis, ohne Provision."+(p.name!=="Nur Bewertung"?" Die Portalkosten sind inbegriffen, das Inserat läuft bis zum Verkauf.":"")+"\n\n"+
 "So geht es weiter:\n"+
 "1. Sie erhalten von mir den kurzen Auftrag zur Unterschrift, das dauert zwei Minuten direkt vom Handy.\n"+
 "2. "+payS+(payS2?" "+payS2:"")+"\n"+
@@ -2383,13 +2380,13 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
     } else {
       var fn=abFirst(name);
       var payD = p.split
-        ? "Für den Start sind CHF 2'900 fällig, die restlichen CHF 4'000 erst, wenn der Verkauf beim Notar beurkundet ist. Die Anzahlung zahlst du per TWINT oder mit der beiliegenden QR-Rechnung."
+        ? "Für den Start sind CHF 900 fällig, die restlichen CHF 4'500 erst, wenn der Verkauf beim Notar beurkundet ist. Die Anzahlung zahlst du per TWINT oder mit der beiliegenden QR-Rechnung."
         : "Den Betrag zahlst du am einfachsten per TWINT oder mit der beiliegenden QR-Rechnung über deine Banking-App.";
       body =
 "Hoi "+(fn||"")+"\n\n"+
 "schön, dass du mit Eigenhand verkaufst. Für "+objTxt+" passt das Paket «"+p.name+"» gut.\n\n"+
 "Im Paket enthalten:\n"+incl+"\n\n"+
-"Preis: "+p.preis+" als Festpreis, ohne Provision."+(p.name==="Selbst"?" Die Portalkosten für 90 Tage sind dabei.":(p.name!=="Nur Bewertung"?" Die Portalkosten sind dabei, bis verkauft ist.":""))+"\n\n"+
+"Preis: "+p.preis+" als Festpreis, ohne Provision."+(p.name!=="Nur Bewertung"?" Die Portalkosten sind dabei, das Inserat läuft bis zum Verkauf.":"")+"\n\n"+
 "So geht es weiter:\n"+
 "1. Du bekommst von mir den kurzen Auftrag zur Unterschrift, zwei Minuten direkt vom Handy.\n"+
 "2. "+payD+"\n"+
@@ -2414,7 +2411,7 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
   }
   function abPkgFromText(t){ t=(t||"").toLowerCase();
     if(t.indexOf("begleit")>=0) return "begleitet";
-    if(t.indexOf("pro")>=0) return "pro";
+    if(t.indexOf("pro")>=0) return "selbst";
     if(t.indexOf("bewert")>=0) return "bewertung";
     if(t.indexOf("selbst")>=0) return "selbst";
     return null;
@@ -2460,7 +2457,7 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
 
   /* ---------- Ersteinschätzung-Mail (Schritt 1 nach neuem Lead) ---------- */
   var EI_LEAD=null;
-  var EI_PRICE={selbst:1490, pro:2490, begleitet:6900};
+  var EI_PRICE={selbst:1290, pro:1290, begleitet:5400};
   function eiNum(v){ return parseFloat(String(v==null?"":v).replace(/[^0-9.]/g,""))||0; }
   function eiFmt(v){ return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,"'"); }
   function eiRange(l){
@@ -2479,22 +2476,22 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
   function eiPkgGuess(l){
     var t=((l.paket||"")+" "+(l.notes||"")).toLowerCase();
     if(t.indexOf("selbst")>=0) return "selbst";
-    if(/\bpro\b/.test(t)) return "pro";
+    if(/\bpro\b/.test(t)) return "selbst";
     return "begleitet";
   }
   function eiBuild(){
     var l=EI_LEAD||{}, sie=$("ei_anr").value==="sie";
     var lo=eiNum($("ei_lo").value), hi=eiNum($("ei_hi").value), mid=(lo+hi)/2;
-    var pk=$("ei_pak").value, pkName={selbst:"Selbst",pro:"Pro",begleitet:"Begleitet"}[pk], price=EI_PRICE[pk];
+    var pk=$("ei_pak").value, pkName={selbst:"Selbst verkaufen",pro:"Selbst verkaufen",begleitet:"Begleitet"}[pk], price=EI_PRICE[pk];
     var prov=mid*0.025, bleibt=Math.max(0,prov-price);
     var art=(l.art||"Immobilie"), ort=l.gemeinde||"", objekt=art+(ort?" in "+ort:"")+(l.fl?" ("+l.fl+" m²)":"");
     var why={
-      begleitet: sie ? "Sie müssen sich um nichts kümmern: Wir führen die Besichtigungen durch, prüfen die Käufer und verhandeln für Sie. CHF 2'900 bei Start, CHF 4'000 erst, wenn der Verkauf beim Notar beurkundet ist."
-                     : "Du musst dich um nichts kümmern: Wir führen die Besichtigungen durch, prüfen die Käufer und verhandeln für dich. CHF 2'900 bei Start, CHF 4'000 erst, wenn der Verkauf beim Notar beurkundet ist.",
+      begleitet: sie ? "Sie müssen sich um nichts kümmern: Wir führen die Besichtigungen durch, prüfen die Käufer und verhandeln für Sie. CHF 900 bei Start, CHF 4'500 erst, wenn der Verkauf beim Notar beurkundet ist."
+                     : "Du musst dich um nichts kümmern: Wir führen die Besichtigungen durch, prüfen die Käufer und verhandeln für dich. CHF 900 bei Start, CHF 4'500 erst, wenn der Verkauf beim Notar beurkundet ist.",
       pro: sie ? "Sie zeigen die Immobilie selbst, haben aber Profi-Fotos, eine detaillierte Marktanalyse und mich als Berater bei Angeboten und Verhandlung an Ihrer Seite."
                : "Du zeigst die Immobilie selbst, hast aber Profi-Fotos, eine detaillierte Marktanalyse und mich als Berater bei Angeboten und Verhandlung an deiner Seite.",
-      selbst: sie ? "Sie übernehmen Fotos, Anfragen und Besichtigungen selbst und sparen am meisten. Exposé, Inserat auf drei Portalen und Preisschätzung kommen von uns."
-                  : "Du übernimmst Fotos, Anfragen und Besichtigungen selbst und sparst am meisten. Exposé, Inserat auf drei Portalen und Preisschätzung kommen von uns."
+      selbst: sie ? "Sie übernehmen Anfragen, Besichtigungen und Verhandlung selbst und sparen am meisten. Preisschätzung, Profi-Fotos, Exposé und das Inserat bis zum Verkauf kommen von uns."
+                  : "Du übernimmst Anfragen, Besichtigungen und Verhandlung selbst und sparst am meisten. Preisschätzung, Profi-Fotos, Exposé und das Inserat bis zum Verkauf kommen von uns."
     }[pk];
     var name=(l.name||"").trim(), fn=name.split(/\s+/)[0]||"";
     var range = lo&&hi ? "CHF "+eiFmt(lo)+" bis CHF "+eiFmt(hi) : "[Spanne eintragen]";
@@ -2585,9 +2582,9 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
     var signer = ($("x_kname")&&$("x_kname").value.trim()) || "Haris Savran";
 
     var zahlung = p.split
-      ? "Teilzahlung: CHF 2'900 bei Auftragserteilung, CHF 4'000 bei erfolgreichem Verkauf (öffentliche Beurkundung)."
+      ? "Teilzahlung: CHF 900 bei Auftragserteilung, CHF 4'500 bei erfolgreichem Verkauf (öffentliche Beurkundung). Ohne Verkauf entfällt der Restbetrag."
       : "Zahlbar bei Auftragserteilung. Begleichung per TWINT oder mit beiliegender QR-Rechnung.";
-    var portal = p.name!=="Nur Bewertung" ? "Portalkosten für 90 Tage inbegriffen." : "";
+    var portal = p.name!=="Nur Bewertung" ? "Portalkosten inbegriffen, Inserat bis zum Verkauf ohne Verlängerungsgebühren." : "";
     var incl = p.incl.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("");
 
     var html=
