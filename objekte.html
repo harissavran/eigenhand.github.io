@@ -54,7 +54,7 @@
   <div class="hidden" id="app">
     <div id="listView">
       <h1 style="font-size:30px;margin-bottom:6px">Online erfasste Objekte</h1>
-      <p class="small" style="margin-bottom:18px">Ablauf: erfasst → Exposé erstellen → <b>vorschau</b> (Kunde erhält Link) → <b>freigegeben</b> (QR-Rechnung senden) → <b>bezahlt</b> (prüfen und inserieren) → <b>online</b> (Bestätigung senden).</p>
+      <p class="small" style="margin-bottom:18px">Ablauf: erfasst → Exposé erstellen → <b>vorschau</b> (Kunde erhält Link) → <b>freigegeben</b> (Kunde zahlt per QR-Code, Eingang auf dem Konto prüfen) → <b>bezahlt</b> (prüfen und inserieren) → <b>online</b> (Bestätigung senden).</p>
       <div class="list" id="list"><p class="small">Wird geladen …</p></div>
     </div>
 
@@ -71,7 +71,7 @@
           <div class="card">
             <h2>Bearbeiten</h2>
             <div class="f" style="margin-bottom:12px"><label for="eStatus">Status</label>
-              <select id="eStatus"><option value="erfasst">erfasst – Exposé in Arbeit</option><option value="vorschau">vorschau – Kunde soll prüfen</option><option value="freigegeben">freigegeben – QR-Rechnung senden</option><option value="bezahlt">bezahlt – prüfen und inserieren</option><option value="online">online</option><option value="verkauft">verkauft</option><option value="storniert">storniert</option></select></div>
+              <select id="eStatus"><option value="erfasst">erfasst – Exposé in Arbeit</option><option value="vorschau">vorschau – Kunde soll prüfen</option><option value="freigegeben">freigegeben – Zahlungseingang prüfen</option><option value="bezahlt">bezahlt – prüfen und inserieren</option><option value="online">online</option><option value="verkauft">verkauft</option><option value="storniert">storniert</option></select></div>
             <div class="f" style="margin-bottom:12px"><label for="eVor">Vorschau-Link (Exposé oder Objektseite)</label><input id="eVor" placeholder="https://eigenhand.ch/objekt/....html"></div>
             <div class="f" style="margin-bottom:12px"><label for="ePreis">Angebotspreis</label><input id="ePreis"></div>
             <div class="f" style="margin-bottom:12px"><label for="eObj">Link Objekt-Website</label><input id="eObj"></div>
@@ -90,7 +90,7 @@
             </div>
             <textarea id="mailText" style="margin-top:12px" placeholder="Vorlage wählen"></textarea>
             <div class="acts"><a class="btn" id="mailGo" href="#">Im Mailprogramm öffnen</a><button class="btn sec" id="copyLink">Kunden-Link kopieren</button></div>
-            <p class="small" style="margin-top:8px">QR-Rechnung erstellst du wie bisher im <a href="/cockpit.html">Cockpit</a>.</p>
+            <p class="small" style="margin-top:8px">Der Kunde sieht nach der Freigabe sofort den QR-Code. Die Mitteilung auf der Zahlung enthält Paket, Gemeinde und Objekt-Nummer.</p>
           </div>
         </div>
       </div>

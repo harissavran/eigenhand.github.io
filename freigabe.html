@@ -14,6 +14,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/orte.css">
 <link rel="stylesheet" href="/selbst.css">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<style>
+.qrpay{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start}
+@media(max-width:620px){.qrpay{grid-template-columns:1fr}}
+.qrpay .qr{width:200px;height:200px;background:#fff;padding:8px;border:1px solid var(--line);border-radius:12px}
+.qrpay .qr svg{width:100%;height:100%;display:block}
+.pd{display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;align-items:center;font-size:15px}
+.pd dt{color:var(--muted2)}
+.pd dd{margin:0;font-weight:700;word-break:break-all}
+.pd button{font:inherit;font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+</style>
 </head>
 <body>
 
@@ -65,7 +76,7 @@
         <div>Jetzt fällig</div>
         <div class="big" id="betrag"></div>
         <div id="betragNote" style="color:var(--muted);margin-top:4px"></div>
-        <div style="margin-top:10px;color:var(--muted)">Zahlung per QR-Rechnung, bequem mit Ihrer Banking- oder TWINT-App. Die Rechnung erhalten Sie nach der Freigabe per E-Mail.</div>
+        <div style="margin-top:10px;color:var(--muted)">Nach der Freigabe erscheint sofort der QR-Code. Sie bezahlen direkt mit Ihrer Banking-App, ohne auf eine Rechnung zu warten.</div>
       </div>
       <label class="consent" id="cBox" style="margin-top:16px"><input type="checkbox" id="ok"><span>Ich habe Exposé und Angaben geprüft und gebe die Veröffentlichung frei. Es gelten die <a href="/#agb" target="_blank" rel="noopener">AGB</a>.</span></label>
       <div class="navrow"><span></span><button type="button" class="btn" id="go">Freigeben und bezahlen</button></div>
@@ -78,14 +89,24 @@
     <div class="ok-box">
       <div class="ic"><svg width="30" height="30" viewBox="0 0 20 20" fill="none" stroke="#1D5B46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg></div>
       <h2>Danke, Ihre Freigabe ist bei uns.</h2>
-      <p>So geht es jetzt weiter:</p>
+      <p>Bezahlen Sie jetzt direkt mit dem QR-Code unten. Die Zahlungsangaben erhalten Sie zusätzlich per E-Mail.</p>
     </div>
     <ol class="flow" style="margin-top:20px">
-      <li class="now"><b>Zahlung</b>Sie erhalten innert 24 Stunden die QR-Rechnung über <span class="tBetrag"></span> per E-Mail.</li>
+      <li class="now"><b>Zahlung</b><span class="tBetrag"></span> per QR-Code oder Überweisung, siehe unten.</li>
       <li><b>Wir prüfen alles</b>Sobald Ihre Zahlung eingegangen ist, prüfen wir Fotos, Texte, Angaben und Preis ein letztes Mal.</li>
       <li><b>Ihr Inserat geht online</b>Innert 2 Werktagen nach Zahlungseingang.</li>
       <li><b>Bestätigung per E-Mail</b>Sobald es online ist, mit den Links zu Homegate, ImmoScout24 und Ihrer Objekt-Website.</li>
     </ol>
+  </div>
+
+  <div class="card hidden" id="paycard">
+    <h2>Jetzt bezahlen</h2>
+    <p class="sub">Am Computer: QR-Code mit der Banking-App scannen. Auf dem Handy: Screenshot machen und in der Banking-App bei «QR-Rechnung scannen» das Bild aus der Galerie wählen, oder die Angaben kopieren.</p>
+    <div class="qrpay">
+      <div class="qr" id="qr" aria-label="Swiss QR-Code zum Bezahlen"></div>
+      <dl class="pd" id="pd"></dl>
+    </div>
+    <p class="note" style="margin-top:18px">Sobald Ihre Zahlung eingegangen ist, prüfen wir Fotos, Texte, Angaben und Preis ein letztes Mal. Ihr Inserat geht innert 2 Werktagen online, und Sie erhalten eine Bestätigung per E-Mail mit allen Links.</p>
   </div>
 
   <div class="card hidden" id="online">
@@ -129,7 +150,7 @@
       ["Objekt erfasst", "Ihre Angaben und Fotos sind bei uns."],
       ["Exposé in Arbeit", "Wir bearbeiten Ihre Fotos und erstellen Exposé und Objekt-Website. Innert 2 Werktagen erhalten Sie den Link zur Vorschau."],
       ["Ihre Freigabe", "Sie prüfen die Vorschau, geben frei und bezahlen " + betrag() + (isBegleitet() ? ". Der Rest von CHF 4'500 wird erst bei der Beurkundung fällig." : ".")],
-      ["Zahlung", "Wir senden Ihnen die QR-Rechnung per E-Mail."],
+      ["Zahlung", "Direkt nach der Freigabe per QR-Code mit Ihrer Banking-App."],
       ["Prüfung und Veröffentlichung", "Nach Zahlungseingang prüfen wir Fotos, Texte, Angaben und Preis. Ihr Inserat geht innert 2 Werktagen online."],
       ["Online", "Sie erhalten die Bestätigung per E-Mail mit allen Links."]
     ];
@@ -141,6 +162,7 @@
     $("stand").classList.remove("hidden");
 
     if (O.status === "vorschau") showReview();
+    if (O.status === "freigegeben") showPay();
     if (O.status === "online" || O.status === "verkauft") showLinks();
     if (O.status === "storniert") { $("stand").classList.add("hidden"); $("lead").textContent = "Dieser Auftrag ist abgeschlossen. Bei Fragen melden Sie sich gerne."; }
   }
@@ -159,6 +181,36 @@
     $("betragNote").textContent = isBegleitet() ? "Startbetrag «Begleitet». Die restlichen CHF 4'500 erst bei der Beurkundung. Ohne Verkauf entfallen sie." : "Einmalig. Keine Verlängerungsgebühren, Ihr Inserat läuft bis zum Verkauf.";
     $("review").classList.remove("hidden");
   }
+
+  /* Swiss QR-Rechnung (SPC 0200), ohne Referenz (NON), mit Mitteilung */
+  function chfFmt(v){ return "CHF " + Number(v).toLocaleString("de-CH", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/’/g, "'"); }
+  function mitteilung(){ return ("Eigenhand " + (O.paket || "") + " " + (O.gemeinde || "") + " " + (O.ref || "")).replace(/\s+/g, " ").trim().slice(0, 140); }
+  function spc(z){
+    return ["SPC","0200","1", z.iban, "S", z.name, "", "", z.plz, z.ort, "CH", "","","","","","","", z.betrag, "CHF",
+            "","","","","","","", "NON", "", mitteilung(), "EPD"].join("\r\n");
+  }
+  function qrSvg(payload){
+    var qr = qrcode(0, "M"); qr.addData(unescape(encodeURIComponent(payload)), "Byte"); qr.make();
+    var n = qr.getModuleCount(), px = 1000, cell = px / n, d = "";
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c)) d += "M" + (c*cell).toFixed(2) + " " + (r*cell).toFixed(2) + "h" + cell.toFixed(2) + "v" + cell.toFixed(2) + "h-" + cell.toFixed(2) + "z";
+    var cs = px*7/46, b = px*0.6/46, x0 = (px-cs)/2, m = px/2, t = cs*0.26, l = cs*0.60;
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + px + ' ' + px + '" shape-rendering="crispEdges"><rect width="' + px + '" height="' + px + '" fill="#fff"/><path d="' + d + '" fill="#000"/>' +
+      '<rect x="' + (x0-b) + '" y="' + (x0-b) + '" width="' + (cs+2*b) + '" height="' + (cs+2*b) + '" fill="#fff"/><rect x="' + x0 + '" y="' + x0 + '" width="' + cs + '" height="' + cs + '" fill="#000"/>' +
+      '<rect x="' + (m-l/2) + '" y="' + (m-t/2) + '" width="' + l + '" height="' + t + '" fill="#fff"/><rect x="' + (m-t/2) + '" y="' + (m-l/2) + '" width="' + t + '" height="' + l + '" fill="#fff"/></svg>';
+  }
+  function showPay(){
+    var z = O.zahlung; if (!z) return;
+    try { $("qr").innerHTML = qrSvg(spc(z)); } catch(e){ $("qr").classList.add("hidden"); }
+    var iban = z.iban.replace(/(.{4})/g, "$1 ").trim();
+    var rows = [["Konto (IBAN)", iban, z.iban], ["Zugunsten von", z.name + ", " + z.plz + " " + z.ort, ""], ["Betrag", chfFmt(z.betrag), z.betrag], ["Mitteilung", mitteilung(), mitteilung()]];
+    $("pd").innerHTML = rows.map(function(r){ return "<dt>" + EH.esc(r[0]) + "</dt><dd>" + EH.esc(r[1]) + "</dd><span>" + (r[2] ? '<button type="button" data-c="' + EH.esc(r[2]) + '">Kopieren</button>' : "") + "</span>"; }).join("");
+    $("paycard").classList.remove("hidden");
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button[data-c]"); if (!b) return;
+    var t = b.getAttribute("data-c");
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ b.textContent = "Kopiert"; setTimeout(function(){ b.textContent = "Kopieren"; }, 1500); }, function(){ prompt("Zum Kopieren", t); });
+  });
 
   function showLinks(){
     var L = [["Ihre Objekt-Website", O.link_objekt], ["Auf Homegate", O.link_homegate], ["Auf ImmoScout24", O.link_immoscout]].filter(function(x){ return x[1]; });
@@ -181,7 +233,9 @@
         "vielen Dank fuer Ihre Freigabe (" + (O.art || "Objekt") + ", " + (O.gemeinde || "") + ", Angebotspreis CHF " + p + ").",
         "",
         "So geht es weiter:",
-        "1. Sie erhalten innert 24 Stunden die QR-Rechnung ueber " + betrag() + ". Bezahlen koennen Sie mit Ihrer Banking- oder TWINT-App.",
+        "1. Bitte bezahlen Sie " + betrag() + " direkt mit dem QR-Code auf Ihrer Seite (Link unten) oder per Ueberweisung:",
+        "   Konto: " + (O.zahlung ? O.zahlung.iban.replace(/(.{4})/g, "$1 ").trim() : "") + ", zugunsten " + (O.zahlung ? O.zahlung.name + ", " + O.zahlung.plz + " " + O.zahlung.ort : ""),
+        "   Mitteilung: " + mitteilung(),
         "2. Sobald Ihre Zahlung eingegangen ist, pruefen wir Fotos, Texte, Angaben und Preis.",
         "3. Ihr Inserat geht innert 2 Werktagen nach Zahlungseingang online.",
         "4. Sie erhalten eine Bestaetigung per E-Mail mit allen Links.",
@@ -193,11 +247,11 @@
         "info@eigenhand.ch / 078 752 81 77"
       ].join("\n");
       EH.mail({ name: O.name, email: O.email, paket: O.paket, objekt: (O.art || "") + ", " + (O.plz || "") + " " + (O.gemeinde || ""),
-                angebotspreis: "CHF " + p, aenderungswuensche: komm, faellig: betrag(), naechster_schritt: "QR-Rechnung im Cockpit erstellen und senden, dann in objekte.html auf 'bezahlt' setzen" },
+                angebotspreis: "CHF " + p, aenderungswuensche: komm, faellig: betrag(), naechster_schritt: "Kunde zahlt per QR-Code (Mitteilung: " + mitteilung() + "). Zahlungseingang pruefen, dann in objekte.html auf bezahlt setzen" },
               "Freigabe erhalten: " + (O.gemeinde || "") + " (" + (O.paket || "") + ")", ar);
       Array.prototype.forEach.call(document.querySelectorAll(".tBetrag"), function(s){ s.textContent = betrag(); });
       $("review").classList.add("hidden"); $("stand").classList.add("hidden");
-      $("thanks").classList.remove("hidden"); window.scrollTo({ top: 0, behavior: "smooth" });
+      $("thanks").classList.remove("hidden"); showPay(); window.scrollTo({ top: 0, behavior: "smooth" });
     }).catch(function(){
       $("go").disabled = false; $("go").textContent = "Freigeben und bezahlen";
       $("err").textContent = "Das hat nicht geklappt. Bitte laden Sie die Seite neu oder rufen Sie uns an: 078 752 81 77.";
