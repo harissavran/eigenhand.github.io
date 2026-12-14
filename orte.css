@@ -96,3 +96,8 @@ footer a{color:#fff}
 .sa-msg.err{color:var(--warn)}
 .sa-msg.ok{background:var(--mint-bg);color:var(--green-d);border-radius:12px;padding:16px 18px}
 .sa-bez{font-size:13px;font-weight:700;color:var(--muted2);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 2px}
+
+.wa-fab{position:fixed;right:18px;bottom:18px;z-index:90;display:flex;align-items:center;gap:8px;background:#25D366;color:#fff;border-radius:999px;padding:12px;box-shadow:0 6px 20px rgba(0,0,0,.22);text-decoration:none;font-weight:600;font-size:15px;line-height:1}
+.wa-fab:hover{background:#1ebe5a}
+.wa-fab .wa-l{display:none;padding-right:6px}
+@media(min-width:900px){.wa-fab{padding:12px 16px 12px 12px}.wa-fab .wa-l{display:inline}}
