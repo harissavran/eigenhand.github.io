@@ -294,6 +294,7 @@
       EH.insert("leads", { name: row.name, email: row.email, tel: row.tel, art: row.art, plz: row.plz, gemeinde: row.gemeinde,
         zi: row.zi, fl: row.fl, bj: row.bj, preis: row.preis_vorstellung, paket: "Online erfasst: " + paket,
         notes: "Objekt online erfasst, " + fotoPaths.length + " Fotos, " + docPaths.length + " Unterlagen. Verwaltung: eigenhand.ch/objekte.html", status: "neu", quelle: "website" }).catch(function(){});
+      EH.confirm({ art: "objekt", id: id });
       var link = location.origin + "/freigabe.html?t=" + token;
       var ar = [
         "Guten Tag " + EH.first(row.name) + ",",

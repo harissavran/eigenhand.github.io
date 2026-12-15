@@ -61,16 +61,22 @@ var EH = (function(){
     var p = {};
     Object.keys(fields).forEach(function(k){ if (fields[k]) p[k] = fields[k]; });
     p._subject = subject; p._captcha = "false"; p._template = "table";
-    if (autoresponse && fields.email) p._autoresponse = autoresponse;
     return fetch(MAIL_ENDPOINT, {
       method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(p)
     }).then(function(r){ if(!r.ok) throw new Error("mail"); return true; }, function(){ return false; });
   }
 
+  /* Bestätigungsmail an den Kunden über die Supabase-Funktion "bestaetigung" (Brevo). */
+  function confirm(body){
+    return fetch(SB_URL + "/functions/v1/bestaetigung", {
+      method: "POST", headers: { "Content-Type": "application/json", "apikey": SB_KEY }, body: JSON.stringify(body)
+    }).then(function(r){ return r.json(); }).catch(function(){ return { ok: false }; });
+  }
+
   function esc(s){ return (s == null ? "" : String(s)).replace(/[&<>"]/g, function(c){ return { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]; }); }
   function first(name){ name = (name || "").trim(); return name ? name.split(/\s+/)[0] : ""; }
 
-  return { SB_URL: SB_URL, SB_KEY: SB_KEY, uuid: uuid, insert: insert, rpc: rpc, upload: upload, shrink: shrink, mail: mail, esc: esc, first: first,
+  return { SB_URL: SB_URL, SB_KEY: SB_KEY, uuid: uuid, insert: insert, rpc: rpc, upload: upload, shrink: shrink, mail: mail, confirm: confirm, esc: esc, first: first,
            PREIS: { selbst: "CHF 1'290", begleitet: "CHF 5'400 (CHF 900 bei Start, CHF 4'500 erst bei Beurkundung)" },
            START: { selbst: "CHF 1'290", begleitet: "CHF 900" } };
 })();

@@ -35,6 +35,7 @@
         val(f, "bemerkungen")
       ].filter(Boolean).join(" | ");
       var typ = "Suchauftrag Käufer" + (mussVerkaufen ? " + muss verkaufen" : "");
+      var id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : null;
       var row = {
         name: val(f, "name"), tel: val(f, "telefon") || null, email: val(f, "email"),
         art: val(f, "objektart") || null, plz: null, gemeinde: gem.join(", "),
@@ -42,18 +43,19 @@
         preis: val(f, "budget") || null, zeit: val(f, "bezug") || null, err: null,
         paket: typ, notes: notes, status: "neu", quelle: "website"
       };
+      if(id) row.id = id;
       var mail = {
         _subject: "Eigenhand-Anfrage: " + typ, _captcha: "false",
         name: row.name, email: row.email, telefon: row.tel || "", objektart: row.art || "",
         gemeinden: row.gemeinde, zimmer_ab: row.zi || "", budget_bis: row.preis || "",
-        bezug: row.zeit || "", hinweise: notes,
-        _autoresponse: "Guten Tag " + row.name + "\n\nDanke für Ihren Suchauftrag. Wir haben ihn gespeichert und melden uns, sobald wir ein passendes Objekt verkaufen. " +
-          "Sie können den Suchauftrag jederzeit löschen lassen: Antworten Sie einfach auf diese E-Mail.\n\nFreundliche Grüsse\nHaris Savran, Eigenhand\n078 752 81 77 · eigenhand.ch"
+        bezug: row.zeit || "", hinweise: notes
       };
       btn.disabled = true; show("Wird gesendet …", false);
       var a = fetch(SB_URL + "/rest/v1/leads", { method: "POST",
         headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json", "Prefer": "return=minimal" },
-        body: JSON.stringify(row) }).then(function(r){ return r.ok; }, function(){ return false; });
+        body: JSON.stringify(row) }).then(function(r){
+          if(r.ok && id) fetch(SB_URL + "/functions/v1/bestaetigung", { method: "POST", headers: { "Content-Type": "application/json", "apikey": SB_KEY }, body: JSON.stringify({ art: "lead", id: id }) }).catch(function(){});
+          return r.ok; }, function(){ return false; });
       var b = fetch(MAIL, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify(mail) }).then(function(r){ return r.ok; }, function(){ return false; });
       Promise.all([a, b]).then(function(res){

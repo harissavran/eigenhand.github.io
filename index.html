@@ -1074,65 +1074,41 @@ footer a{color:#fff}
    hier eintragen. */
 var LEAD_ENDPOINT = "https://formsubmit.co/ajax/d04650ab719b66b27f6d1ffddb37cd96";
 var CONTACT_MAIL = "info@eigenhand.ch";
-/* Kurze, zeichen-robuste Bestaetigungsmail. FormSubmit verschluckt lange
-   Texte und exotische Zeichen, deshalb bewusst schlicht gehalten. */
-function buildAutoresponse(f){
-  var name = (f.name||"").trim();
-  var vorname = name ? name.split(" ")[0] : "";
-  var hallo = vorname ? ("Guten Tag " + vorname) : "Guten Tag";
-  var paket = ((f.buchungstyp || "") + " " + (f.paket || "")).toLowerCase();
-  var was, istPaket = true;
-  if (paket.indexOf("begleitet") >= 0)    was = 'Ihre Anfrage zum Paket "Begleitet" (CHF 5\'400)';
-  else if (paket.indexOf("selbst") >= 0)  was = 'Ihre Anfrage zum Paket "Selbst verkaufen" (CHF 1\'290)';
-  else if (f.buchungstyp && !/ersteinsch|verkaufs-check|bewertung \(lead\)/i.test(f.buchungstyp) && f.paket !== "Online-Bewertung") was = 'Ihre Anfrage "' + f.buchungstyp + '"';
-  else { was = "Ihre Anfrage für den Gratis Verkaufs-Check"; istPaket = false; }
-
-  var teile = [];
-  if (f.objektart) teile.push(f.objektart);
-  if (f.flaeche)   teile.push(f.flaeche + " m2");
-  if (f.gemeinde)  teile.push(f.gemeinde);
-
-  var l = [];
-  l.push(hallo + ",");
-  l.push("");
-  l.push("vielen Dank. " + was + " ist bei uns eingegangen.");
-  if (teile.length) { l.push(""); l.push("Ihre Angaben: " + teile.join(", ")); }
-  if (f.richtwert) {
-    l.push("");
-    l.push("Ihr Online-Richtwert: " + f.richtwert);
-    if (f.ersparnis) l.push("Mehr für Sie als mit Makler: " + f.ersparnis);
-  }
-  l.push("");
-  l.push(istPaket ? "Ich melde mich innert 24 Stunden persönlich mit allen Details und dem Auftrag." : "Ich melde mich innert 24 Stunden persönlich mit der genauen Einschätzung.");
-  if (!istPaket) l.push("Wenn Sie mögen, antworten Sie direkt auf diese E-Mail mit Zimmerzahl, Baujahr, letzten Renovationen und 2-3 Fotos. Dann wird die Einschätzung genauer.");
-  l.push("");
-  l.push("Freundliche Grüsse");
-  l.push("Haris Savran");
-  l.push("Eigenhand");
-  l.push("info@eigenhand.ch / 078 752 81 77");
-  l.push("https://eigenhand.ch");
-  return l.join("\n");
-}
-
 /* Supabase (Datenbank). Publishable Key ist für den Website-Einsatz gedacht und öffentlich.
    Zugriffsregeln: anonym darf nur einfügen, nicht lesen. */
 var SB_URL = "https://mljsvtgzbkvqcnxcrdir.supabase.co";
 var SB_KEY = "sb_publishable_8lxy-lRs0zM1kZ3_qVESLw_Zidi1Q5w";
 
+function ehUuid(){
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  var b = new Uint8Array(16); crypto.getRandomValues(b); b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+  var h = Array.prototype.map.call(b, function(x){ return (x + 256).toString(16).slice(1); }).join("");
+  return h.slice(0,8)+"-"+h.slice(8,12)+"-"+h.slice(12,16)+"-"+h.slice(16,20)+"-"+h.slice(20);
+}
+/* Bestätigungsmail an den Kunden (Supabase-Funktion "bestaetigung", Versand über Brevo).
+   Empfänger und Inhalt liest die Funktion selbst aus der Datenbank. */
+function ehConfirm(body){
+  return fetch(SB_URL + "/functions/v1/bestaetigung", {
+    method: "POST", headers: { "Content-Type": "application/json", "apikey": SB_KEY }, body: JSON.stringify(body)
+  }).then(function(r){ return r.json(); }).catch(function(){ return { ok: false }; });
+}
+
 function sbInsert(fields){
-  var row = {
+  var id = ehUuid();
+  var row = { id: id,
     name: fields.name||null, tel: fields.telefon||null, email: fields.email||null,
     art: fields.objektart||null, plz: fields.plz||null, gemeinde: fields.gemeinde||null,
     zi: fields.zimmer||null, fl: fields.flaeche||null, bj: fields.baujahr||null,
     preis: fields.preisvorstellung||null, zeit: fields.zeithorizont||null, err: fields.erreichbar||null,
     paket: fields.paket||fields.buchungstyp||null, notes: fields.bemerkungen||null,
+    richtwert: fields.richtwert||null, ersparnis: fields.ersparnis||null,
     status: "neu", quelle: "website"
   };
   return fetch(SB_URL + "/rest/v1/leads", {
     method: "POST",
     headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json", "Prefer": "return=minimal" },
     body: JSON.stringify(row)
-  }).then(function(r){ if(!r.ok) throw new Error("db"); return "db"; });
+  }).then(function(r){ if(!r.ok) throw new Error("db"); if(row.email) ehConfirm({ art: "lead", id: id }); return "db"; });
 }
 
 function sbMail(fields, subject){
@@ -1140,7 +1116,6 @@ function sbMail(fields, subject){
   Object.keys(fields).forEach(function(k){ if(fields[k]) payload[k] = fields[k]; });
   payload._subject = subject;
   payload._captcha = "false";
-  if(payload.email){ payload._autoresponse = buildAutoresponse(fields); }
   return fetch(LEAD_ENDPOINT, {
     method: "POST",
     headers: {"Content-Type": "application/json", "Accept": "application/json"},

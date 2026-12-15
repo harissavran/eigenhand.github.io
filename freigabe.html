@@ -227,6 +227,7 @@
     var komm = ($("komm").value || "").trim();
     EH.rpc("objekt_freigeben", { p_token: token, p_preis: p, p_kommentar: komm }).then(function(ok){
       if (!ok) throw new Error("not ok");
+      EH.confirm({ art: "freigabe", token: token });
       var ar = [
         "Guten Tag " + EH.first(O.name) + ",",
         "",
