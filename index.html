@@ -1290,7 +1290,7 @@ function sendLead(fields, subject){
     var fields = {}; new FormData(form).forEach(function(v, k){ fields[k] = v; });
     sendLead(fields, "Eigenhand-Anfrage: " + fields.buchungstyp).then(function(){
       document.getElementById("succTitle").textContent = "Danke, Ihre Anfrage ist bei uns.";
-      document.getElementById("succText").textContent = "Sie erhalten innert 24 Stunden (Montag bis Samstag) eine persönliche Antwort per E-Mail. Falls es dringend ist, schreiben Sie uns an info@eigenhand.ch.";
+      document.getElementById("succText").textContent = "Eine Eingangsbestätigung schicken wir Ihnen gleich per E-Mail, die persönliche Antwort folgt innert 24 Stunden (Montag bis Samstag). Falls es dringend ist, schreiben Sie uns an info@eigenhand.ch.";
       formEl.style.display = "none"; successEl.classList.add("show");
     }).catch(function(){
       submitBtn.disabled = false; submitBtn.textContent = "Nochmals versuchen";
@@ -1316,7 +1316,7 @@ function sendLead(fields, subject){
     var fields = {}; new FormData(f).forEach(function(v, k){ fields[k] = v; });
     sendLead(fields, "Eigenhand-Anfrage: Verkaufs-Check").then(function(){
       btn.textContent = "Gesendet";
-      msg.textContent = "Danke. Wir melden uns innert 24 Stunden (Montag bis Samstag) persönlich mit Ihrem Verkaufs-Check per E-Mail.";
+      msg.textContent = "Danke. Eine Eingangsbestätigung ist unterwegs in Ihr Postfach. Ihren Verkaufs-Check erhalten Sie innert 24 Stunden (Montag bis Samstag).";
       msg.style.color = "var(--green)";
     }).catch(function(){
       btn.disabled = false; btn.textContent = "Nochmals versuchen";
