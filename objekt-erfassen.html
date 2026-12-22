@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Exposé gratis starten – Immobilie selbst verkaufen | Eigenhand</title>
+<title>Exposé gratis erstellen – Immobilie selbst verkaufen | Eigenhand</title>
 <meta name="description" content="Erfassen Sie Ihre Wohnung oder Ihr Haus online, laden Sie Fotos hoch und erhalten Sie Ihr fertiges Exposé zur Ansicht. Bezahlt wird erst nach Ihrer Freigabe.">
 <link rel="canonical" href="https://eigenhand.ch/objekt-erfassen.html">
 <meta name="theme-color" content="#123D2F">
@@ -51,7 +51,6 @@ details.opt-mehr .fgrid{margin-top:8px}
 .navrow .btn.sec{min-width:110px}
 .thumb.titel{outline:3px solid var(--green);outline-offset:-3px}
 .thumb.titel::after{content:"Titelbild";position:absolute;left:0;bottom:0;background:var(--green);color:#fff;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:0 6px 0 0}
-.er-blatt .xp-cover{aspect-ratio:16/9}
 .thumb img{cursor:pointer}
 .sicher{font-size:14px;color:var(--muted2);margin-top:14px}
 @media(max-width:940px){
@@ -59,7 +58,7 @@ details.opt-mehr .fgrid{margin-top:8px}
   .er-blatt{position:static}
   .er[data-s="1"] .er-blatt,.er[data-s="4"] .er-blatt{order:2}
   .er[data-s="2"] .er-blatt,.er[data-s="3"] .er-blatt{order:-1}
-  .er[data-s="2"] .xp-fakten,.er[data-s="2"] .xp-b,.er[data-s="2"] .xp-foot,.er[data-s="2"] .unter{display:none}
+  .er[data-s="2"] .xp-fakten,.er[data-s="2"] .xp-text,.er[data-s="2"] .xp-aus,.er[data-s="2"] .xp-lage,.er[data-s="2"] .xp-foot,.er[data-s="2"] .unter{display:none}
   .er[data-s="2"] .xp-cover{aspect-ratio:16/8}
 }
 @media(max-width:620px){.wrap{padding:0 16px}.er-kopf{padding:26px 0 18px}.card{padding:22px 18px 22px}.fgrid.eng{grid-template-columns:1fr 1fr}}
@@ -76,7 +75,7 @@ details.opt-mehr .fgrid{margin-top:8px}
     <nav class="links" aria-label="Hauptnavigation">
       <a href="index.html#preise">Preise</a>
       <a href="foto-anleitung.html">Foto-Anleitung</a>
-      <a href="tel:+41787528177" class="btn">078 752 81 77</a>
+      <a href="https://wa.me/41787528177?text=Hallo%20Eigenhand%2C%20ich%20habe%20eine%20Frage%20zum%20Verkauf%20meiner%20Immobilie." target="_blank" rel="noopener" class="btn">Fragen? WhatsApp</a>
     </nav>
   </div>
 </header>
@@ -172,15 +171,8 @@ details.opt-mehr .fgrid{margin-top:8px}
         <div class="f"><label for="email">E-Mail</label><input id="email" type="email" autocomplete="email"><p class="err">Diese E-Mail-Adresse ist nicht vollständig</p></div>
         <div class="f"><label for="tel">Telefon <span class="opt">(optional)</span></label><input id="tel" type="tel" autocomplete="tel"></div>
       </div>
-      <div class="f" style="margin-top:20px">
-        <span class="lab">Wer zeigt Ihr Zuhause den Käufern?</span>
-        <div class="pk-choice" id="pk">
-          <label class="on"><input type="radio" name="paket" value="Selbst verkaufen" checked><b>Ich selbst</b><span class="pp">CHF 1'290</span><small>«Selbst verkaufen». Inserat, bis verkauft ist.</small></label>
-          <label><input type="radio" name="paket" value="Begleitet"><b>Eigenhand</b><span class="pp">CHF 5'400</span><small>«Begleitet». CHF 900 beim Start, der Rest erst bei der Beurkundung.</small></label>
-        </div>
-        <p class="sicher" style="margin-top:9px">Sie können später wechseln. Bezahltes wird angerechnet.</p>
-      </div>
-      <div class="note" style="margin-top:18px"><b>Heute zahlen Sie nichts.</b> Erst wenn Sie das fertige Exposé freigeben.</div>
+      <div class="note" style="margin-top:18px"><b>Heute zahlen Sie nichts.</b> «Selbst verkaufen» kostet einmalig CHF 1'290, erst wenn Sie das fertige Exposé freigeben.</div>
+      <p class="sicher">Sie möchten die Besichtigungen lieber abgeben? <a href="begleitet.html">Verkaufen lassen für CHF 5'400</a></p>
       <label class="consent" id="consentBox" style="margin-top:16px"><input type="checkbox" id="consent"><span>Ich bin Eigentümer oder zum Verkauf berechtigt. Eigenhand darf meine Angaben und Fotos für Exposé und Inserat verwenden und mich dazu kontaktieren (<a href="index.html#datenschutz">Datenschutz</a>, <a href="index.html#agb">AGB</a>).</span></label>
       <div class="navrow"><button type="button" class="btn sec" id="b3">Zurück</button><button type="submit" class="btn" id="send">Exposé gratis erstellen lassen</button></div>
       <div class="hidden" id="prog">
@@ -227,10 +219,8 @@ details.opt-mehr .fgrid{margin-top:8px}
   var FOTOS = [], DOCS = [];
   var MAX_F = 40, MAX_D = 15;
 
-  /* Paket aus der URL vorwählen: ?paket=begleitet */
-  try { if (/begleit/i.test(new URLSearchParams(location.search).get("paket") || "")) { document.querySelector('input[name="paket"][value="Begleitet"]').checked = true; } } catch(e){}
-  function syncPk(){ Array.prototype.forEach.call(document.querySelectorAll("#pk label"), function(l){ l.classList.toggle("on", l.querySelector("input").checked); }); }
-  $("pk").addEventListener("change", syncPk); syncPk();
+  /* Alte Links mit ?paket=begleitet führen auf die eigene Seite */
+  try { if (/begleit/i.test(new URLSearchParams(location.search).get("paket") || "")) location.replace("begleitet.html"); } catch(e){}
 
   var TITEL = ["", "Schritt 1 von 3", "Schritt 2 von 3, Fotos", "Schritt 3 von 3, fast fertig"];
   function show(n){
@@ -341,7 +331,7 @@ details.opt-mehr .fgrid{margin-top:8px}
     if (val("hp")) { finish("x"); return; }
 
     var id = EH.uuid(), token = EH.uuid();
-    var paket = document.querySelector('input[name="paket"]:checked').value;
+    var paket = "Selbst verkaufen";
     var aus = Array.prototype.map.call(document.querySelectorAll("#aus input:checked"), function(i){ return i.value; }).join(", ");
     var total = FOTOS.length + DOCS.length, done = 0, fotoPaths = [], docPaths = [];
     $("send").disabled = true; $("b3").disabled = true; $("prog").classList.remove("hidden"); $("err3").classList.add("hidden");
