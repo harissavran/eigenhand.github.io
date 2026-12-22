@@ -13,6 +13,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://eigenhand.ch/termin.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://eigenhand.ch/objekt-erfassen.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
