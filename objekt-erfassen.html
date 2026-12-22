@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Objekt erfassen – Immobilie selbst verkaufen | Eigenhand</title>
+<title>Exposé gratis starten – Immobilie selbst verkaufen | Eigenhand</title>
 <meta name="description" content="Erfassen Sie Ihre Wohnung oder Ihr Haus online, laden Sie Fotos hoch und erhalten Sie Ihr fertiges Exposé zur Ansicht. Bezahlt wird erst nach Ihrer Freigabe.">
 <link rel="canonical" href="https://eigenhand.ch/objekt-erfassen.html">
 <meta name="theme-color" content="#123D2F">
@@ -13,140 +13,175 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/orte.css">
-<link rel="stylesheet" href="/selbst.css">
+<link rel="stylesheet" href="orte.css">
+<link rel="stylesheet" href="selbst.css">
+<link rel="stylesheet" href="expose.css">
+<style>
+.wrap{max-width:1120px}
+header .bar{max-width:1120px}
+.er-kopf{padding:40px 0 26px}
+.er-kopf h1{font-size:clamp(31px,4.4vw,46px);letter-spacing:-.03em;text-wrap:balance}
+.er{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,410px);gap:52px;align-items:start;padding-bottom:70px}
+.er-blatt{position:sticky;top:96px}
+.er-blatt .unter{font-size:14.5px;color:var(--muted);margin-top:16px;line-height:1.5}
+.weg{display:flex;gap:6px;margin-bottom:8px}
+.weg i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.weg i.an{background:var(--green)}
+.wegtext{font-size:15px;color:var(--muted);margin-bottom:16px}
+.card{padding:28px 30px 30px}
+.card h2{font-size:26px;letter-spacing:-.025em}
+.f label,.f .lab{font-size:15px}
+.f input,.f select{height:50px}
+.f input[type=checkbox],.f input[type=radio]{height:auto;margin-top:0}
+.pk-choice small{font-weight:500}
+.er{padding-top:4px}.er-kopf.hidden+.er{padding-top:28px}
+.f textarea,.f select,.f input{border-color:#C9C6BC}
+.chips label{padding:10px 15px;background:#fff;border-color:#C9C6BC;font-weight:600;border-radius:10px}
+.chips label:has(input:checked){background:var(--mint-bg);border-color:var(--green);color:var(--green-d)}
+.chips label:focus-within,.pk-choice label:focus-within{outline:3px solid var(--mint);outline-offset:1px}
+details.opt-mehr{margin-top:20px;border-top:1px solid var(--line);padding-top:6px}
+details.opt-mehr summary{cursor:pointer;font-weight:700;color:var(--green);padding:12px 0;list-style:none;font-size:16px}
+details.opt-mehr summary::-webkit-details-marker{display:none}
+details.opt-mehr summary::after{content:"+";float:right;font-size:22px;line-height:1}
+details.opt-mehr[open] summary::after{content:"−"}
+details.opt-mehr .fgrid{margin-top:8px}
+.navrow .btn{min-height:54px;font-size:17px}
+.navrow .btn:not(.sec){flex:1}
+.navrow .btn.sec{min-width:110px}
+.thumb.titel{outline:3px solid var(--green);outline-offset:-3px}
+.thumb.titel::after{content:"Titelbild";position:absolute;left:0;bottom:0;background:var(--green);color:#fff;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:0 6px 0 0}
+.thumb img{cursor:pointer}
+.sicher{font-size:14px;color:var(--muted2);margin-top:14px}
+@media(max-width:940px){
+  .er{grid-template-columns:minmax(0,1fr);gap:26px}
+  .er-blatt{position:static}
+  .er[data-s="1"] .er-blatt,.er[data-s="4"] .er-blatt{order:2}
+  .er[data-s="2"] .er-blatt,.er[data-s="3"] .er-blatt{order:-1}
+  .er[data-s="2"] .xp-facts,.er[data-s="2"] .xp-text,.er[data-s="2"] .xp-foot,.er[data-s="2"] .unter{display:none}
+  .er[data-s="2"] .xp-b{padding:14px 18px 16px}
+  .er[data-s="2"] .xp-cover{aspect-ratio:16/8}
+}
+@media(max-width:620px){.wrap{padding:0 16px}.er-kopf{padding:26px 0 18px}.card{padding:22px 18px 22px}.fgrid.eng{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 
 <header>
   <div class="bar">
-    <a class="brand" href="/" aria-label="Eigenhand Startseite">
-      <img src="/img/logo.png" alt="" style="height:27px;width:auto;display:block">Eigenhand
+    <a class="brand" href="index.html" aria-label="Eigenhand Startseite">
+      <img src="img/logo.png" alt="" style="height:27px;width:auto;display:block">Eigenhand
     </a>
     <nav class="links" aria-label="Hauptnavigation">
-      <a href="/#preise">Preise</a>
-      <a href="/foto-anleitung.html">Foto-Anleitung</a>
+      <a href="index.html#preise">Preise</a>
+      <a href="foto-anleitung.html">Foto-Anleitung</a>
       <a href="tel:+41787528177" class="btn">078 752 81 77</a>
     </nav>
   </div>
 </header>
 
 <div class="wrap">
-  <p class="crumb"><a href="/">Eigenhand</a> › Objekt erfassen</p>
-  <div class="top" style="padding-bottom:24px">
-    <h1>Ihr Objekt erfassen</h1>
-    <p class="lead">Rund 15 Minuten. Danach erstellen wir Ihr Exposé und Ihre Objekt-Website. Sie sehen alles fertig, bevor Sie etwas bezahlen.</p>
+  <div class="er-kopf" id="kopf">
+    <h1>Ihr Exposé, Schritt für Schritt</h1>
+    <p class="lead" style="margin-top:10px">Drei Schritte, rund 10 Minuten. Bezahlt wird erst, wenn Ihnen das fertige Exposé gefällt.</p>
   </div>
-
-  <div class="card" id="intro">
-    <h2>So geht es weiter</h2>
-    <ol class="flow">
-      <li class="now"><b>Sie erfassen Ihr Objekt und laden Fotos hoch</b>Kostenlos und unverbindlich.</li>
-      <li><b>Wir erstellen Exposé und Objekt-Website</b>Wir bearbeiten Ihre Fotos professionell. Innert 2 Werktagen erhalten Sie den Link zur Vorschau.</li>
-      <li><b>Sie prüfen, geben frei und bezahlen</b>Erst jetzt wird der Festpreis fällig. Sie bezahlen sofort per QR-Code mit Ihrer Banking-App.</li>
-      <li><b>Wir prüfen alles und schalten Ihr Inserat</b>Fotos, Texte, Angaben und Preis. Ihr Inserat geht innert 2 Werktagen nach Zahlungseingang online.</li>
-      <li><b>Bestätigung per E-Mail</b>Mit den Links zu Homegate, ImmoScout24 und Ihrer Objekt-Website.</li>
-    </ol>
-  </div>
-
-  <div class="steps-bar" aria-hidden="true">
-    <span id="sb1" class="on">1 · Ihr Objekt</span>
-    <span id="sb2">2 · Fotos und Unterlagen</span>
-    <span id="sb3">3 · Kontakt</span>
-  </div>
+  <div class="er" id="er" data-s="1">
+  <div>
+  <div id="fort"><div class="weg" aria-hidden="true"><i id="sb1" class="an"></i><i id="sb2"></i><i id="sb3"></i></div>
+  <p class="wegtext" id="wegtext" role="status">Schritt 1 von 3</p></div>
 
   <form id="ef" novalidate>
     <div class="hp" aria-hidden="true"><label>Bitte leer lassen <input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
 
-    <!-- Schritt 1 -->
     <div class="card" id="s1">
-      <h2>Ihr Objekt</h2>
-      <p class="sub">Je genauer Ihre Angaben, desto besser wird Ihr Exposé. Felder ohne «optional» brauchen wir.</p>
-
-      <div class="f full" style="margin-bottom:18px">
-        <span class="lab">Wie möchten Sie verkaufen?</span>
-        <div class="pk-choice" id="pk">
-          <label class="on"><input type="radio" name="paket" value="Selbst verkaufen" checked><b>Selbst verkaufen</b><span class="pp">CHF 1'290</span><small>Sie führen Besichtigungen und Verhandlung selbst. Inserat bis zum Verkauf.</small></label>
-          <label><input type="radio" name="paket" value="Begleitet"><b>Begleitet</b><span class="pp">CHF 5'400</span><small>Wir übernehmen Anfragen, Besichtigungen und Verhandlung. CHF 900 bei Start, Rest erst bei Beurkundung.</small></label>
-        </div>
-      </div>
-
-      <div class="fgrid">
-        <div class="f"><label for="art">Objektart</label>
+      <h2>Was verkaufen Sie?</h2>
+      <div class="fgrid eng" style="margin-top:18px">
+        <div class="f full"><label for="art">Objekt</label>
           <select id="art"><option value="">Bitte wählen</option><option>Eigentumswohnung</option><option>Einfamilienhaus</option><option>Reihenhaus / Doppelhaushälfte</option><option>Mehrfamilienhaus</option><option>Anderes</option></select>
-          <p class="err">Bitte Objektart wählen</p></div>
-        <div class="f"><label for="zustand">Zustand</label>
+          <p class="err">Wählen Sie Ihr Objekt</p></div>
+        <div class="f"><label for="plz">PLZ</label><input id="plz" inputmode="numeric" maxlength="4" placeholder="8302" autocomplete="postal-code"><p class="err">Vier Ziffern</p></div>
+        <div class="f"><label for="gemeinde">Gemeinde</label><input id="gemeinde" placeholder="Kloten"><p class="err">Geben Sie die Gemeinde ein</p></div>
+        <div class="f"><label for="fl">Wohnfläche m²</label><input id="fl" type="number" inputmode="numeric" min="10" placeholder="110"><p class="err">Geben Sie die Fläche ein</p></div>
+        <div class="f"><label for="zi">Zimmer</label><input id="zi" type="number" inputmode="decimal" step="0.5" min="1" placeholder="4.5"><p class="err">Geben Sie die Zimmerzahl ein</p></div>
+        <div class="f full"><label for="zustand">Zustand</label>
           <select id="zustand"><option>Gut / gepflegt</option><option>Neuwertig / renoviert</option><option>Mittel</option><option>Renovationsbedürftig</option></select></div>
-        <div class="f full"><label for="strasse">Strasse und Nummer <span class="opt">(erscheint nur, wenn Sie das möchten)</span></label><input id="strasse" autocomplete="street-address" placeholder="Musterstrasse 12"></div>
-        <div class="f"><label for="plz">PLZ</label><input id="plz" inputmode="numeric" maxlength="4" placeholder="8302"><p class="err">4-stellige PLZ</p></div>
-        <div class="f"><label for="gemeinde">Gemeinde</label><input id="gemeinde" placeholder="Kloten"><p class="err">Bitte Gemeinde eingeben</p></div>
-        <div class="f"><label for="fl">Wohnfläche in m²</label><input id="fl" type="number" inputmode="numeric" min="10" placeholder="110"><p class="err">Bitte Wohnfläche eingeben</p></div>
-        <div class="f"><label for="zi">Zimmer</label><input id="zi" type="number" inputmode="decimal" step="0.5" min="1" placeholder="4.5"><p class="err">Bitte Zimmerzahl eingeben</p></div>
-        <div class="f"><label for="bj">Baujahr <span class="opt">(optional)</span></label><input id="bj" type="number" inputmode="numeric" placeholder="1998"></div>
-        <div class="f"><label for="etage">Etage <span class="opt">(optional)</span></label><input id="etage" placeholder="z. B. 2. OG"></div>
-        <div class="f full"><label for="renovation">Letzte Renovationen <span class="opt">(optional)</span></label><input id="renovation" placeholder="z. B. Küche 2019, Bad 2021, Heizung 2022"></div>
-        <div class="f full"><span class="lab">Ausstattung <span class="opt">(optional)</span></span>
-          <div class="chips" id="aus">
-            <label><input type="checkbox" value="Balkon / Terrasse">Balkon / Terrasse</label>
+        <div class="f full"><span class="lab" id="l_aus">Was gehört dazu? <span class="opt">(optional)</span></span>
+          <div class="chips" id="aus" role="group" aria-labelledby="l_aus">
+            <label><input type="checkbox" value="Balkon">Balkon</label>
+            <label><input type="checkbox" value="Terrasse">Terrasse</label>
             <label><input type="checkbox" value="Garten">Garten</label>
-            <label><input type="checkbox" value="Lift">Lift</label>
-            <label><input type="checkbox" value="Garage / Tiefgarage">Garage / Tiefgarage</label>
-            <label><input type="checkbox" value="Aussenparkplatz">Aussenparkplatz</label>
-            <label><input type="checkbox" value="Keller / Estrich">Keller / Estrich</label>
             <label><input type="checkbox" value="Aussicht">Aussicht</label>
+            <label><input type="checkbox" value="Lift">Lift</label>
+            <label><input type="checkbox" value="Garage / Tiefgarage">Garage</label>
+            <label><input type="checkbox" value="Aussenparkplatz">Aussenparkplatz</label>
+            <label><input type="checkbox" value="Keller / Estrich">Keller, Estrich</label>
             <label><input type="checkbox" value="Cheminée">Cheminée</label>
             <label><input type="checkbox" value="Wärmepumpe">Wärmepumpe</label>
             <label><input type="checkbox" value="Solaranlage">Solaranlage</label>
             <label><input type="checkbox" value="Waschturm in der Wohnung">Eigene Waschmaschine</label>
           </div></div>
-        <div class="f"><label for="preis">Ihre Preisvorstellung in CHF <span class="opt">(optional)</span></label><input id="preis" inputmode="numeric" placeholder="950'000"></div>
-        <div class="f"><label for="frei">Bezug ab <span class="opt">(optional)</span></label><input id="frei" placeholder="z. B. nach Vereinbarung"></div>
-        <div class="f full"><label for="beschr">Was macht Ihr Zuhause besonders? <span class="opt">(optional)</span></label><textarea id="beschr" placeholder="Lage, Licht, Nachbarschaft, Schulweg, was Sie hier am meisten mögen ..."></textarea></div>
       </div>
-      <div class="navrow"><span></span><button type="button" class="btn" id="n1">Weiter zu den Fotos</button></div>
+      <details class="opt-mehr" id="mehr">
+        <summary>Mehr Angaben für ein besseres Exposé (optional)</summary>
+        <div class="fgrid">
+          <div class="f full"><label for="beschr">Was mögen Sie an Ihrem Zuhause am meisten?</label><textarea id="beschr" placeholder="Zum Beispiel: Morgensonne in der Küche, ruhige Strasse, Schule um die Ecke"></textarea></div>
+          <div class="f full"><label for="strasse">Strasse und Nummer <span class="opt">(erscheint nur, wenn Sie das möchten)</span></label><input id="strasse" autocomplete="street-address" placeholder="Musterstrasse 12"></div>
+          <div class="f"><label for="bj">Baujahr</label><input id="bj" type="number" inputmode="numeric" placeholder="1998"></div>
+          <div class="f"><label for="etage">Etage</label><input id="etage" placeholder="2. OG"></div>
+          <div class="f full"><label for="renovation">Letzte Renovationen</label><input id="renovation" placeholder="Küche 2019, Bad 2021, Heizung 2022"></div>
+          <div class="f"><label for="preis">Ihre Preisvorstellung in CHF</label><input id="preis" inputmode="numeric" placeholder="950'000"></div>
+          <div class="f"><label for="frei">Bezug ab</label><input id="frei" placeholder="nach Vereinbarung"></div>
+        </div>
+      </details>
+      <div class="navrow"><button type="button" class="btn" id="n1">Weiter zu den Fotos</button></div>
+      <p class="sicher">Ihre Angaben bleiben auf diesem Gerät gespeichert, bis Sie absenden.</p>
     </div>
 
-    <!-- Schritt 2 -->
     <div class="card hidden" id="s2">
-      <h2>Fotos und Unterlagen</h2>
-      <p class="sub">Fotografieren Sie mit dem Handy nach unserer <a href="/foto-anleitung.html" target="_blank" rel="noopener">Foto-Anleitung</a>. Wir bearbeiten jedes Bild professionell, bevor es online geht.</p>
-      <div class="note" style="margin-bottom:16px"><b>Kurz zusammengefasst:</b> Tageslicht, alle Lampen an, aufgeräumt, Querformat, Handy auf Brusthöhe und gerade halten. Pro Raum ein bis zwei Bilder aus der Ecke, dazu Aussenansicht, Balkon oder Garten und Aussicht.</div>
-
+      <h2>Zeigen Sie Ihr Zuhause</h2>
+      <p class="sub">Handyfotos genügen, wir bearbeiten jedes Bild professionell. Tippen Sie auf ein Foto, um es als Titelbild zu wählen.</p>
       <div class="drop" id="dropF" tabindex="0" role="button" aria-label="Fotos auswählen">
-        <b>Fotos auswählen oder hierher ziehen</b>
-        <span>Empfohlen 10 bis 25 Bilder · JPG, PNG oder HEIC</span>
+        <b>Fotos auswählen</b>
+        <span>Am besten 10 bis 25 Bilder, JPG, PNG oder HEIC</span>
         <input type="file" id="fileF" accept="image/*" multiple>
       </div>
       <div class="thumbs" id="thF"></div>
       <p class="count" id="cntF">Noch keine Fotos ausgewählt.</p>
-
-      <label class="consent" style="margin-top:14px"><input type="checkbox" id="spaeter"><span>Ich habe noch keine guten Fotos. Bitte meldet euch, wenn nötig kommt Eigenhand vorbei.</span></label>
-
-      <h3 style="margin-top:26px">Unterlagen <span style="font-weight:500;color:var(--muted2);font-size:15px">(optional, gerne auch später)</span></h3>
-      <p style="color:var(--muted);font-size:15px;margin:4px 0 12px">Grundriss, Grundbuchauszug, Nebenkostenabrechnung, Reglement der Stockwerkeigentümer. Fotos von Papieren genügen.</p>
-      <div class="drop" id="dropD" tabindex="0" role="button" aria-label="Unterlagen auswählen">
-        <b>Unterlagen auswählen</b>
-        <span>PDF oder Fotos</span>
-        <input type="file" id="fileD" accept="application/pdf,image/*" multiple>
-      </div>
-      <div class="thumbs" id="thD"></div>
-
-      <p class="warnnote hidden" id="err2" style="margin-top:14px">Bitte laden Sie mindestens ein Foto hoch oder wählen Sie «Ich habe noch keine guten Fotos».</p>
+      <div class="note" style="margin-top:14px"><b>So gelingen die Bilder:</b> Tageslicht, alle Lampen an, aufräumen, Querformat, Handy auf Brusthöhe. <a href="foto-anleitung.html" target="_blank" rel="noopener">Ganze Foto-Anleitung</a></div>
+      <label class="consent" style="margin-top:16px"><input type="checkbox" id="spaeter"><span>Ich habe noch keine guten Fotos. Bitte melden Sie sich bei mir.</span></label>
+      <details class="opt-mehr">
+        <summary>Unterlagen mitschicken (optional, geht auch später)</summary>
+        <p style="color:var(--muted);font-size:15px;margin:4px 0 12px">Grundriss, Grundbuchauszug, Nebenkostenabrechnung, Reglement der Stockwerkeigentümer. Fotos von Papieren genügen.</p>
+        <div class="drop" id="dropD" tabindex="0" role="button" aria-label="Unterlagen auswählen">
+          <b>Unterlagen auswählen</b>
+          <span>PDF oder Fotos</span>
+          <input type="file" id="fileD" accept="application/pdf,image/*" multiple>
+        </div>
+        <div class="thumbs" id="thD"></div>
+      </details>
+      <p class="warnnote hidden" id="err2" style="margin-top:14px">Wählen Sie mindestens ein Foto aus oder kreuzen Sie «Ich habe noch keine guten Fotos» an.</p>
       <div class="navrow"><button type="button" class="btn sec" id="b2">Zurück</button><button type="button" class="btn" id="n2">Weiter</button></div>
     </div>
 
-    <!-- Schritt 3 -->
     <div class="card hidden" id="s3">
-      <h2>Ihre Kontaktdaten</h2>
-      <p class="sub">An diese Adresse senden wir den Link zu Ihrer Exposé-Vorschau.</p>
+      <h2>Wohin dürfen wir das fertige Exposé schicken?</h2>
+      <p class="sub">Innert 2 Werktagen erhalten Sie den Link zur Vorschau, mit bearbeiteten Fotos und Preisschätzung.</p>
       <div class="fgrid">
-        <div class="f full"><label for="name">Vor- und Nachname</label><input id="name" autocomplete="name"><p class="err">Bitte Namen eingeben</p></div>
-        <div class="f"><label for="email">E-Mail</label><input id="email" type="email" autocomplete="email"><p class="err">Bitte gültige E-Mail eingeben</p></div>
+        <div class="f full"><label for="name">Vor- und Nachname</label><input id="name" autocomplete="name"><p class="err">Geben Sie Ihren Namen ein</p></div>
+        <div class="f"><label for="email">E-Mail</label><input id="email" type="email" autocomplete="email"><p class="err">Diese E-Mail-Adresse ist nicht vollständig</p></div>
         <div class="f"><label for="tel">Telefon <span class="opt">(optional)</span></label><input id="tel" type="tel" autocomplete="tel"></div>
       </div>
-      <div class="note" style="margin-top:18px"><b>Noch nichts zu bezahlen.</b> Sie sehen zuerst Ihr fertiges Exposé. Bezahlt wird erst, wenn Sie es freigeben.</div>
-      <label class="consent" id="consentBox" style="margin-top:16px"><input type="checkbox" id="consent"><span>Ich bin Eigentümer oder zum Verkauf berechtigt. Ich bin einverstanden, dass Eigenhand meine Angaben und Fotos für Exposé und Inserat verwendet und mich dazu kontaktiert (<a href="/#datenschutz">Datenschutz</a>, <a href="/#agb">AGB</a>).</span></label>
-      <div class="navrow"><button type="button" class="btn sec" id="b3">Zurück</button><button type="submit" class="btn" id="send">Objekt absenden</button></div>
+      <div class="f" style="margin-top:20px">
+        <span class="lab">Wer zeigt Ihr Zuhause den Käufern?</span>
+        <div class="pk-choice" id="pk">
+          <label class="on"><input type="radio" name="paket" value="Selbst verkaufen" checked><b>Ich selbst</b><span class="pp">CHF 1'290</span><small>«Selbst verkaufen». Inserat, bis verkauft ist.</small></label>
+          <label><input type="radio" name="paket" value="Begleitet"><b>Eigenhand</b><span class="pp">CHF 5'400</span><small>«Begleitet». CHF 900 beim Start, der Rest erst bei der Beurkundung.</small></label>
+        </div>
+        <p class="sicher" style="margin-top:9px">Sie können später wechseln. Bezahltes wird angerechnet.</p>
+      </div>
+      <div class="note" style="margin-top:18px"><b>Heute zahlen Sie nichts.</b> Erst wenn Sie das fertige Exposé freigeben.</div>
+      <label class="consent" id="consentBox" style="margin-top:16px"><input type="checkbox" id="consent"><span>Ich bin Eigentümer oder zum Verkauf berechtigt. Eigenhand darf meine Angaben und Fotos für Exposé und Inserat verwenden und mich dazu kontaktieren (<a href="index.html#datenschutz">Datenschutz</a>, <a href="index.html#agb">AGB</a>).</span></label>
+      <div class="navrow"><button type="button" class="btn sec" id="b3">Zurück</button><button type="submit" class="btn" id="send">Exposé gratis erstellen lassen</button></div>
       <div class="hidden" id="prog">
         <div class="progress"><i id="bar"></i></div>
         <p class="pmsg" id="pmsg">Wird hochgeladen …</p>
@@ -156,7 +191,7 @@
   </form>
 
   <!-- Erfolg -->
-  <div class="card hidden" id="done">
+  <div class="card hidden" id="done" tabindex="-1">
     <div class="ok-box">
       <div class="ic"><svg width="30" height="30" viewBox="0 0 20 20" fill="none" stroke="#1D5B46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg></div>
       <h2 id="doneTitle">Danke, Ihr Objekt ist bei uns.</h2>
@@ -171,13 +206,20 @@
     <p class="note" style="margin-top:8px"><b>Bitte speichern:</b> Ihren aktuellen Stand sehen Sie jederzeit unter diesem persönlichen Link: <a id="statusLink" href="#">Mein Verkauf</a>. Bitte nicht weitergeben.</p>
     <p style="color:var(--muted);font-size:15px;margin-top:16px">Fragen? <a href="tel:+41787528177">078 752 81 77</a> oder <a href="mailto:info@eigenhand.ch">info@eigenhand.ch</a></p>
   </div>
+  </div>
+  <div class="er-blatt" id="blattbox">
+    <div id="blatt"></div>
+    <p class="unter">Das ist Ihr Entwurf. In der fertigen Version sind Fotos und Text überarbeitet, und die Preisschätzung ist dabei.</p>
+  </div>
+  </div>
 </div>
 
 <footer class="sf">
-  <div class="wrap">Eigenhand · 8302 Kloten · <a href="mailto:info@eigenhand.ch">info@eigenhand.ch</a> · <a href="/#impressum">Impressum</a> · <a href="/#datenschutz">Datenschutz</a> · <a href="/#agb">AGB</a></div>
+  <div class="wrap">Eigenhand · 8302 Kloten · <a href="mailto:info@eigenhand.ch">info@eigenhand.ch</a> · <a href="index.html#impressum">Impressum</a> · <a href="index.html#datenschutz">Datenschutz</a> · <a href="index.html#agb">AGB</a></div>
 </footer>
 
-<script src="/selbst.js"></script>
+<script src="selbst.js"></script>
+<script src="expose.js"></script>
 <script>
 (function(){
   function $(id){ return document.getElementById(id); }
@@ -189,10 +231,11 @@
   function syncPk(){ Array.prototype.forEach.call(document.querySelectorAll("#pk label"), function(l){ l.classList.toggle("on", l.querySelector("input").checked); }); }
   $("pk").addEventListener("change", syncPk); syncPk();
 
+  var TITEL = ["", "Schritt 1 von 3", "Schritt 2 von 3, Fotos", "Schritt 3 von 3, fast fertig"];
   function show(n){
-    [1,2,3].forEach(function(i){ $("s"+i).classList.toggle("hidden", i!==n); $("sb"+i).className = i<n ? "done" : (i===n ? "on" : ""); });
-    $("intro").classList.toggle("hidden", n!==1);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    [1,2,3].forEach(function(i){ $("s"+i).classList.toggle("hidden", i!==n); $("sb"+i).className = i<=n ? "an" : ""; });
+    $("wegtext").textContent = TITEL[n]; $("er").setAttribute("data-s", n); $("kopf").classList.toggle("hidden", n!==1);
+    window.scrollTo({ top: 0, behavior: "auto" });
   }
   function need(id, ok){ var f = $(id).closest(".f"); f.classList.toggle("bad", !ok); return ok; }
   function val(id){ return ($(id).value || "").trim(); }
@@ -210,6 +253,40 @@
   });
   $("b3").addEventListener("click", function(){ show(2); });
 
+  /* Live-Exposé: füllt sich mit jeder Eingabe */
+  var FELDER = ["art","plz","gemeinde","fl","zi","zustand","beschr","strasse","bj","etage","renovation","preis","frei"];
+  var cover = null, coverUrl = "";
+  function angaben(){
+    var d = {}; FELDER.forEach(function(k){ d[k] = val(k); });
+    d.aus = Array.prototype.map.call(document.querySelectorAll("#aus input:checked"), function(i){ return i.value; });
+    var p = d.preis.replace(/[^\d]/g, ""); d.preis = p.length > 4 ? "CHF " + p.replace(/\B(?=(\d{3})+(?!\d))/g, "'") : "";
+    return d;
+  }
+  function blatt(){
+    var f = FOTOS[0] && /^image\/(jpeg|png|webp|gif)$/i.test(FOTOS[0].type) ? FOTOS[0] : null;
+    if (f !== cover) { if (coverUrl) URL.revokeObjectURL(coverUrl); cover = f; coverUrl = f ? URL.createObjectURL(f) : ""; }
+    EXPOSE.zeige($("blatt"), angaben(), coverUrl ? { src: coverUrl } : null);
+  }
+  /* Entwurf nur auf diesem Gerät merken, ohne Kontaktdaten und Fotos */
+  function merken(){ try { var d = {}; FELDER.forEach(function(k){ d[k] = val(k); }); d.aus = angaben().aus; localStorage.setItem("eh_entwurf", JSON.stringify(d)); } catch(e){} }
+  function laden(){
+    var d = null;
+    try { d = JSON.parse(localStorage.getItem("eh_entwurf") || "null"); } catch(e){}
+    try { var s = JSON.parse(sessionStorage.getItem("eh_start") || "null"); if (s) { d = Object.assign(d || {}, s); sessionStorage.removeItem("eh_start"); } } catch(e){}
+    if (!d) return;
+    FELDER.forEach(function(k){ if (d[k]) $(k).value = d[k]; });
+    (d.aus || []).forEach(function(v){ Array.prototype.forEach.call(document.querySelectorAll("#aus input"), function(i){ if (i.value === v) i.checked = true; }); });
+    if (["beschr","strasse","bj","etage","renovation","preis","frei"].some(function(k){ return d[k]; })) $("mehr").open = true;
+  }
+  /* PLZ und Gemeinde ergänzen sich */
+  var ORTE = { "8302":"Kloten","8180":"Bülach","8152":"Opfikon","8304":"Wallisellen","8303":"Bassersdorf","8305":"Dietlikon","8424":"Embrach","8309":"Nürensdorf","8600":"Dübendorf","8105":"Regensdorf","8604":"Volketswil","8153":"Rümlang","8155":"Niederhasli","8154":"Oberglatt","8602":"Wangen-Brüttisellen","8306":"Wangen-Brüttisellen","8185":"Winkel","8184":"Bachenbülach","8157":"Dielsdorf","8193":"Eglisau","8192":"Glattfelden","8610":"Uster","8953":"Dietikon","8700":"Küsnacht","8706":"Meilen" };
+  $("plz").addEventListener("input", function(){ var o = ORTE[this.value]; if (o) { $("gemeinde").value = o; need("gemeinde", true); } });
+  $("s1").addEventListener("input", function(e){ var f = e.target.closest(".f"); if (f) f.classList.remove("bad"); blatt(); merken(); });
+  $("s1").addEventListener("change", function(){ blatt(); merken(); });
+  $("spaeter").addEventListener("change", function(){ if (this.checked) $("err2").classList.add("hidden"); });
+  laden();
+  if (val("gemeinde") && !val("plz")) Object.keys(ORTE).some(function(p){ if (ORTE[p] === val("gemeinde") && p !== "8602" && p !== "8306") { $("plz").value = p; return true; } return false; });
+
   /* Dateiauswahl */
   function wire(dropId, inputId, list, max, thumbsId, isDoc){
     var drop = $(dropId), inp = $(inputId);
@@ -220,36 +297,41 @@
     drop.addEventListener("drop", function(e){ e.preventDefault(); drop.classList.remove("over"); add(e.dataTransfer.files); });
     inp.addEventListener("change", function(){ add(inp.files); inp.value = ""; });
     function add(files){
+      var zuGross = [];
       Array.prototype.forEach.call(files, function(f){
         if (list.length >= max) return;
-        if (f.size > 15 * 1024 * 1024) { alert(f.name + " ist grösser als 15 MB und wird übersprungen."); return; }
+        if (f.size > 15 * 1024 * 1024) { zuGross.push(f.name); return; }
         if (!isDoc && !/^image\//i.test(f.type) && !/\.(heic|heif)$/i.test(f.name)) return;
         list.push(f);
       });
       render();
+      if (zuGross.length) { $("cntF").textContent += " Übersprungen, weil grösser als 15 MB: " + zuGross.join(", ") + "."; }
     }
     function render(){
       var th = $(thumbsId); th.innerHTML = "";
       list.forEach(function(f, i){
-        var d = document.createElement("div"); d.className = "thumb";
-        if (/^image\/(jpeg|png|webp|gif)$/i.test(f.type)) { var im = document.createElement("img"); im.alt = ""; im.src = URL.createObjectURL(f); d.appendChild(im); }
+        var d = document.createElement("div"); d.className = "thumb" + (!isDoc && i === 0 ? " titel" : "");
+        if (/^image\/(jpeg|png|webp|gif)$/i.test(f.type)) { var im = document.createElement("img"); im.alt = ""; im.src = URL.createObjectURL(f); d.appendChild(im);
+          if (!isDoc) im.addEventListener("click", function(){ list.splice(i, 1); list.unshift(f); render(); }); }
         else { var t = document.createElement("div"); t.className = "doc"; t.textContent = f.name; d.appendChild(t); }
         var x = document.createElement("button"); x.type = "button"; x.className = "x"; x.setAttribute("aria-label", "Entfernen"); x.textContent = "×";
         x.addEventListener("click", function(){ list.splice(i, 1); render(); });
         d.appendChild(x); th.appendChild(d);
       });
-      if (!isDoc) $("cntF").textContent = list.length ? (list.length + (list.length === 1 ? " Foto" : " Fotos") + " ausgewählt" + (list.length < 8 ? " · Tipp: Mit 10 oder mehr Bildern wirkt Ihr Inserat stärker." : "")) : "Noch keine Fotos ausgewählt.";
+      if (!isDoc) $("cntF").textContent = list.length ? (list.length + (list.length === 1 ? " Foto" : " Fotos") + " ausgewählt." + (list.length < 8 ? " Mit 10 oder mehr Bildern wirkt Ihr Inserat stärker." : "")) : "Noch keine Fotos ausgewählt.";
+      if (!isDoc) { if (list.length) $("err2").classList.add("hidden"); blatt(); }
     }
   }
   wire("dropF", "fileF", FOTOS, MAX_F, "thF", false);
   wire("dropD", "fileD", DOCS, MAX_D, "thD", true);
+  blatt();
 
   /* Absenden */
   $("ef").addEventListener("submit", function(e){
     e.preventDefault();
     var ok = [ need("name", val("name").length > 1), need("email", /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val("email"))) ].every(Boolean);
     var c = $("consent").checked; $("consentBox").classList.toggle("bad", !c);
-    if (!ok || !c) return;
+    if (!ok || !c) { var bf = document.querySelector("#s3 .f.bad input"); if (bf) bf.focus(); return; }
     if (val("hp")) { finish("x"); return; }
 
     var id = EH.uuid(), token = EH.uuid();
@@ -328,8 +410,9 @@
 
   function finish(token){
     $("bar").style.width = "100%";
-    $("ef").classList.add("hidden"); document.querySelector(".steps-bar").classList.add("hidden"); $("intro").classList.add("hidden");
-    $("statusLink").href = "/freigabe.html?t=" + token;
+    try { localStorage.removeItem("eh_entwurf"); } catch(e){}
+    $("ef").classList.add("hidden"); $("fort").classList.add("hidden"); $("kopf").classList.add("hidden"); $("er").setAttribute("data-s", "4");
+    $("statusLink").href = "freigabe.html?t=" + token;
     $("done").classList.remove("hidden");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
