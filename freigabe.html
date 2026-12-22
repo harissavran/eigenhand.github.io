@@ -71,8 +71,9 @@
     </div>
 
     <div class="card">
-      <h2>3. Freigeben und bezahlen</h2>
-      <div class="pay">
+      <h2 id="goTitel">3. Freigeben und bezahlen</h2>
+      <p class="sub hidden" id="goBegl">Zu bezahlen ist jetzt nichts. Die CHF 4'500 werden erst am Tag der Beurkundung beim Notar fällig. Ohne Verkauf entfallen sie.</p>
+      <div class="pay" id="payBox">
         <div>Jetzt fällig</div>
         <div class="big" id="betrag"></div>
         <div id="betragNote" style="color:var(--muted);margin-top:4px"></div>
@@ -89,9 +90,9 @@
     <div class="ok-box">
       <div class="ic"><svg width="30" height="30" viewBox="0 0 20 20" fill="none" stroke="#1D5B46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg></div>
       <h2>Danke, Ihre Freigabe ist bei uns.</h2>
-      <p>Bezahlen Sie jetzt direkt mit dem QR-Code unten. Die Zahlungsangaben erhalten Sie zusätzlich per E-Mail.</p>
+      <p id="tyText">Bezahlen Sie jetzt direkt mit dem QR-Code unten. Die Zahlungsangaben erhalten Sie zusätzlich per E-Mail.</p>
     </div>
-    <ol class="flow" style="margin-top:20px">
+    <ol class="flow" style="margin-top:20px" id="tyFlow">
       <li class="now"><b>Zahlung</b><span class="tBetrag"></span> per QR-Code oder Überweisung, siehe unten.</li>
       <li><b>Wir prüfen alles</b>Sobald Ihre Zahlung eingegangen ist, prüfen wir Fotos, Texte, Angaben und Preis ein letztes Mal.</li>
       <li><b>Ihr Inserat geht online</b>Innert 2 Werktagen nach Zahlungseingang.</li>
@@ -138,7 +139,9 @@
 
   function fail(msg){ $("title").textContent = "Mein Verkauf"; $("lead").textContent = msg; }
   function isBegleitet(){ return /begleit/i.test(O.paket || ""); }
-  function betrag(){ return isBegleitet() ? "CHF 900" : "CHF 1'290"; }
+  /* «Begleitet»: CHF 900 sind schon beim Unterschreiben bezahlt, bei der Freigabe ist nichts fällig */
+  function betrag(){ return isBegleitet() ? "CHF 0" : "CHF 1'290"; }
+  function GO(){ return isBegleitet() ? "Inserat freigeben" : "Freigeben und bezahlen"; }
 
   function render(){
     var ort = [O.plz, O.gemeinde].filter(Boolean).join(" ");
@@ -149,9 +152,9 @@
     var steps = [
       ["Objekt erfasst", "Ihre Angaben und Fotos sind bei uns."],
       ["Exposé in Arbeit", "Wir bearbeiten Ihre Fotos und erstellen Exposé und Objekt-Website. Innert 2 Werktagen erhalten Sie den Link zur Vorschau."],
-      ["Ihre Freigabe", "Sie prüfen die Vorschau, geben frei und bezahlen " + betrag() + (isBegleitet() ? ". Der Rest von CHF 4'500 wird erst bei der Beurkundung fällig." : ".")],
-      ["Zahlung", "Direkt nach der Freigabe per QR-Code mit Ihrer Banking-App."],
-      ["Prüfung und Veröffentlichung", "Nach Zahlungseingang prüfen wir Fotos, Texte, Angaben und Preis. Ihr Inserat geht innert 2 Werktagen online."],
+      ["Ihre Freigabe", isBegleitet() ? "Sie prüfen die Vorschau und geben das Inserat frei. Zu bezahlen ist jetzt nichts, die CHF 4'500 werden erst am Tag der Beurkundung fällig." : "Sie prüfen die Vorschau, geben frei und bezahlen " + betrag() + "."],
+      isBegleitet() ? ["Letzte Prüfung", "Wir prüfen Fotos, Texte, Angaben und Preis ein letztes Mal."] : ["Zahlung", "Direkt nach der Freigabe per QR-Code mit Ihrer Banking-App."],
+      isBegleitet() ? ["Veröffentlichung", "Ihr Inserat geht innert 2 Werktagen nach Ihrer Freigabe online."] : ["Prüfung und Veröffentlichung", "Nach Zahlungseingang prüfen wir Fotos, Texte, Angaben und Preis. Ihr Inserat geht innert 2 Werktagen online."],
       ["Online", "Sie erhalten die Bestätigung per E-Mail mit allen Links."]
     ];
     var cur = { erfasst: 1, vorschau: 2, freigegeben: 3, bezahlt: 4, online: 5, verkauft: 5 }[O.status];
@@ -178,7 +181,8 @@
     $("kv").innerHTML = rows.filter(function(r){ return r[1]; }).map(function(r){ return "<dt>" + EH.esc(r[0]) + "</dt><dd>" + EH.esc(r[1]) + "</dd>"; }).join("");
     $("preis").value = O.angebotspreis || O.preis_vorstellung || "";
     $("betrag").textContent = betrag();
-    $("betragNote").textContent = isBegleitet() ? "Startbetrag «Begleitet». Die restlichen CHF 4'500 erst bei der Beurkundung. Ohne Verkauf entfallen sie." : "Einmalig. Keine Verlängerungsgebühren, Ihr Inserat läuft bis zum Verkauf.";
+    if (isBegleitet()) { $("goTitel").textContent = "3. Freigeben"; $("goBegl").classList.remove("hidden"); $("payBox").classList.add("hidden"); $("go").textContent = GO(); }
+    $("betragNote").textContent = "Einmalig. Keine Verlängerungsgebühren, Ihr Inserat läuft bis zum Verkauf.";
     $("review").classList.remove("hidden");
   }
 
@@ -199,7 +203,7 @@
       '<rect x="' + (m-l/2) + '" y="' + (m-t/2) + '" width="' + l + '" height="' + t + '" fill="#fff"/><rect x="' + (m-t/2) + '" y="' + (m-l/2) + '" width="' + t + '" height="' + l + '" fill="#fff"/></svg>';
   }
   function showPay(){
-    var z = O.zahlung; if (!z) return;
+    var z = O.zahlung; if (!z || isBegleitet()) return;
     try { $("qr").innerHTML = qrSvg(spc(z)); } catch(e){ $("qr").classList.add("hidden"); }
     var iban = z.iban.replace(/(.{4})/g, "$1 ").trim();
     var rows = [["Konto (IBAN)", iban, z.iban], ["Zugunsten von", z.name + ", " + z.plz + " " + z.ort, ""], ["Betrag", chfFmt(z.betrag), z.betrag], ["Mitteilung", mitteilung(), mitteilung()]];
@@ -233,28 +237,38 @@
         "",
         "vielen Dank fuer Ihre Freigabe (" + (O.art || "Objekt") + ", " + (O.gemeinde || "") + ", Angebotspreis CHF " + p + ").",
         "",
-        "So geht es weiter:",
+        "So geht es weiter:"
+      ].concat(isBegleitet() ? [
+        "1. Wir pruefen Fotos, Texte, Angaben und Preis ein letztes Mal.",
+        "2. Ihr Inserat geht innert 2 Werktagen online.",
+        "3. Sie erhalten eine Bestaetigung per E-Mail mit allen Links."
+      ] : [
         "1. Bitte bezahlen Sie " + betrag() + " direkt mit dem QR-Code auf Ihrer Seite (Link unten) oder per Ueberweisung:",
         "   Konto: " + (O.zahlung ? O.zahlung.iban.replace(/(.{4})/g, "$1 ").trim() : "") + ", zugunsten " + (O.zahlung ? O.zahlung.name + ", " + O.zahlung.plz + " " + O.zahlung.ort : ""),
         "   Mitteilung: " + mitteilung(),
         "2. Sobald Ihre Zahlung eingegangen ist, pruefen wir Fotos, Texte, Angaben und Preis.",
         "3. Ihr Inserat geht innert 2 Werktagen nach Zahlungseingang online.",
-        "4. Sie erhalten eine Bestaetigung per E-Mail mit allen Links.",
+        "4. Sie erhalten eine Bestaetigung per E-Mail mit allen Links."
+      ]).concat([
         "",
         "Ihr Stand: " + location.href,
         "",
         "Freundliche Gruesse",
         "Haris Savran, Eigenhand",
         "info@eigenhand.ch / 078 752 81 77"
-      ].join("\n");
+      ]).join("\n");
       EH.mail({ name: O.name, email: O.email, paket: O.paket, objekt: (O.art || "") + ", " + (O.plz || "") + " " + (O.gemeinde || ""),
-                angebotspreis: "CHF " + p, aenderungswuensche: komm, faellig: betrag(), naechster_schritt: "Kunde zahlt per QR-Code (Mitteilung: " + mitteilung() + "). Zahlungseingang pruefen, dann in objekte.html auf bezahlt setzen" },
+                angebotspreis: "CHF " + p, aenderungswuensche: komm, faellig: betrag(), naechster_schritt: isBegleitet() ? "Nichts zu bezahlen. Kurz pruefen und Inserat innert 2 Werktagen online stellen" : "Kunde zahlt per QR-Code (Mitteilung: " + mitteilung() + "). Zahlungseingang pruefen, dann in objekte.html auf bezahlt setzen" },
               "Freigabe erhalten: " + (O.gemeinde || "") + " (" + (O.paket || "") + ")", ar);
+      if (isBegleitet()) {
+        $("tyText").textContent = "Zu bezahlen ist jetzt nichts. Wir kümmern uns um den Rest.";
+        $("tyFlow").innerHTML = '<li class="now"><b>Wir prüfen alles</b>Fotos, Texte, Angaben und Preis ein letztes Mal.</li><li><b>Ihr Inserat geht online</b>Innert 2 Werktagen.</li><li><b>Bestätigung per E-Mail</b>Sobald es online ist, mit allen Links. Ab dann beantworten wir die Anfragen und führen die Besichtigungen.</li>';
+      }
       Array.prototype.forEach.call(document.querySelectorAll(".tBetrag"), function(s){ s.textContent = betrag(); });
       $("review").classList.add("hidden"); $("stand").classList.add("hidden");
       $("thanks").classList.remove("hidden"); showPay(); window.scrollTo({ top: 0, behavior: "smooth" });
     }).catch(function(){
-      $("go").disabled = false; $("go").textContent = "Freigeben und bezahlen";
+      $("go").disabled = false; $("go").textContent = GO();
       $("err").textContent = "Das hat nicht geklappt. Bitte laden Sie die Seite neu oder rufen Sie uns an: 078 752 81 77.";
       $("err").classList.remove("hidden");
     });

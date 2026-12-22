@@ -174,7 +174,7 @@
     if (kind === "vorschau") {
       SUBJ = "Ihr Exposé ist bereit zur Ansicht";
       L = [hallo, "", "Ihr Exposé und Ihre Objekt-Website für " + (o.art || "Ihr Objekt") + " in " + ort + " sind fertig. Bitte schauen Sie sich alles in Ruhe an:", "", link(), "",
-        "Dort können Sie den Angebotspreis bestätigen, Änderungswünsche eintragen und die Veröffentlichung freigeben. Bezahlt wird erst nach Ihrer Freigabe" + (/begleit/i.test(o.paket || "") ? " (CHF 900, der Rest erst bei der Beurkundung)." : " (CHF 1'290 einmalig).")];
+        "Dort können Sie den Angebotspreis bestätigen, Änderungswünsche eintragen und die Veröffentlichung freigeben. " + (/begleit/i.test(o.paket || "") ? "Zu bezahlen ist jetzt nichts, die CHF 4'500 werden erst am Tag der Beurkundung fällig." : "Bezahlt wird erst nach Ihrer Freigabe (CHF 1'290 einmalig).")];
     } else if (kind === "bezahlt") {
       SUBJ = "Zahlung erhalten – wir prüfen Ihr Inserat";
       L = [hallo, "", "vielen Dank, Ihre Zahlung ist eingegangen.", "", "Wir prüfen jetzt Fotos, Texte, Angaben und Preis ein letztes Mal. Ihr Inserat geht innert 2 Werktagen online. Sobald es so weit ist, erhalten Sie eine Bestätigung mit allen Links.", "", "Ihr Stand: " + link()];

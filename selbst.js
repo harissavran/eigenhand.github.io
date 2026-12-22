@@ -77,6 +77,6 @@ var EH = (function(){
   function first(name){ name = (name || "").trim(); return name ? name.split(/\s+/)[0] : ""; }
 
   return { SB_URL: SB_URL, SB_KEY: SB_KEY, uuid: uuid, insert: insert, rpc: rpc, upload: upload, shrink: shrink, mail: mail, confirm: confirm, esc: esc, first: first,
-           PREIS: { selbst: "CHF 1'290", begleitet: "CHF 5'400 (CHF 900 bei Start, CHF 4'500 erst bei Beurkundung)" },
+           PREIS: { selbst: "CHF 1'290", begleitet: "CHF 5'400 (CHF 900 beim Unterschreiben, CHF 4'500 am Tag der Beurkundung)" },
            START: { selbst: "CHF 1'290", begleitet: "CHF 900" } };
 })();

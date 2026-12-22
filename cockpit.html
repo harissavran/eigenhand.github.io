@@ -373,20 +373,22 @@ body.exp-print .exp-page:last-child{break-after:auto;page-break-after:auto}
 /* ===== Auftrag ===== */
 #auf_box{overflow:hidden;background:#EDEBE4;border:1px solid var(--line);border-radius:14px;padding:16px}
 #auf_doc{transform-origin:top left;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.14)}
-.auf-page{width:210mm;min-height:297mm;padding:20mm 20mm 18mm;color:#17201b;font-size:10.5pt;line-height:1.5;position:relative}
-.auf-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #e4e2da;padding-bottom:6mm;margin-bottom:7mm}
+.auf-page{width:210mm;min-height:296mm;box-sizing:border-box;padding:14mm 18mm 12mm;color:#17201b;font-size:10pt;line-height:1.43;position:relative}
+.auf-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #e4e2da;padding-bottom:4mm;margin-bottom:5mm}
 .auf-from{font-size:8.5pt;text-align:right;color:#5c655f;line-height:1.4}
 .auf-title{font-size:18pt;font-weight:800;color:#123D2F;margin-bottom:2mm}
-.auf-meta{display:flex;gap:18px;font-size:9.5pt;color:#7a8580;margin-bottom:8mm}
-.auf-sec{margin-bottom:6mm}
-.auf-sec h4{font-size:11pt;color:#123D2F;margin:0 0 2mm;border-left:3px solid #2fae7a;padding-left:3mm}
+.auf-meta{display:flex;gap:18px;font-size:9.5pt;color:#7a8580;margin-bottom:5mm}
+.auf-sec{margin-bottom:4mm}
+.auf-zwei{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm}
+.auf-kurz{columns:2;column-gap:10mm}.auf-kurz li{break-inside:avoid}
+.auf-sec h4{font-size:11pt;color:#123D2F;margin:0 0 1.5mm;border-left:3px solid #2fae7a;padding-left:3mm}
 .auf-sec p{margin:0}
 .auf-list{margin:0;padding-left:5mm}
-.auf-list li{margin-bottom:1mm}
+.auf-list li{margin-bottom:.7mm}
 .auf-fine{font-size:8.5pt;color:#5c655f;line-height:1.55;text-align:justify}
-.auf-sign{display:flex;gap:16mm;margin-top:14mm}
+.auf-sign{display:flex;gap:16mm;margin-top:6mm;break-inside:avoid}
 .auf-sigcol{flex:1;font-size:8.5pt;color:#5c655f}
-.auf-sigline{border-bottom:1px solid #17201b;height:14mm;margin-bottom:2mm}
+.auf-sigline{border-bottom:1px solid #17201b;height:13mm;margin-bottom:2mm}
 body.auf-print{background:#fff}
 body.auf-print *{visibility:hidden !important}
 body.auf-print #auf_doc,body.auf-print #auf_doc *{visibility:visible !important}
@@ -762,7 +764,7 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
         </div>
         <div class="fld"><label class="fl">Unterschriftsort</label><input id="ab_ort" placeholder="Kloten"></div>
         <button class="btn block" id="ab_aufgen" style="margin-top:4px">Auftrag als PDF erstellen</button>
-        <p class="tiny" style="margin:8px 0 0">Der Kunde unterschreibt und sendet den Auftrag zurück (foto genügt). Danach schaltest du auf.</p>
+        <p class="tiny" style="margin:8px 0 0">Der Kunde unterschreibt <b>von Hand</b> und schickt dir ein Foto. Bei «Begleitet» nimmst du das Original beim Fototermin mit und bewahrst es auf. Ablauf: Unterschrift → CHF 900 → Fototermin → Exposé.</p>
       </div>
 
       <div>
@@ -819,7 +821,7 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
             <option value="">+ Leistung hinzufügen …</option>
             <option value="Immobilienbewertung|290">Immobilienbewertung – CHF 290</option>
             <option value="Paket «Selbst verkaufen» – Verkauf zum Festpreis|1290">Paket «Selbst verkaufen» – CHF 1'290</option>
-            <option value="Paket «Begleitet» – Anzahlung bei Start|900">Paket «Begleitet» – Anzahlung CHF 900</option>
+            <option value="Paket «Begleitet» – Anzahlung beim Unterschreiben|900">Paket «Begleitet» – Anzahlung CHF 900</option>
             <option value="Paket «Begleitet» – Restbetrag bei Beurkundung|4500">Paket «Begleitet» – Restbetrag CHF 4'500</option>
             <option value="Virtual Staging (pro Bild)|49">Virtual Staging / Bild – CHF 49</option>
             <option value="|">Eigene Position …</option>
@@ -2218,6 +2220,8 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
     if(!this.value){ return; }
     var p=this.value.split("|");
     invItems.push({desc:p[0]||"", amount:parseFloat(p[1])||0});
+    if(/Anzahlung/.test(p[0])) $("inv_term").value="vor dem Fototermin";
+    if(/Restbetrag/.test(p[0])) $("inv_term").value="am Tag der Beurkundung";
     this.value=""; renderItems();
   });
 
@@ -2277,14 +2281,14 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
         '<div class="ifrom"><b>'+esc(biz.name)+'</b><br>'+esc(biz.street||"")+'<br>'+esc((biz.plz||"")+" "+(biz.ort||""))+'<br>info@eigenhand.ch<br>eigenhand.ch</div></div>'+
       '<div class="imeta">'+
         '<div class="ito"><div class="lbl">Rechnung an</div><b>'+esc(dName||"—")+'</b>'+(dStreetFull?'<br>'+esc(dStreetFull):'')+(dCity?'<br>'+esc(dCity):'')+'</div>'+
-        '<div class="ifacts">Rechnungs-Nr.&nbsp; <b>'+esc(no)+'</b><br>Datum&nbsp; <b>'+esc(dateTxt)+'</b>'+(term?'<br>Zahlbar innert&nbsp; <b>'+esc(term)+'</b>':'')+'</div>'+
+        '<div class="ifacts">Rechnungs-Nr.&nbsp; <b>'+esc(no)+'</b><br>Datum&nbsp; <b>'+esc(dateTxt)+'</b>'+(term?'<br>Zahlbar&nbsp; <b>'+esc(frist(term))+'</b>':'')+'</div>'+
       '</div>'+
       '<div class="ititle">Rechnung</div>'+
       (intro?'<div class="iintro">'+esc(intro)+'</div>':'')+
       '<table class="iitems"><thead><tr><th>Position</th><th class="r">Betrag</th></tr></thead><tbody>'+rows+'</tbody></table>'+
       '<div class="itot"><div class="r1"><span>Zwischensumme</span><span>'+chf(total)+'</span></div>'+
         '<div class="r1 grand"><span>Total CHF</span><span>'+chf(total)+'</span></div></div>'+
-      '<div class="inote">Zahlbar innert '+esc(term||"30 Tagen")+' auf das untenstehende Konto – am einfachsten per QR-Code mit Ihrer Banking- oder TWINT-App.<br>Eigenhand ist als Einzelunternehmen nicht mehrwertsteuerpflichtig; es wird keine MWST verrechnet. Besten Dank für Ihr Vertrauen.</div>'+
+      '<div class="inote">Zahlbar '+esc(frist(term||"30 Tagen"))+' auf das untenstehende Konto – am einfachsten per QR-Code mit Ihrer Banking- oder TWINT-App.<br>Eigenhand ist als Einzelunternehmen nicht mehrwertsteuerpflichtig; es wird keine MWST verrechnet. Besten Dank für Ihr Vertrauen.</div>'+
       '<div class="ifoot"><span>'+esc(biz.name)+' · '+esc((biz.plz||"")+" "+(biz.ort||""))+'</span><span>'+esc(fmtIban(biz.iban))+'</span></div>'+
 
       '<div class="qrbill">'+
@@ -2343,11 +2347,13 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
   function renderStatic(){ fillGemeindeSelect(); toggleArt(); renderDocs(); renderCheck(); renderRates(); initInvoice(); initExpo(); }
 
   /* ---------- Abschluss-Mail ---------- */
+  /* Zahlungsfrist: «30 Tage» wird zu «innert 30 Tagen», «vor dem Fototermin» bleibt */
+  function frist(t){ t=String(t||"").trim(); return /^(vor|am|bis|sofort|innert)\b/i.test(t) ? t : "innert "+t.replace(/Tage$/,"Tagen"); }
   function abPkg(k){
     var P={
       selbst:{ name:"Selbst verkaufen", preis:"CHF 1'290 einmalig", invDesc:"Paket «Selbst verkaufen» – Verkauf zum Festpreis", invAmt:1290, split:false,
         incl:["Preisschätzung mit Vergleichsobjekten","Fotos nach unserer Foto-Anleitung, professionell bearbeitet (wenn nötig kommen wir vorbei)","Exposé, Verkaufsdossier und eigene Objekt-Website","Inserat auf Homegate, ImmoScout24 und weiteren Portalen, bis verkauft ist, ohne Verlängerungsgebühren","Checklisten und Vorlagen für Besichtigung, Käuferprüfung und Notar","Persönliche Hilfe per Telefon und WhatsApp"] },
-      begleitet:{ name:"Begleitet", preis:"CHF 5'400 (CHF 900 bei Start, CHF 4'500 erst bei Beurkundung)", invDesc:"Paket «Begleitet» – Anzahlung bei Start", invAmt:900, split:true,
+      begleitet:{ name:"Begleitet", preis:"CHF 5'400 (CHF 900 beim Unterschreiben, CHF 4'500 am Tag der Beurkundung)", invDesc:"Paket «Begleitet» – Anzahlung beim Unterschreiben", invAmt:900, split:true,
         incl:["Alles aus «Selbst verkaufen»","Professionelle Fotos vor Ort","Wir beantworten alle Anfragen und führen die Besichtigungen durch, so viele wie nötig","Prüfung der Käufer inklusive Finanzierungsnachweis","Wir verhandeln den Preis in Ihrem Auftrag, die Zusage geben Sie","Unterlagen und Koordination bis zum Notartermin"] },
       bewertung:{ name:"Nur Bewertung", preis:"CHF 290", invDesc:"Immobilienbewertung", invAmt:290, split:false,
         incl:["Schriftliche Preiseinschätzung mit Vergleichsobjekten","Anrechenbar, falls Sie danach ein Paket buchen"] }
@@ -2365,8 +2371,8 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
     var body;
     if(sie){
       var payS = p.split
-        ? "Für den Start sind CHF 900 fällig, die restlichen CHF 4'500 erst, wenn der Verkauf beim Notar beurkundet ist."
-        : "Den Betrag begleichen Sie am einfachsten per TWINT oder mit der beiliegenden QR-Rechnung über Ihre Banking-App.";
+        ? "Beim Unterschreiben sind CHF 900 fällig, die restlichen CHF 4'500 erst am Tag der Beurkundung beim Notar. Bis zum Fototermin können Sie zurücktreten und erhalten alles zurück."
+        : p.name==="Selbst verkaufen" ? "Ich erstelle Ihr Exposé, Sie schauen alles in Ruhe an. Bezahlt wird erst, wenn Sie es freigeben." : "Den Betrag begleichen Sie am einfachsten per TWINT oder mit der beiliegenden QR-Rechnung über Ihre Banking-App.";
       var payS2 = p.split ? "Die Anzahlung begleichen Sie per TWINT oder mit der beiliegenden QR-Rechnung." : "";
       body =
 "Guten Tag "+(name||"")+"\n\n"+
@@ -2374,25 +2380,25 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
 "Im Paket enthalten:\n"+incl+"\n\n"+
 "Preis: "+p.preis+" als Festpreis, ohne Provision."+(p.name!=="Nur Bewertung"?" Die Portalkosten sind inbegriffen, das Inserat läuft bis zum Verkauf.":"")+"\n\n"+
 "So geht es weiter:\n"+
-"1. Sie erhalten von mir den kurzen Auftrag zur Unterschrift, das dauert zwei Minuten direkt vom Handy.\n"+
+"1. Sie erhalten von mir den kurzen Auftrag. Bitte von Hand unterschreiben und mir ein Foto davon schicken"+(p.split?", das Original nehme ich beim Fototermin mit":"")+".\n"+
 "2. "+payS+(payS2?" "+payS2:"")+"\n"+
-"3. Sobald die Zahlung da ist, bereite ich alles auf und das Inserat geht live.\n\n"+
+(p.split?"3. Sobald die Zahlung da ist, machen wir den Fototermin ab. Danach schreibe ich das Exposé, und nach Ihrer Freigabe geht das Inserat live.":"3. Sobald die Zahlung da ist, geht das Inserat live.")+"\n\n"+
 "Wenn Sie vorher etwas klären möchten, schreiben Sie mir einfach. Ich melde mich ohnehin, sobald alles bereit ist.\n\n"+
 "Freundliche Grüsse\nHaris Savran\nEigenhand\ninfo@eigenhand.ch\neigenhand.ch";
     } else {
       var fn=abFirst(name);
       var payD = p.split
-        ? "Für den Start sind CHF 900 fällig, die restlichen CHF 4'500 erst, wenn der Verkauf beim Notar beurkundet ist. Die Anzahlung zahlst du per TWINT oder mit der beiliegenden QR-Rechnung."
-        : "Den Betrag zahlst du am einfachsten per TWINT oder mit der beiliegenden QR-Rechnung über deine Banking-App.";
+        ? "Beim Unterschreiben sind CHF 900 fällig, die restlichen CHF 4'500 erst am Tag der Beurkundung beim Notar. Bis zum Fototermin kannst du zurücktreten und erhältst alles zurück. Die Anzahlung zahlst du per TWINT oder mit der beiliegenden QR-Rechnung."
+        : p.name==="Selbst verkaufen" ? "Ich erstelle dein Exposé, du schaust alles in Ruhe an. Bezahlt wird erst, wenn du es freigibst." : "Den Betrag zahlst du am einfachsten per TWINT oder mit der beiliegenden QR-Rechnung über deine Banking-App.";
       body =
 "Hoi "+(fn||"")+"\n\n"+
 "schön, dass du mit Eigenhand verkaufst. Für "+objTxt+" passt das Paket «"+p.name+"» gut.\n\n"+
 "Im Paket enthalten:\n"+incl+"\n\n"+
 "Preis: "+p.preis+" als Festpreis, ohne Provision."+(p.name!=="Nur Bewertung"?" Die Portalkosten sind dabei, das Inserat läuft bis zum Verkauf.":"")+"\n\n"+
 "So geht es weiter:\n"+
-"1. Du bekommst von mir den kurzen Auftrag zur Unterschrift, zwei Minuten direkt vom Handy.\n"+
+"1. Du bekommst von mir den kurzen Auftrag. Bitte von Hand unterschreiben und mir ein Foto davon schicken"+(p.split?", das Original nehme ich beim Fototermin mit":"")+".\n"+
 "2. "+payD+"\n"+
-"3. Sobald die Zahlung da ist, bereite ich alles auf und das Inserat geht live.\n\n"+
+(p.split?"3. Sobald die Zahlung da ist, machen wir den Fototermin ab. Danach schreibe ich das Exposé, und nach deiner Freigabe geht das Inserat live.":"3. Sobald die Zahlung da ist, geht das Inserat live.")+"\n\n"+
 "Wenn du vorher etwas klären willst, schreib mir einfach. Ich melde mich sowieso, sobald alles bereit ist.\n\n"+
 "Liebe Grüsse\nHaris Savran\nEigenhand\ninfo@eigenhand.ch\neigenhand.ch";
     }
@@ -2446,6 +2452,7 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
       $("inv_dMail").value=$("ab_mail").value.trim();
       $("inv_ref").value=($("ab_obj").value.trim()||"Verkauf")+(p.split?" – Anzahlung":"");
       invItems=[{desc:p.invDesc, amount:p.invAmt}];
+      if(p.split) $("inv_term").value="vor dem Fototermin";
       renderItems();
       document.querySelector('#tabs button[data-v="invoice"]').click();
       window.scrollTo(0,0);
@@ -2488,8 +2495,8 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
     var prov=mid*0.025, bleibt=Math.max(0,prov-price);
     var art=(l.art||"Immobilie"), ort=l.gemeinde||"", objekt=art+(ort?" in "+ort:"")+(l.fl?" ("+l.fl+" m²)":"");
     var why={
-      begleitet: sie ? "Sie müssen sich um nichts kümmern: Wir führen die Besichtigungen durch, prüfen die Käufer und verhandeln für Sie. CHF 900 bei Start, CHF 4'500 erst, wenn der Verkauf beim Notar beurkundet ist."
-                     : "Du musst dich um nichts kümmern: Wir führen die Besichtigungen durch, prüfen die Käufer und verhandeln für dich. CHF 900 bei Start, CHF 4'500 erst, wenn der Verkauf beim Notar beurkundet ist.",
+      begleitet: sie ? "Sie müssen sich um nichts kümmern: Wir führen die Besichtigungen durch, prüfen die Käufer und verhandeln für Sie. CHF 900 beim Unterschreiben, CHF 4'500 erst, wenn der Verkauf beim Notar beurkundet ist. Bis zum Fototermin können Sie zurücktreten und erhalten alles zurück."
+                     : "Du musst dich um nichts kümmern: Wir führen die Besichtigungen durch, prüfen die Käufer und verhandeln für dich. CHF 900 beim Unterschreiben, CHF 4'500 erst, wenn der Verkauf beim Notar beurkundet ist. Bis zum Fototermin kannst du zurücktreten und erhältst alles zurück.",
       pro: sie ? "Sie zeigen die Immobilie selbst, haben aber Profi-Fotos, eine detaillierte Marktanalyse und mich als Berater bei Angeboten und Verhandlung an Ihrer Seite."
                : "Du zeigst die Immobilie selbst, hast aber Profi-Fotos, eine detaillierte Marktanalyse und mich als Berater bei Angeboten und Verhandlung an deiner Seite.",
       selbst: sie ? "Sie übernehmen Anfragen, Besichtigungen und Verhandlung selbst und sparen am meisten. Preisschätzung, Bildbearbeitung, Exposé und das Inserat bis zum Verkauf kommen von uns."
@@ -2508,7 +2515,7 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
 "Bei rund CHF "+eiFmt(mid)+" verlangt ein Makler mit 2.5 % etwa CHF "+eiFmt(prov)+" Provision. Mit Eigenhand «"+pkName+"» zahlen Sie CHF "+eiFmt(price)+" fix. Es bleiben Ihnen also rund CHF "+eiFmt(bleibt)+" mehr.\n\n"+
 "Meine Empfehlung: «"+pkName+"»\n"+why+"\n\n"+
 "So starten Sie:\n"+
-"Antworten Sie einfach mit «Start» auf diese E-Mail. Sie erhalten dann den kurzen Auftrag zur Unterschrift (zwei Minuten, direkt vom Handy) und die Rechnung. Bis zum Start können Sie jederzeit kostenlos zurücktreten.\n\n"+
+(pk==="begleitet" ? "Antworten Sie einfach mit «Start» auf diese E-Mail. Sie erhalten dann den kurzen Auftrag zur Unterschrift und die Rechnung über CHF 900. Danach machen wir den Fototermin ab.\n\n" : "Laden Sie Ihre Fotos und Angaben hoch, das dauert rund 10 Minuten: https://eigenhand.ch/objekt-erfassen.html\nInnert 2 Werktagen sehen Sie das fertige Exposé. Bezahlt wird erst, wenn Sie es freigeben.\n\n")+
 "Haben Sie noch Fragen? Antworten Sie einfach auf diese E-Mail, ich melde mich innert 24 Stunden.\n\n"+
 "Freundliche Grüsse\nHaris Savran\nEigenhand\ninfo@eigenhand.ch\neigenhand.ch";
     } else {
@@ -2520,7 +2527,7 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
 "Bei rund CHF "+eiFmt(mid)+" verlangt ein Makler mit 2.5 % etwa CHF "+eiFmt(prov)+" Provision. Mit Eigenhand «"+pkName+"» zahlst du CHF "+eiFmt(price)+" fix. Es bleiben dir also rund CHF "+eiFmt(bleibt)+" mehr.\n\n"+
 "Meine Empfehlung: «"+pkName+"»\n"+why+"\n\n"+
 "So startest du:\n"+
-"Antworte einfach mit «Start» auf diese Mail. Du bekommst dann den kurzen Auftrag zur Unterschrift (zwei Minuten, direkt vom Handy) und die Rechnung. Bis zum Start kannst du jederzeit kostenlos zurücktreten.\n\n"+
+(pk==="begleitet" ? "Antworte einfach mit «Start» auf diese Mail. Du bekommst dann den kurzen Auftrag zur Unterschrift und die Rechnung über CHF 900. Danach machen wir den Fototermin ab.\n\n" : "Lade deine Fotos und Angaben hoch, das dauert rund 10 Minuten: https://eigenhand.ch/objekt-erfassen.html\nInnert 2 Werktagen siehst du das fertige Exposé. Bezahlt wird erst, wenn du es freigibst.\n\n")+
 "Fragen? Schreib mir einfach zurück.\n\n"+
 "Liebe Grüsse\nHaris Savran\nEigenhand\ninfo@eigenhand.ch\neigenhand.ch";
     }
@@ -2589,8 +2596,8 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
     var sender = biz && biz.name ? biz : {name:"Eigenhand, Haris Savran",street:"Bramenring 7",plz:"8302",ort:"Kloten"};
     var signer = ($("x_kname")&&$("x_kname").value.trim()) || "Haris Savran";
 
-    var zahlung = p.split
-      ? "Teilzahlung: CHF 900 bei Auftragserteilung, CHF 4'500 bei erfolgreichem Verkauf (öffentliche Beurkundung). Ohne Verkauf entfällt der Restbetrag."
+    var zahlung = p.name==="Selbst verkaufen"
+      ? "Zahlbar nach der Freigabe des Exposés und vor der Veröffentlichung der Inserate, per TWINT oder QR-Rechnung. Bis zur Freigabe kann der Auftraggeber kostenlos zurücktreten."
       : "Zahlbar bei Auftragserteilung. Begleichung per TWINT oder mit beiliegender QR-Rechnung.";
     var portal = p.name!=="Nur Bewertung" ? "Portalkosten inbegriffen, Inserat bis zum Verkauf ohne Verlängerungsgebühren." : "";
     var incl = p.incl.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("");
@@ -2598,23 +2605,35 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
     var html=
     '<div class="auf-page" id="auf_doc">'+
       '<div class="auf-head"><img src="img/logo.png" style="height:30px"><div class="auf-from"><b>'+esc(sender.name)+'</b><br>'+esc(sender.street||"Bramenring 7")+'<br>'+esc((sender.plz||"8302")+" "+(sender.ort||"Kloten"))+'<br>info@eigenhand.ch · eigenhand.ch</div></div>'+
-      '<div class="auf-title">Auftragsbestätigung</div>'+
+      '<div class="auf-title">'+(p.split?'Verkaufsauftrag':'Auftragsbestätigung')+'</div>'+
       '<div class="auf-meta"><span>Datum: '+esc(today)+'</span><span>Paket: '+esc(p.name)+'</span></div>'+
 
-      '<div class="auf-sec"><h4>Auftraggeber</h4><p>'+esc(name)+(street?'<br>'+esc(street):'')+(city?'<br>'+esc(city):'')+(mail?'<br>'+esc(mail):'')+'</p></div>'+
-      '<div class="auf-sec"><h4>Objekt</h4><p>'+esc(obj)+'</p></div>'+
+      '<div class="auf-zwei"><div class="auf-sec"><h4>Auftraggeber</h4><p>'+esc(name)+(street||city?'<br>'+esc([street,city].filter(Boolean).join(", ")):'')+(mail?'<br>'+esc(mail):'')+'</p></div>'+
+      '<div class="auf-sec"><h4>Objekt</h4><p>'+esc(obj)+'</p></div></div>'+
 
-      '<div class="auf-sec"><h4>Leistung: Paket «'+esc(p.name)+'»</h4><ul class="auf-list">'+incl+'</ul></div>'+
+      '<div class="auf-sec"><h4>Leistung: Paket «'+esc(p.name)+'»</h4><ul class="auf-list auf-kurz">'+incl+'</ul></div>'+
 
       '<div class="auf-sec"><h4>Preis &amp; Zahlung</h4>'+
-        '<p><b>'+esc(p.preis)+'</b> als Festpreis, ohne Provision. '+esc(portal)+'<br>'+esc(zahlung)+'<br>Eigenhand ist als Einzelunternehmen nicht mehrwertsteuerpflichtig; es wird keine MWST verrechnet.</p></div>'+
+        (p.split
+        ? '<p><b>CHF 5\'400 als Festpreis</b>, ohne Provision und ohne MWST. Portalkosten inbegriffen, bis verkauft ist.</p>'+
+          '<ul class="auf-list" style="margin-top:1.5mm">'+
+            '<li><b>CHF 900 bei Unterschrift</b>, zu bezahlen vor dem Fototermin. Bis zum Beginn des Fototermins kann der Auftraggeber kostenlos zurücktreten und erhält den Betrag vollständig zurück. Danach bleibt er als Vergütung für Fotos, Exposé und Inserate bei Eigenhand.</li>'+
+            '<li><b>CHF 4\'500 am Tag der öffentlichen Beurkundung</b> des Kaufvertrags. Ohne Verkauf entfällt dieser Betrag.</li></ul>'
+        : '<p><b>'+esc(p.preis)+'</b> als Festpreis, ohne Provision. '+esc(portal)+'<br>'+esc(zahlung)+'<br>Eigenhand ist als Einzelunternehmen nicht mehrwertsteuerpflichtig; es wird keine MWST verrechnet.</p>')+
+      '</div>'+
+
+      (p.split
+      ? '<div class="auf-sec"><h4>Alleinauftrag</h4><ul class="auf-list">'+
+          '<li><b>Während des Auftrags</b> verkauft Eigenhand das Objekt exklusiv. Meldet sich jemand direkt beim Auftraggeber, gibt er den Kontakt an Eigenhand weiter. Wird das Objekt in dieser Zeit verkauft, sind die CHF 4\'500 geschuldet, egal wer den Käufer gefunden hat.</li>'+
+          '<li><b>Beenden</b> kann der Auftraggeber den Auftrag jederzeit in Textform. Er erhält dann innert 10 Tagen eine Liste aller Personen, die sich für das Objekt gemeldet haben. Verkauft er innert 12 Monaten nach dem Ende an eine Person auf dieser Liste, sind die CHF 4\'500 ebenfalls geschuldet.</li></ul></div>'
+      : '')+
 
       '<div class="auf-sec"><h4>Bedingungen</h4><p class="auf-fine">'+
-        'Es gelten die Allgemeinen Geschäftsbedingungen von Eigenhand (eigenhand.ch/agb). Eigenhand erbringt eine sorgfältige Vermarktung und Beratung, schuldet jedoch keinen bestimmten Verkaufspreis und keinen Verkauf innert bestimmter Frist. Der Kunde stellt die nötigen Unterlagen vollständig und richtig zur Verfügung und haftet für deren Richtigkeit. Der Kaufvertrag wird in jedem Fall durch ein Notariat öffentlich beurkundet. Der Kunde kann diesen Auftrag innert 14 Tagen in Textform widerrufen, solange mit der Leistung (z. B. Schaltung der Inserate) noch nicht begonnen wurde; danach erlischt das Widerrufsrecht und bereits erbrachte Leistungen sind anteilig zu vergüten. Es gilt Schweizer Recht, Gerichtsstand Bülach (ZH). Die Bearbeitung der Personendaten richtet sich nach der Datenschutzerklärung auf eigenhand.ch.'+
+        'Es gelten die Allgemeinen Geschäftsbedingungen von Eigenhand (eigenhand.ch/#agb), soweit dieser Auftrag nichts anderes regelt. Eigenhand erbringt eine sorgfältige Vermarktung und Beratung, schuldet jedoch keinen bestimmten Verkaufspreis und keinen Verkauf innert bestimmter Frist. Der Auftraggeber stellt die nötigen Unterlagen vollständig und richtig zur Verfügung und haftet für deren Richtigkeit. Den Kaufvertrag beurkundet in jedem Fall ein Notariat. Für Personendaten gilt die Datenschutzerklärung auf eigenhand.ch. Es gilt Schweizer Recht, Gerichtsstand ist Bülach (ZH), soweit gesetzlich zulässig.'+
       '</p></div>'+
 
       '<div class="auf-sign">'+
-        '<div class="auf-sigcol"><div class="auf-sigline"></div>Ort / Datum, Unterschrift Auftraggeber<br><span class="auf-fine">'+esc(name)+'</span></div>'+
+        '<div class="auf-sigcol"><div class="auf-sigline"></div>Ort, Datum und Unterschrift Auftraggeber (von Hand)<br><span class="auf-fine">'+esc(name)+'</span></div>'+
         '<div class="auf-sigcol"><div class="auf-sigline"></div>'+esc(ort)+', '+esc(today)+'<br>Eigenhand · '+esc(signer)+'</div>'+
       '</div>'+
     '</div>';
