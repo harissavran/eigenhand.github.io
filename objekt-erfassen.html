@@ -39,8 +39,9 @@ header .bar{max-width:1120px}
 .chips label{padding:10px 15px;background:#fff;border-color:#C9C6BC;font-weight:600;border-radius:10px}
 .chips label:has(input:checked){background:var(--mint-bg);border-color:var(--green);color:var(--green-d)}
 .chips label:focus-within,.pk-choice label:focus-within{outline:3px solid var(--mint);outline-offset:1px}
-details.opt-mehr{margin-top:20px;border-top:1px solid var(--line);padding-top:6px}
-details.opt-mehr summary{cursor:pointer;font-weight:700;color:var(--green);padding:12px 0;list-style:none;font-size:16px}
+details.opt-mehr{margin-top:20px;border:1px solid var(--line);border-radius:12px;padding:4px 18px}
+details.opt-mehr[open]{padding-bottom:18px}
+details.opt-mehr summary{cursor:pointer;font-weight:700;color:var(--green);padding:13px 0;margin:0;list-style:none;font-size:16px}
 details.opt-mehr summary::-webkit-details-marker{display:none}
 details.opt-mehr summary::after{content:"+";float:right;font-size:22px;line-height:1}
 details.opt-mehr[open] summary::after{content:"−"}
@@ -50,6 +51,7 @@ details.opt-mehr .fgrid{margin-top:8px}
 .navrow .btn.sec{min-width:110px}
 .thumb.titel{outline:3px solid var(--green);outline-offset:-3px}
 .thumb.titel::after{content:"Titelbild";position:absolute;left:0;bottom:0;background:var(--green);color:#fff;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:0 6px 0 0}
+.er-blatt .xp-cover{aspect-ratio:16/9}
 .thumb img{cursor:pointer}
 .sicher{font-size:14px;color:var(--muted2);margin-top:14px}
 @media(max-width:940px){
@@ -57,8 +59,7 @@ details.opt-mehr .fgrid{margin-top:8px}
   .er-blatt{position:static}
   .er[data-s="1"] .er-blatt,.er[data-s="4"] .er-blatt{order:2}
   .er[data-s="2"] .er-blatt,.er[data-s="3"] .er-blatt{order:-1}
-  .er[data-s="2"] .xp-facts,.er[data-s="2"] .xp-text,.er[data-s="2"] .xp-foot,.er[data-s="2"] .unter{display:none}
-  .er[data-s="2"] .xp-b{padding:14px 18px 16px}
+  .er[data-s="2"] .xp-fakten,.er[data-s="2"] .xp-b,.er[data-s="2"] .xp-foot,.er[data-s="2"] .unter{display:none}
   .er[data-s="2"] .xp-cover{aspect-ratio:16/8}
 }
 @media(max-width:620px){.wrap{padding:0 16px}.er-kopf{padding:26px 0 18px}.card{padding:22px 18px 22px}.fgrid.eng{grid-template-columns:1fr 1fr}}
@@ -255,7 +256,13 @@ details.opt-mehr .fgrid{margin-top:8px}
 
   /* Live-Exposé: füllt sich mit jeder Eingabe */
   var FELDER = ["art","plz","gemeinde","fl","zi","zustand","beschr","strasse","bj","etage","renovation","preis","frei"];
-  var cover = null, coverUrl = "";
+  /* Bild-Adressen pro Foto merken und freigeben, sobald ein Foto entfernt ist */
+  var bildUrl = [];
+  function bilder(){
+    var f = Array.prototype.filter.call(FOTOS, function(x){ return /^image\/(jpeg|png|webp|gif)$/i.test(x.type); }).slice(0, 4);
+    bildUrl = bildUrl.filter(function(b){ if (f.indexOf(b.f) > -1) return true; URL.revokeObjectURL(b.u); return false; });
+    return f.map(function(x){ var b = bildUrl.filter(function(y){ return y.f === x; })[0]; if (!b) { b = { f:x, u:URL.createObjectURL(x) }; bildUrl.push(b); } return b.u; });
+  }
   function angaben(){
     var d = {}; FELDER.forEach(function(k){ d[k] = val(k); });
     d.aus = Array.prototype.map.call(document.querySelectorAll("#aus input:checked"), function(i){ return i.value; });
@@ -263,9 +270,8 @@ details.opt-mehr .fgrid{margin-top:8px}
     return d;
   }
   function blatt(){
-    var f = FOTOS[0] && /^image\/(jpeg|png|webp|gif)$/i.test(FOTOS[0].type) ? FOTOS[0] : null;
-    if (f !== cover) { if (coverUrl) URL.revokeObjectURL(coverUrl); cover = f; coverUrl = f ? URL.createObjectURL(f) : ""; }
-    EXPOSE.zeige($("blatt"), angaben(), coverUrl ? { src: coverUrl } : null);
+    var u = bilder();
+    EXPOSE.zeige($("blatt"), angaben(), { src: u[0], galerie: u.slice(1).map(function(x){ return 'background-image:url("' + x + '")'; }) });
   }
   /* Entwurf nur auf diesem Gerät merken, ohne Kontaktdaten und Fotos */
   function merken(){ try { var d = {}; FELDER.forEach(function(k){ d[k] = val(k); }); d.aus = angaben().aus; localStorage.setItem("eh_entwurf", JSON.stringify(d)); } catch(e){} }

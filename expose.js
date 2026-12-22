@@ -7,13 +7,22 @@ var EXPOSE = (function(){
   function zi(v){ var n = parseFloat(String(v || "").replace(",", ".")); return n >= 1 ? String(n).replace(".", ",") : ""; }
   function istHaus(a){ return /haus/i.test(a || "") && !/mehrfam/i.test(a || ""); }
 
-  /* Mit Artikel fürs Satzinnere */
-  var WORT = { "Balkon":"ein Balkon", "Terrasse":"eine Terrasse", "Balkon / Terrasse":"ein Balkon", "Garten":"ein Garten", "Lift":"ein Lift",
-               "Garage / Tiefgarage":"ein Garagenplatz", "Aussenparkplatz":"ein Aussenparkplatz", "Keller / Estrich":"ein Keller oder Estrich",
-               "Waschturm in der Wohnung":"eine eigene Waschmaschine", "Aussicht":"eine schöne Aussicht", "Cheminée":"ein Cheminée",
-               "Wärmepumpe":"eine Wärmepumpe", "Solaranlage":"eine Solaranlage" };
-  function wort(a){ return WORT[a] || a; }
-  function liste(l){ l = l.map(wort); return l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " und " + l[l.length - 1]; }
+  /* Ein Satz pro Ausstattung. Allgemein gehalten, damit er immer stimmt. Reihenfolge = Wichtigkeit. */
+  var SATZ = [
+    ["Aussicht", "Die Aussicht ist jeden Tag ein bisschen anders."],
+    ["Garten", "Der eigene Garten holt das Leben nach draussen."],
+    ["Terrasse", "Auf der Terrasse beginnt der Feierabend im Freien."],
+    ["Balkon", "Auf dem Balkon trinken Sie den ersten Kaffee an der frischen Luft."],
+    ["Cheminée", "Am Cheminée werden Winterabende gemütlich."],
+    ["Lift", "Einkäufe und Kinderwagen fahren bequem mit dem Lift."],
+    ["Garage / Tiefgarage", "Ihr Auto steht trocken in der Garage."],
+    ["Waschturm in der Wohnung", "Gewaschen wird in den eigenen vier Wänden, ganz ohne Waschplan."],
+    ["Wärmepumpe", "Geheizt wird mit einer Wärmepumpe."],
+    ["Solaranlage", "Eine Solaranlage nutzt die Sonne vom Dach."],
+    ["Keller / Estrich", "Was Sie nicht täglich brauchen, findet im Keller oder Estrich Platz."],
+    ["Aussenparkplatz", "Ein eigener Aussenparkplatz gehört dazu."]
+  ];
+  var KURZ = { "Garage / Tiefgarage":"Garage", "Keller / Estrich":"Keller, Estrich", "Waschturm in der Wohnung":"Eigene Waschmaschine", "Aussenparkplatz":"Parkplatz" };
 
   function objekt(d){
     var z = zi(d.zi), a = d.art || "";
@@ -38,43 +47,52 @@ var EXPOSE = (function(){
     else if (/renovationsbed/i.test(d.zustand || "")) t += " mit Potenzial";
     return t;
   }
-  function text(d){
+  function saetze(d){
     var o = objekt(d), e = eigenschaft(d.zustand, o.g), aus = d.aus || [], s = [];
     var ort = d.gemeinde ? " in " + d.gemeinde : "";
     var fl = parseFloat(d.fl) >= 10 ? Math.round(parseFloat(d.fl)) + " m² Wohnfläche" : "";
-    s.push((o.g === "n" ? "Dieses " : "Diese ") + (e ? e.replace(/s$/, "") + " " : "") + o.n + ort + (fl ? " bietet " + fl : " sucht neue Eigentümer") + (d.etage ? (/^\d+\. ?(OG|UG|Stock)/i.test(d.etage) ? " im " + d.etage : /^(EG|Erdgeschoss|Dachgeschoss|DG)/i.test(d.etage) ? " im " + d.etage : " (" + d.etage + ")") : "") + ".");
-    if (aus.length) s.push((aus.length > 1 ? "Dazu gehören " : "Dazu gehört ") + liste(aus) + ".");
+    var et = d.etage ? (/^(\d+\. ?(OG|UG|Stock)|EG|Erdgeschoss|Dachgeschoss|DG)/i.test(d.etage) ? " im " + d.etage : " (" + d.etage + ")") : "";
+    s.push((o.g === "n" ? "Dieses " : "Diese ") + (e ? e.replace(/s$/, "") + " " : "") + o.n + ort + (fl ? " bietet " + fl : " sucht neue Eigentümer") + et + ".");
+    if (d.beschr) s.push(/[.!?]$/.test(d.beschr) ? d.beschr : d.beschr + ".");
+    SATZ.filter(function(x){ return aus.indexOf(x[0]) > -1; }).slice(0, 4).forEach(function(x){ s.push(x[1]); });
     if (d.renovation) s.push("Zuletzt erneuert: " + d.renovation.replace(/\.$/, "") + ".");
     if (/renovationsbed/i.test(d.zustand || "")) s.push("Wer gern selbst gestaltet, findet hier viel Spielraum.");
-    if (d.beschr) s.push(d.beschr);
     if (d.frei) s.push("Bezug: " + d.frei.replace(/\.$/, "") + ".");
-    return s.join(" ");
+    return s;
   }
+  function text(d){ return saetze(d).join(" "); }
 
   var HAUS = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 22 24 8l17 14M12 19v20h24V19"/><circle cx="24" cy="28" r="5"/></svg>';
 
-  /* el: Zielelement, d: Angaben, bild: {src, hinweis} oder null */
+  var HAKEN = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg>';
+
+  /* el: Zielelement, d: Angaben, bild: {src, galerie:[css-Hintergrund], hinweis, stapel} oder null */
   function zeige(el, d, bild){
-    var t = titel(d), x = text(d), alt = el._xp || {};
-    var f = [];
+    bild = bild || {};
+    var alt = el._xp, s = saetze(d), aus = (d.aus || []).slice(0, 6), f = [];
     if (parseFloat(d.fl) >= 10) f.push(["Wohnfläche", Math.round(parseFloat(d.fl)) + " m²"]);
     if (zi(d.zi)) f.push(["Zimmer", zi(d.zi)]);
     if (/^\d{4}$/.test(d.bj || "")) f.push(["Baujahr", d.bj]);
-    if (d.preis) f.push(["Preis", d.preis]);
+    if (d.preis && f.length < 3) f.push(["Preis", d.preis]);
     var ort = [d.plz, d.gemeinde].filter(Boolean).join(" ") || "Ihre Gemeinde";
-    var neu = function(k, v){ return alt[k] !== undefined && alt[k] !== v ? ' class="neu"' : ""; };
-    var ft = f.map(function(p){ return p[1]; }).join("|");
-    el.innerHTML =
+    var neu = function(k){ return alt && !alt[k] ? ' class="neu"' : ""; }, jetzt = {};
+    s.concat(aus).forEach(function(k){ jetzt[k] = 1; });
+    var g = bild.galerie || [], gal = "";
+    for (var i = 0; i < 3; i++) gal += g[i] ? '<i style="' + esc(g[i]) + '"></i>' : '<i class="frei"></i>';
+    var blatt =
       '<article class="xp" aria-label="Entwurf Ihres Exposés">' +
-        '<div class="xp-cover">' + (bild && bild.src ? '<img src="' + esc(bild.src) + '" alt="">' + (bild.hinweis ? '<span class="xp-note">' + esc(bild.hinweis) + '</span>' : "")
-          : '<div class="xp-ph">' + HAUS + 'Hier kommt Ihr erstes Foto hin</div>') + '<span class="xp-tag">Entwurf</span></div>' +
-        '<div class="xp-b"><p class="xp-loc"><span' + neu("ort", ort) + '>' + esc(ort) + '</span></p>' +
-          '<h3><span' + neu("t", t) + '>' + esc(t) + '</span></h3>' +
-          (f.length ? '<dl class="xp-facts">' + f.map(function(p){ return '<div><dt>' + p[0] + '</dt><dd><span' + neu("f", ft) + '>' + esc(p[1]) + '</span></dd></div>'; }).join("") + '</dl>' : "") +
-          '<p class="xp-text"><span' + neu("x", x) + '>' + esc(x) + '</span></p>' +
-          '<div class="xp-foot"><b>Eigenhand</b><span>eigenhand.ch</span></div></div>' +
+        '<div class="xp-kopf"><b><img src="img/logo.png" alt="">Eigenhand</b><span>Entwurf</span></div>' +
+        '<div class="xp-cover' + (bild.src ? " bild" : "") + '">' +
+          (bild.src ? '<img src="' + esc(bild.src) + '" alt="">' : '<div class="xp-ph">' + HAUS + 'Hier kommt Ihr erstes Foto hin</div>') +
+          '<div class="xp-titel"><p class="xp-loc">' + esc(ort) + '</p><h3>' + esc(titel(d)) + '</h3></div></div>' +
+        (f.length ? '<dl class="xp-fakten">' + f.map(function(p){ return '<div><dt>' + p[0] + '</dt><dd>' + esc(p[1]) + '</dd></div>'; }).join("") + '</dl>' : "") +
+        '<div class="xp-galerie" aria-hidden="true">' + gal + '</div>' +
+        '<div class="xp-b' + (aus.length ? "" : " eins") + '"><p class="xp-text">' + s.map(function(x){ return '<span' + neu(x) + '>' + esc(x) + '</span>'; }).join(" ") + '</p>' +
+          (aus.length ? '<ul class="xp-aus">' + aus.map(function(x){ return '<li>' + HAKEN + '<span' + neu(x) + '>' + esc(KURZ[x] || x) + '</span></li>'; }).join("") + '</ul>' : "") + '</div>' +
+        '<div class="xp-foot"><span>' + esc(bild.hinweis || "Besichtigung nach Absprache") + '</span><b>eigenhand.ch</b></div>' +
       '</article>';
-    el._xp = { ort:ort, t:t, x:x, f:ft };
+    el.innerHTML = bild.stapel ? '<div class="xp-stapel">' + blatt + '</div>' : blatt;
+    el._xp = jetzt;
   }
   return { zeige: zeige, titel: titel, text: text };
 })();
