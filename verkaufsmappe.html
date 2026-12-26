@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Verkaufsmappe: Käufer-Check, Antworten, Besichtigung und Notar | Eigenhand</title>
+<meta name="description" content="Vier Werkzeuge für den Verkauf ohne Makler: prüfen, ob sich ein Käufer Ihr Zuhause leisten kann, Antworten zum Kopieren, Besichtigung und Unterlagen für das Notariat.">
+<link rel="canonical" href="https://eigenhand.ch/verkaufsmappe.html">
+<meta name="theme-color" content="#123D2F">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/orte.css">
+<link rel="stylesheet" href="/selbst.css">
+<style>
+.wahlw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:28px}
+.wahlw a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 16px;color:var(--ink);font-weight:800;line-height:1.25}
+.wahlw a:hover{border-color:var(--green)}
+.wahlw small{display:block;font-weight:500;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.4}
+.kc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:22px}
+.kc .ein{padding:26px;display:grid;gap:16px;align-content:start}
+.kc .aus{background:var(--green-d);color:#fff;padding:26px}
+.kc .aus p{color:#D3E0D9;font-size:15.5px;line-height:1.5}
+.kc .urteil{font-size:25px;font-weight:800;letter-spacing:-.025em;line-height:1.18;color:var(--mint);margin-bottom:8px}
+.kc .urteil.knapp{color:#F2D68A}.kc .urteil.nein{color:#F5B49B}
+.kc dl{margin:20px 0 0;display:grid;gap:0}
+.kc dl div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid rgba(255,255,255,.18);font-size:15.5px}
+.kc dt{color:#D3E0D9}.kc dd{margin:0;font-weight:800;white-space:nowrap}
+.klein{font-size:13.5px;color:var(--muted2);line-height:1.5;margin-top:12px}
+.pers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.vor{display:grid;gap:12px;margin-top:20px}
+.vor details{margin:0;padding:0;border-radius:14px}
+.vor summary{padding:16px 18px;font-size:17px}
+.vor .txt{white-space:pre-wrap;background:var(--mint-bg);border-radius:12px;margin:0 18px 14px;padding:16px 18px;font-size:16px;color:var(--ink);line-height:1.55}
+.vor .kn{display:flex;gap:10px;flex-wrap:wrap;padding:0 18px 18px}
+.vor .btn{padding:11px 18px;font-size:15px}
+.haken{list-style:none;margin:14px 0 0;padding:0}
+.haken li{border-top:1px solid var(--line)}
+.haken li:last-child{border-bottom:1px solid var(--line)}
+.haken label{display:flex;gap:13px;align-items:flex-start;padding:13px 2px;cursor:pointer;font-size:16.5px;line-height:1.45}
+.haken input{width:21px;height:21px;margin:2px 0 0;flex:none;accent-color:var(--green)}
+.haken small{display:block;color:var(--muted);font-size:14.5px}
+.haken input:checked+span{color:var(--muted2);text-decoration:line-through}
+.haken input:checked+span small{text-decoration:none}
+.stand{font-weight:700;color:var(--green-d);margin-top:12px}
+.um{display:inline-grid;grid-template-columns:1fr 1fr;border:1px solid #C9C6BC;border-radius:10px;overflow:hidden;margin-top:14px}
+.um button{font:inherit;font-weight:700;padding:11px 22px;border:0;background:#fff;cursor:pointer;color:var(--ink)}
+.um button[aria-pressed=true]{background:var(--green);color:#fff}
+.zeitp{list-style:none;margin:18px 0 0;padding:0}
+.zeitp li{padding:0 0 18px 26px;position:relative;color:var(--muted)}
+.zeitp li::before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;border-radius:50%;background:var(--green)}
+.zeitp li::after{content:"";position:absolute;left:5px;top:19px;bottom:-7px;width:2px;background:var(--line)}
+.zeitp li:last-child::after{display:none}
+.zeitp b{display:block;color:var(--ink);font-size:17px}
+section h3{margin-top:28px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+@media(max-width:760px){.wahlw{grid-template-columns:1fr 1fr}.kc{grid-template-columns:minmax(0,1fr)}.pers{grid-template-columns:minmax(0,1fr)}.kc .ein,.kc .aus{padding:22px 20px}}
+@media print{header,footer,.wahlw,.btn,.um,.kc,.pers,.vor,.end,#antworten,#kaeufer,.crumb{display:none!important}body{background:#fff}section{break-inside:avoid-page;padding:14px 0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="/" aria-label="Eigenhand Startseite">
+      <img src="/img/logo.png" alt="" style="height:27px;width:auto;display:block">Eigenhand
+    </a>
+    <nav class="links" aria-label="Hauptnavigation">
+      <a href="/#preise">Preise</a>
+      <a href="/ratgeber.html">Ratgeber</a>
+      <a href="/objekt-erfassen.html" class="btn">Objekt erfassen</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="crumb"><a href="/">Eigenhand</a> › Verkaufsmappe</p>
+  <div class="top">
+    <h1>Ihre Verkaufsmappe</h1>
+    <p class="lead">Vier Werkzeuge für alle, die selbst verkaufen. Sie sehen, ob sich ein Käufer Ihr Zuhause leisten kann, was Sie antworten, wie die Besichtigung läuft und was das Notariat braucht.</p>
+    <nav class="wahlw" aria-label="Werkzeuge">
+      <a href="#kaeufer">Käufer-Check<small>In 60 Sekunden</small></a>
+      <a href="#antworten">Antworten<small>Fertig zum Kopieren</small></a>
+      <a href="#besichtigung">Besichtigung<small>Zum Abhaken</small></a>
+      <a href="#notar">Notar<small>Alle Unterlagen</small></a>
+    </nav>
+  </div>
+
+  <section id="kaeufer">
+    <h2>Kann sich der Käufer Ihr Zuhause leisten?</h2>
+    <p class="body">Sagt die Bank des Käufers am Schluss Nein, fangen Sie von vorne an. Mit diesen Zahlen erkennen Sie es früher. Einkommen und Eigenmittel sind freiwillig: Schon der Preis allein zeigt, was ein Käufer ungefähr braucht.</p>
+    <div class="kc">
+      <div class="ein">
+        <div class="f"><label for="kp">Ihr Verkaufspreis in CHF</label><input id="kp" inputmode="numeric" value="1'000'000"></div>
+        <div class="f"><label for="ke">Eigenmittel des Käufers in CHF <span class="opt">(optional)</span></label><input id="ke" inputmode="numeric" placeholder="200'000"></div>
+        <div class="f"><label for="ki">Einkommen pro Jahr, brutto <span class="opt">(optional)</span></label><input id="ki" inputmode="numeric" placeholder="180'000"></div>
+        <p class="klein" style="margin:0">Fragen Sie niemanden nach dem Lohnausweis. Nennen Sie die Zahlen rechts und verlangen Sie die Finanzierungsbestätigung der Bank.</p>
+      </div>
+      <div class="aus" aria-live="polite">
+        <div class="urteil" id="ku"></div><p id="kt"></p>
+        <dl><div><dt>Eigenmittel, mindestens</dt><dd id="k1"></dd></div><div><dt>Einkommen pro Jahr, mindestens</dt><dd id="k2"></dd></div><div><dt id="k3t">Rechnerische Kosten pro Jahr</dt><dd id="k3"></dd></div></dl>
+      </div>
+    </div>
+    <p class="klein">So rechnen viele Banken: mindestens 20&nbsp;% Eigenmittel, 5&nbsp;% kalkulatorischer Zins, 1&nbsp;% Unterhalt und Nebenkosten, zweite Hypothek in 15 Jahren zurückbezahlt. Zusammen höchstens ein Drittel des Bruttoeinkommens. Richtwert, jede Bank entscheidet selbst.</p>
+    <div class="tip"><b>Die Reihenfolge, die Sie schützt:</b> Finanzierungsbestätigung der Bank, bevor Sie anderen absagen. Unwiderrufliches Zahlungsversprechen der Bank, bevor Sie beim Notariat unterschreiben.</div>
+  </section>
+
+  <section id="antworten">
+    <h2>Was Sie antworten</h2>
+    <p class="body">Sechs Nachrichten für die häufigsten Situationen. Füllen Sie die Felder aus, dann stehen die Namen schon drin. Was in eckigen Klammern steht, ergänzen Sie selbst.</p>
+    <div class="pers">
+      <div class="f"><label for="pn">Ihr Name</label><input id="pn" autocomplete="name"></div>
+      <div class="f"><label for="pk">Name des Interessenten</label><input id="pk" placeholder="Frau Muster"></div>
+      <div class="f"><label for="po">Sie verkaufen</label><select id="po"><option value="w">eine Wohnung</option><option value="h">ein Haus</option></select></div>
+    </div>
+    <div class="vor"><details open><summary>Jemand meldet sich</summary><div class="txt" data-t="Guten Tag {K}
+
+Vielen Dank für Ihr Interesse an {o}. Gerne zeige ich {e} Ihnen. Passt es Ihnen am [Tag] um [Uhrzeit]?
+
+Damit wir uns gut vorbereiten können: Suchen Sie für sich selbst, und haben Sie die Finanzierung schon mit einer Bank angeschaut?
+
+Freundliche Grüsse
+{N}"></div><div class="kn"><button type="button" class="btn k">Text kopieren</button><a class="btn sec w" target="_blank" rel="noopener" href="#">In WhatsApp öffnen</a></div></details><details><summary>Besichtigung bestätigen</summary><div class="txt" data-t="Guten Tag {K}
+
+Gerne bestätige ich unsere Besichtigung am [Tag] um [Uhrzeit]. Die Adresse ist [Strasse, Ort], bitte klingeln Sie bei [Name].
+
+Planen Sie rund 30 Minuten ein. Falls etwas dazwischenkommt, schreiben Sie mir kurz.
+
+Freundliche Grüsse
+{N}"></div><div class="kn"><button type="button" class="btn k">Text kopieren</button><a class="btn sec w" target="_blank" rel="noopener" href="#">In WhatsApp öffnen</a></div></details><details><summary>Nach der Besichtigung nachfragen</summary><div class="txt" data-t="Guten Tag {K}
+
+Vielen Dank für Ihren Besuch. Wie hat Ihnen {o} gefallen?
+
+Falls Sie noch Fragen haben oder {e} ein zweites Mal sehen möchten, melden Sie sich gerne. Falls es nicht passt, freue ich mich auch über eine kurze Antwort.
+
+Freundliche Grüsse
+{N}"></div><div class="kn"><button type="button" class="btn k">Text kopieren</button><a class="btn sec w" target="_blank" rel="noopener" href="#">In WhatsApp öffnen</a></div></details><details><summary>Finanzierungsbestätigung verlangen</summary><div class="txt" data-t="Guten Tag {K}
+
+Es freut mich, dass Sie {o} kaufen möchten. Bevor ich weiteren Interessenten absage, brauche ich noch eine schriftliche Finanzierungsbestätigung Ihrer Bank.
+
+Bis wann können Sie mir diese schicken? Danach vereinbaren wir die nächsten Schritte mit dem Notariat.
+
+Freundliche Grüsse
+{N}"></div><div class="kn"><button type="button" class="btn k">Text kopieren</button><a class="btn sec w" target="_blank" rel="noopener" href="#">In WhatsApp öffnen</a></div></details><details><summary>Das Angebot ist zu tief</summary><div class="txt" data-t="Guten Tag {K}
+
+Vielen Dank für Ihr Angebot. Es liegt unter dem, was ich mir vorstelle. Der Preis beruht auf vergleichbaren Verkäufen in der Umgebung.
+
+Mein Vorschlag ist CHF [Betrag]. Können Sie sich das vorstellen? Dann halte ich {o} bis [Datum] für Sie zurück.
+
+Freundliche Grüsse
+{N}"></div><div class="kn"><button type="button" class="btn k">Text kopieren</button><a class="btn sec w" target="_blank" rel="noopener" href="#">In WhatsApp öffnen</a></div></details><details><summary>Freundlich absagen</summary><div class="txt" data-t="Guten Tag {K}
+
+Vielen Dank für Ihr Interesse und Ihre Zeit. Wir haben uns für andere Käufer entschieden.
+
+Darf ich mich wieder melden, falls sich noch etwas ändert? Ich wünsche Ihnen viel Erfolg bei der Suche.
+
+Freundliche Grüsse
+{N}"></div><div class="kn"><button type="button" class="btn k">Text kopieren</button><a class="btn sec w" target="_blank" rel="noopener" href="#">In WhatsApp öffnen</a></div></details></div>
+  </section>
+
+  <section id="besichtigung">
+    <h2>Die Besichtigung</h2>
+    <p class="body">Haken bleiben auf diesem Gerät gespeichert. Sie können die Listen auch ausdrucken.</p>
+    <h3>Vorher</h3><ul class="haken"><li><label><input type="checkbox" data-k="v0"><span>Lüften, aufräumen, alle Lampen einschalten</span></label></li><li><label><input type="checkbox" data-k="v1"><span>Wertsachen, Post und Medikamente wegräumen</span></label></li><li><label><input type="checkbox" data-k="v2"><span>Exposé und Grundriss ausgedruckt bereitlegen<small>Pro Interessent ein Exemplar</small></span></label></li><li><label><input type="checkbox" data-k="v3"><span>Namen und Telefonnummer der Besucher notiert<small>Lassen Sie niemanden herein, den Sie nicht kennen</small></span></label></li><li><label><input type="checkbox" data-k="v4"><span>Eine zweite Person ist dabei<small>Vor allem abends und in leeren Wohnungen</small></span></label></li></ul>
+    <h3>Während der Besichtigung</h3><ul class="haken"><li><label><input type="checkbox" data-k="d0"><span>Mit dem schönsten Raum beginnen und dort auch aufhören</span></label></li><li><label><input type="checkbox" data-k="d1"><span>Zuerst schauen lassen, dann erklären</span></label></li><li><label><input type="checkbox" data-k="d2"><span>Bekannte Mängel offen sagen<small>Wer einen Mangel absichtlich verschweigt, haftet dafür auch dann, wenn der Vertrag die Haftung ausschliesst (Art. 199 OR).</small></span></label></li><li><label><input type="checkbox" data-k="d3"><span>Keinen tieferen Preis nennen<small>«Schicken Sie mir Ihr Angebot gerne schriftlich.»</small></span></label></li><li><label><input type="checkbox" data-k="d4"><span>Nichts zusagen und nichts unterschreiben<small>Eine Nacht darüber schlafen schadet nie</small></span></label></li></ul>
+    <h3>Diese Fragen kommen fast immer</h3>
+    <p class="body">Haken Sie ab, sobald Sie die Antwort wissen.</p><ul class="haken"><li><label><input type="checkbox" data-k="f0"><span>Warum verkaufen Sie?</span></label></li><li><label><input type="checkbox" data-k="f1"><span>Wie hoch sind die Nebenkosten pro Jahr?</span></label></li><li><label><input type="checkbox" data-k="f2"><span>Wie alt sind Heizung, Dach, Küche und Bad?</span></label></li><li><label><input type="checkbox" data-k="f3"><span>Was wurde in den letzten zehn Jahren erneuert?</span></label></li><li><label><input type="checkbox" data-k="f4"><span>Was ist in der Umgebung geplant?</span></label></li><li><label><input type="checkbox" data-k="f5"><span>Ab wann ist die Übergabe möglich?</span></label></li><li><label><input type="checkbox" data-k="f6"><span>Bei Wohnungen: Wie viel liegt im Erneuerungsfonds, und welche Sanierungen sind beschlossen?</span></label></li></ul>
+  </section>
+
+  <section id="notar">
+    <h2>Unterlagen für das Notariat</h2>
+    <p class="body">Käufer, Bank und Notariat wollen dieselben Dokumente sehen. Fangen Sie früh an, einige müssen Sie bestellen.</p>
+    <div class="um" role="group" aria-label="Was verkaufen Sie?"><button type="button" data-v="w" aria-pressed="true">Wohnung</button><button type="button" data-v="h" aria-pressed="false">Haus</button></div>
+    <p class="stand" id="nst"></p>
+    <ul class="haken"><li><label><input type="checkbox" data-k="n0"><span>Grundbuchauszug<small>Aktuell, vom zuständigen Grundbuchamt. Im Kanton Zürich ist das das Notariat.</small></span></label></li><li><label><input type="checkbox" data-k="n1"><span>Katasterplan oder Situationsplan<small>Mit den Grundstücksgrenzen</small></span></label></li><li><label><input type="checkbox" data-k="n2"><span>Ausweis der Gebäudeversicherung<small>Im Kanton Zürich von der GVZ</small></span></label></li><li><label><input type="checkbox" data-k="n3"><span>Grundrisse mit Flächenangaben<small>Falls vorhanden auch Schnitte und Baubeschrieb</small></span></label></li><li><label><input type="checkbox" data-k="n4"><span>Liste der Renovationen mit Jahr und Rechnungen<small>Wertvermehrende Arbeiten können die Grundstückgewinnsteuer senken</small></span></label></li><li><label><input type="checkbox" data-k="n5"><span>Angaben zu Heizung und Energie<small>Art und Baujahr der Heizung, Nebenkosten der letzten Jahre</small></span></label></li><li><label><input type="checkbox" data-k="n6"><span>Bewilligungen für Um- und Anbauten</span></label></li><li><label><input type="checkbox" data-k="n7"><span>Hypothekarvertrag<small>Fragen Sie Ihre Bank früh, was eine vorzeitige Auflösung kostet</small></span></label></li></ul>
+    <div id="nw"><h3>Zusätzlich bei einer Wohnung</h3><ul class="haken"><li><label><input type="checkbox" data-k="w0"><span>Begründungsakt und Reglement<small>Der Stockwerkeigentümergemeinschaft</small></span></label></li><li><label><input type="checkbox" data-k="w1"><span>Protokolle der letzten zwei bis drei Versammlungen</span></label></li><li><label><input type="checkbox" data-k="w2"><span>Stand des Erneuerungsfonds<small>Mit Jahresrechnung und Budget</small></span></label></li><li><label><input type="checkbox" data-k="w3"><span>Beschlossene Sanierungen<small>Sprechen Sie diese offen an, Käufer lesen die Protokolle</small></span></label></li></ul></div>
+    <div id="nh" class="hidden"><h3>Zusätzlich bei einem Haus</h3><ul class="haken"><li><label><input type="checkbox" data-k="h0"><span>Grundstücksfläche<small>Aus dem Katasterplan</small></span></label></li><li><label><input type="checkbox" data-k="h1"><span>Belege für Unterhalt und Service<small>Heizung, Dach, Fassade</small></span></label></li></ul></div>
+    <div class="cta"><button type="button" class="btn sec" id="druck">Listen ausdrucken</button></div>
+
+    <h3 style="margin-top:40px">Vom Ja bis zum Schlüssel</h3>
+    <ol class="zeitp">
+      <li><b>Finanzierungsbestätigung</b>Der Käufer zeigt Ihnen die schriftliche Bestätigung seiner Bank. Sie ist noch keine Garantie.</li>
+      <li><b>Vertragsentwurf</b>Das Notariat schreibt den Kaufvertrag. Lesen Sie ihn in Ruhe und fragen Sie nach, wenn etwas unklar ist.</li>
+      <li><b>Zahlungsversprechen</b>Die Bank des Käufers verspricht unwiderruflich, den Kaufpreis zu bezahlen.</li>
+      <li><b>Beurkundung</b>Beide unterschreiben beim Notariat. Erst jetzt ist der Verkauf verbindlich.</li>
+      <li><b>Übergabe</b>Der Käufer wird im Grundbuch eingetragen, der Kaufpreis wird bezahlt, Sie übergeben die Schlüssel.</li>
+    </ol>
+    <p class="klein">Stand Dezember 2026. Allgemeine Informationen, keine Rechts- oder Steuerberatung. Der genaue Ablauf hängt vom Kanton ab, Ihr Notariat gibt Auskunft.</p>
+  </section>
+
+  <div class="end">
+    <h2>Das Exposé und die Inserate machen wir.</h2>
+    <p>Sie erfassen Ihr Zuhause in rund 10 Minuten und sehen innert 24 Stunden das fertige Exposé (Montag bis Samstag). Sie zahlen erst, wenn es Ihnen gefällt.</p>
+    <a class="btn" href="/objekt-erfassen.html">Exposé gratis erstellen</a>
+  </div>
+</div>
+
+<footer class="sf">
+  <div class="wrap">Eigenhand · 8302 Kloten · <a href="mailto:info@eigenhand.ch">info@eigenhand.ch</a> · <a href="/#impressum">Impressum</a> · <a href="/#datenschutz">Datenschutz</a></div>
+</footer>
+<script>
+"use strict";
+(function(){
+  function $(i){ return document.getElementById(i); }
+  function zahl(i){ return parseInt($(i).value.replace(/[^\d]/g, ""), 10) || 0; }
+  function chf(n){ return "CHF " + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "'"); }
+  function kosten(p, e, zins, neben){
+    var h = Math.max(0, p - e), zweite = Math.max(0, h - p * 2 / 3);
+    return h * zins + p * neben + zweite / 15;
+  }
+  /* ---------- Käufer-Check ---------- */
+  function check(){
+    var p = zahl("kp"), e = zahl("ke"), i = zahl("ki"), u = $("ku"), t = $("kt");
+    if (p < 50000) { u.className = "urteil"; u.textContent = "Geben Sie Ihren Verkaufspreis ein."; t.textContent = ""; ["k1","k2","k3"].forEach(function(x){ $(x).textContent = "–"; }); return; }
+    var min = p * 0.2, eig = e || min, k = kosten(p, Math.max(eig, 0), 0.05, 0.01), brauch = Math.ceil(k * 3 / 1000) * 1000;
+    $("k1").textContent = chf(min); $("k2").textContent = chf(brauch); $("k3").textContent = chf(k);
+    var kl = "", ti, tx;
+    if (e && e < min) { kl = "nein"; ti = "Die Eigenmittel reichen nicht."; tx = "Üblich sind mindestens 20 % des Kaufpreises. Es fehlen rund " + chf(min - e) + "."; }
+    else if (!i) { ti = "Das braucht Ihr Käufer ungefähr."; tx = e ? "Mit " + chf(e) + " Eigenmitteln, gerechnet wie bei vielen Banken." : "Bei 20 % Eigenmitteln, gerechnet wie bei vielen Banken."; }
+    else {
+      var q = k / i;
+      if (q <= 1 / 3 + 0.0005) { ti = e ? "Das sieht gut aus." : "Das Einkommen reicht."; tx = "Die Kosten machen rund " + Math.round(q * 100) + " % des Einkommens aus. Verlangen Sie jetzt die Finanzierungsbestätigung der Bank."; }
+      else if (kosten(p, eig, 0.045, 0.007) / i <= 0.35) { kl = "knapp"; ti = "Das wird knapp."; tx = "Die Kosten machen rund " + Math.round(q * 100) + " % des Einkommens aus. Manche Banken rechnen milder. Warten Sie die Finanzierungsbestätigung ab, bevor Sie anderen absagen."; }
+      else { kl = "nein"; ti = "Das reicht wahrscheinlich nicht."; tx = "Die Kosten machen rund " + Math.round(q * 100) + " % des Einkommens aus, üblich sind höchstens 33 %. Mehr Eigenmittel würden helfen."; }
+    }
+    u.className = "urteil " + kl; u.textContent = ti; t.textContent = tx;
+  }
+  ["kp","ke","ki"].forEach(function(x){
+    $(x).addEventListener("input", check);
+    $(x).addEventListener("blur", function(){ var n = zahl(x); this.value = n ? chf(n).slice(4) : ""; });
+  });
+  try { var vor = parseInt(new URLSearchParams(location.search).get("preis"), 10); if (vor > 50000 && vor < 1e8) $("kp").value = chf(vor).slice(4); } catch(e){}
+  check();
+
+  /* ---------- Antworten ---------- */
+  function texte(){
+    var h = $("po").value === "h", n = $("pn").value.trim() || "[Ihr Name]", k = $("pk").value.trim();
+    Array.prototype.forEach.call(document.querySelectorAll(".vor .txt"), function(d){
+      var t = d.getAttribute("data-t").replace(/ ?\{K\}/g, k ? " " + k : "").replace(/\{o\}/g, h ? "unser Haus" : "unsere Wohnung").replace(/\{e\}/g, h ? "es" : "sie").replace(/\{N\}/g, n);
+      t = t.replace("Interesse an unser Haus", "Interesse an unserem Haus").replace("Interesse an unsere Wohnung", "Interesse an unserer Wohnung");
+      d.textContent = t;
+      d.parentNode.querySelector(".w").href = "https://wa.me/?text=" + encodeURIComponent(t);
+    });
+  }
+  ["pn","pk","po"].forEach(function(x){ $(x).addEventListener("input", texte); });
+  texte();
+  document.addEventListener("click", function(ev){
+    var b = ev.target.closest(".vor .k"); if (!b) return;
+    var t = b.closest("details").querySelector(".txt").textContent;
+    function ok(){ b.textContent = "Kopiert"; setTimeout(function(){ b.textContent = "Text kopieren"; }, 1800); }
+    function alt(){ var a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); ok(); } catch(e){} a.remove(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, alt); else alt();
+  });
+
+  /* ---------- Haken, nur auf diesem Gerät ---------- */
+  var S = {}; try { S = JSON.parse(localStorage.getItem("eh_mappe") || "{}") || {}; } catch(e){}
+  function sichern(){ try { localStorage.setItem("eh_mappe", JSON.stringify(S)); } catch(e){} }
+  function stand(){
+    var h = S.art === "h", l = document.querySelectorAll('[data-k^="n"],[data-k^="' + (h ? "h" : "w") + '"]'), z = 0;
+    Array.prototype.forEach.call(l, function(c){ if (c.checked) z++; });
+    $("nst").textContent = z === l.length ? "Alle " + l.length + " Unterlagen sind bereit." : z + " von " + l.length + " Unterlagen bereit";
+    $("nw").classList.toggle("hidden", h); $("nh").classList.toggle("hidden", !h);
+    Array.prototype.forEach.call(document.querySelectorAll(".um button"), function(b){ b.setAttribute("aria-pressed", String(b.dataset.v === (h ? "h" : "w"))); });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-k]"), function(c){
+    c.checked = !!S[c.dataset.k];
+    c.addEventListener("change", function(){ S[c.dataset.k] = c.checked ? 1 : 0; sichern(); stand(); });
+  });
+  document.querySelector(".um").addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b) return; S.art = b.dataset.v; sichern(); stand(); });
+  $("druck").addEventListener("click", function(){ window.print(); });
+  stand();
+})();
+</script>
+</body>
+</html>

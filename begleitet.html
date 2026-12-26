@@ -103,6 +103,17 @@ details.opt-mehr .fgrid{margin-top:8px}
 .fertig .was{background:var(--mint-bg);color:var(--green-d);border-radius:12px;padding:16px 18px;font-size:18px;font-weight:700;line-height:1.4;margin:18px 0}
 .fertig p{font-size:16.5px;line-height:1.6;color:var(--muted)}
 .fertig p+p{margin-top:12px}
+.auf{padding-top:52px;border-top:1px solid var(--line);margin-bottom:60px}
+.auf h2{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.12;margin:0 0 26px}
+.auf>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:52px;align-items:start}
+.auf h3{font-size:18px;font-weight:800;letter-spacing:-.015em;margin:0 0 6px}
+.auf ol{margin:0;padding:0;list-style:none;counter-reset:a}
+.auf li{counter-increment:a;position:relative;padding:12px 0 12px 38px;border-bottom:1px solid var(--line);font-size:17px;line-height:1.4}
+.auf li::before{content:counter(a);position:absolute;left:0;top:12px;font-weight:800;color:var(--green)}
+.auf .sie{background:var(--mint-bg);border-radius:18px;padding:26px 28px 28px}
+.auf .sie li{border-color:#C4D6CB}
+.auf .ohne{margin:22px 0 0;font-size:16px;line-height:1.5;color:var(--green-d)}
+.auf .ohne b{display:block;font-size:22px;letter-spacing:-.025em;line-height:1.25;margin-bottom:4px}
 .mw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:52px;margin-top:0;padding-top:52px;border-top:1px solid var(--line);align-items:start}
 .mw h2{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.12;margin:0 0 12px;max-width:560px}
 .mw p{font-size:17px;line-height:1.55;color:var(--muted);margin:0;max-width:560px}
@@ -113,8 +124,8 @@ details.opt-mehr .fgrid{margin-top:8px}
 .mw .kl{font-size:13.5px}
 .zus h3{font-size:22px;font-weight:800;letter-spacing:-.025em;line-height:1.2;margin:0 0 8px}
 .zus p+h3{margin-top:34px}
-@media(max-width:940px){.er{grid-template-columns:minmax(0,1fr)}.mw{grid-template-columns:minmax(0,1fr);gap:40px;margin-top:0;padding-top:36px}.er-blatt{order:2!important}}
-@media(max-width:620px){.mw h2{font-size:27px}.mw table{font-size:15.5px}.mw thead th{font-size:13.5px;white-space:normal;vertical-align:bottom}.wahl.tage label:nth-child(9){display:flex}.plan{padding:26px 20px 22px}.wahl label{font-size:15.5px}}
+@media(max-width:940px){.er{grid-template-columns:minmax(0,1fr)}.auf{padding-top:36px;margin-bottom:44px}.auf>div{grid-template-columns:minmax(0,1fr);gap:30px}.mw{grid-template-columns:minmax(0,1fr);gap:40px;margin-top:0;padding-top:36px}.er-blatt{order:2!important}}
+@media(max-width:620px){.mw h2,.auf h2{font-size:27px}.auf .sie{padding:22px 20px 24px}.mw table{font-size:15.5px}.mw thead th{font-size:13.5px;white-space:normal;vertical-align:bottom}.wahl.tage label:nth-child(9){display:flex}.plan{padding:26px 20px 22px}.wahl label{font-size:15.5px}}
 </style>
 </head>
 <body>
@@ -191,6 +202,36 @@ details.opt-mehr .fgrid{margin-top:8px}
     </div>
   </aside>
   </div>
+  <section class="auf">
+    <h2>Zehn Aufgaben für uns. Vier für Sie.</h2>
+    <div>
+      <div class="wir">
+        <h3>Das machen wir</h3>
+        <ol>
+          <li>Preis schätzen, anhand vergleichbarer Verkäufe</li>
+          <li>Vor Ort fotografieren und die Bilder bearbeiten</li>
+          <li>Exposé und eigene Objekt-Website erstellen</li>
+          <li>Inserieren auf Homegate, ImmoScout24, Comparis, tutti und weiteren Plattformen</li>
+          <li>Jede Anfrage beantworten</li>
+          <li>Alle Besichtigungen führen, so viele wie nötig</li>
+          <li>Prüfen, ob die Käufer die Finanzierung haben</li>
+          <li>Den Preis verhandeln</li>
+          <li>Die Unterlagen für das Notariat zusammenstellen</li>
+          <li>Ihnen jeden Freitag schreiben, was läuft</li>
+        </ol>
+      </div>
+      <div class="sie">
+        <h3>Das machen Sie</h3>
+        <ol>
+          <li>Uns die Unterlagen geben, die Sie schon haben</li>
+          <li>Für Fotos und Besichtigungen die Tür öffnen oder uns einen Schlüssel geben</li>
+          <li>Ja oder Nein zum Angebot sagen</li>
+          <li>Beim Notar unterschreiben</li>
+        </ol>
+        <p class="ohne"><b>Kein Verkauf, keine CHF&nbsp;4'500.</b> Den grössten Teil verdienen wir erst, wenn Sie verkauft haben.</p>
+      </div>
+    </div>
+  </section>
   <section class="mw">
     <div>
       <h2>Je mehr Ihr Zuhause wert ist, desto mehr bleibt Ihnen.</h2>
