@@ -966,6 +966,10 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
       <div class="fld"><label class="fl" for="l_grund">Grund für den Verkauf</label><input id="l_grund" placeholder="z. B. geerbt, zu gross, Umzug"></div>
       <div class="fld"><label class="fl" for="l_ent">Wer entscheidet mit?</label><input id="l_ent" placeholder="z. B. Ehefrau, Bruder"></div>
     </div>
+    <div class="grid2">
+      <div class="fld"><label class="fl" for="l_am">Nächster Kontakt am</label><input id="l_am" type="date"></div>
+      <div class="fld"><label class="fl">Dann ist dran</label><input id="l_schritt" readonly tabindex="-1" style="background:var(--bg)"></div>
+    </div>
     <div class="fld"><label class="fl">Notizen</label><textarea id="l_notes"></textarea></div>
     <div class="nextbox" id="l_next">
       <div class="t">Nächster Schritt</div>
@@ -1214,7 +1218,7 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
     $("leadTitle").textContent = l ? "Lead bearbeiten" : "Neuer Lead";
     $("l_id").value = l?l.id:"";
     [["l_name","name"],["l_tel","tel"],["l_email","email"],["l_art","art"],["l_plz","plz"],["l_gem","gemeinde"],["l_zi","zi"],["l_fl","fl"],["l_bj","bj"],["l_preis","preis"],["l_zeit","zeit"],["l_err","err"],["l_paket","paket"],["l_notes","notes"],["l_grund","grund"],["l_ent","entscheider"]].forEach(function(p){ $(p[0]).value = l?(l[p[1]]||""):""; });
-    $("l_status").value = l?(l.status||"neu"):"neu"; fillQuelle(l?(l.quelle||"manuell"):"WhatsApp");
+    $("l_status").value = l?(l.status||"neu"):"neu"; fillQuelle(l?(l.quelle||"manuell"):"WhatsApp"); var dd=l?dran(l):null; $("l_am").value=l&&l.naechster_am?l.naechster_am:""; $("l_schritt").value=dd?VK_SCHRITTE[dd.k].t:l?"Nichts geplant":"Wird automatisch geplant";
     $("l_del").style.display = l?"":"none";
     $("l_next").style.display = l?"":"none";
     $("leadOvl").classList.add("open");
@@ -1237,6 +1241,7 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
       quelle:$("l_quelle").value, grund:$("l_grund").value.trim()||null, entscheider:$("l_ent").value.trim()||null };
     var alt=id?leadById(id):null;
     if(!alt || (alt.status||"neu")!==row.status || (alt.quelle||"")!==row.quelle) Object.assign(row, planFuerStatus(row.status,row));
+    var am=$("l_am").value; if(am && am!==((alt&&alt.naechster_am)||"")){ row.naechster_am=am; var ns=row.schritt||(alt&&alt.schritt)||planFuerStatus(row.status,row).schritt; row.schritt=VK_SCHRITTE[ns]?ns:"frage"; }
     $("l_save").disabled=true; $("l_save").textContent="Speichern ...";
     var op = id ? SB.from("leads").update(row).eq("id",id) : SB.from("leads").insert([row]);
     op.then(function(res){
@@ -1270,7 +1275,7 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
     $("l_bj").value=map.baujahr||""; $("l_preis").value=map.preisvorstellung||map.preis||"";
     $("l_zeit").value=map.zeithorizont||""; $("l_err").value=map.erreichbar||"";
     $("l_paket").value=map.paket||map.buchungstyp||""; $("l_notes").value=map.bemerkungen||"";
-    $("l_status").value="neu"; fillQuelle("WhatsApp"); $("l_grund").value=map.grund||""; $("l_ent").value=""; $("l_next").style.display="none"; $("l_del").style.display="none"; $("leadOvl").classList.add("open");
+    $("l_status").value="neu"; fillQuelle("WhatsApp"); $("l_am").value=""; $("l_schritt").value="Wird automatisch geplant"; $("l_grund").value=map.grund||""; $("l_ent").value=""; $("l_next").style.display="none"; $("l_del").style.display="none"; $("leadOvl").classList.add("open");
   });
   function parseLead(text){
     var map={};
