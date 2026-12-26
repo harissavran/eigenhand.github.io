@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neues Zuhause gekauft, altes verkaufen: Zeitplan | Eigenhand</title>
+<meta name="description" content="Neues Haus oder neue Wohnung gefunden? So planen Sie Verkauf, Hypothek, Steuer und Umzug und verkaufen das alte Zuhause ohne Maklerprovision.">
+<link rel="canonical" href="https://eigenhand.ch/neues-zuhause-altes-verkaufen.html">
+<meta name="theme-color" content="#123D2F">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/orte.css">
+<link rel="stylesheet" href="/selbst.css">
+<style>
+.sit .wrap{max-width:1080px}
+.oben{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,400px);gap:64px;align-items:center;padding:26px 0 60px}
+.oben h1{font-size:clamp(34px,4.7vw,54px);line-height:1.04;letter-spacing:-.036em}
+.oben .lead{font-size:19.5px;line-height:1.5;margin-top:20px;max-width:560px;color:var(--muted)}
+.oben .cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.oben .kl{font-size:14.5px;color:var(--muted);margin-top:14px}
+.rech{background:var(--green-d);color:#fff;border-radius:20px;padding:30px 30px 28px}
+.rech h2{font-size:22px;letter-spacing:-.025em;margin:0 0 14px;color:#fff}
+.rech dl{margin:0}
+.rech dl div{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid rgba(255,255,255,.2);font-size:16px}
+.rech dt{color:#D3E0D9}.rech dd{margin:0;font-weight:700;white-space:nowrap}
+.rech .mehr{padding-top:18px;border-top:2px solid var(--mint);display:block}
+.rech .mehr dt{color:#fff;font-weight:700}
+.rech .mehr dd{font-size:42px;font-weight:800;letter-spacing:-.04em;line-height:1.05;color:var(--mint);margin-top:4px}
+.rech p{font-size:15px;line-height:1.5;color:#D3E0D9;margin:12px 0 0}
+.sit h2.gr{font-size:clamp(27px,3.2vw,36px);font-weight:800;letter-spacing:-.033em;line-height:1.1}
+.wiss{border-top:1px solid var(--line);padding:56px 0 20px}
+.wiss dl{margin:26px 0 0;border-top:2px solid var(--ink)}
+.wiss dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px 56px;padding:22px 0;border-bottom:1px solid var(--line)}
+.wiss dt{font-size:20px;font-weight:800;letter-spacing:-.022em;line-height:1.28}
+.wiss dd{margin:0;font-size:17px;line-height:1.55;color:var(--muted)}
+.wiss dd a,.weg a,.quel a,.rat p a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.zwei{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,400px);gap:64px;padding:48px 0 56px;align-items:start}
+.sit section.weg{border:0;padding:0}
+.weg ol{list-style:none;counter-reset:s;margin:22px 0 0;padding:0}
+.weg li{counter-increment:s;position:relative;padding:0 0 22px 46px;font-size:17px;line-height:1.5;color:var(--muted)}
+.weg li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:15px;display:grid;place-items:center}
+.weg li:not(:last-child)::after{content:"";position:absolute;left:14px;top:36px;bottom:6px;width:2px;background:var(--line)}
+.weg li b{display:block;color:var(--ink);font-size:18.5px;letter-spacing:-.015em}
+.rat{background:var(--mint-bg);border-radius:20px;padding:28px 28px 30px}
+.rat h2{font-size:23px;letter-spacing:-.027em;line-height:1.2;margin:0}
+.rat p{font-size:16.5px;line-height:1.55;margin:12px 0 0;color:var(--ink)}
+.rat .btn{margin-top:20px;width:100%;text-align:center;justify-content:center}
+.and{border-top:1px solid var(--line);padding:30px 0 10px;font-size:16.5px}
+.and a{display:inline-block;color:var(--green-d);font-weight:700;margin:6px 22px 0 0;text-decoration:underline;text-underline-offset:3px}
+.quel{font-size:13.5px;line-height:1.55;color:var(--muted2);padding:18px 0 46px;max-width:820px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+@media(max-width:900px){.oben,.zwei{grid-template-columns:minmax(0,1fr);gap:34px}.oben{padding:14px 0 44px}.wiss{padding-top:44px}.zwei{padding:36px 0 44px}}
+@media(max-width:620px){.oben .lead{font-size:18px}.oben .cta .btn{width:100%;text-align:center;justify-content:center}.rech{padding:24px 20px}.wiss dl div{grid-template-columns:minmax(0,1fr);padding:19px 0}.rat{padding:24px 20px}}
+</style>
+</head>
+<body class="sit">
+
+<header>
+  <div class="bar">
+    <a class="brand" href="/" aria-label="Eigenhand Startseite">
+      <img src="/img/logo.png" alt="" style="height:27px;width:auto;display:block">Eigenhand
+    </a>
+    <nav class="links" aria-label="Hauptnavigation">
+      <a href="/#preise">Preise</a>
+      <a href="/ratgeber.html">Ratgeber</a>
+      <a href="/objekt-erfassen.html" class="btn">Objekt erfassen</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="crumb"><a href="/">Eigenhand</a> › Neues Zuhause gefunden</p>
+  <div class="oben">
+    <div>
+      <h1>Neues Zuhause gefunden? Verkaufen Sie das alte rechtzeitig.</h1>
+      <p class="lead">Niemand will zwei Wohnungen gleichzeitig bezahlen. Mit dem Exposé können Sie schon heute anfangen. Online geht es erst, wenn Sie es freigeben.</p>
+      <div class="cta">
+        <a class="btn" href="/objekt-erfassen.html">Exposé gratis erstellen</a>
+        <a class="btn sec" href="https://wa.me/41787528177?text=Guten%20Tag%2C%20wir%20haben%20ein%20neues%20Zuhause%20gefunden%20und%20m%C3%B6chten%20das%20alte%20verkaufen.%20Was%20k%C3%B6nnte%20es%20ungef%C3%A4hr%20wert%20sein%3F" target="_blank" rel="noopener">Frage per WhatsApp</a>
+      </div>
+      <p class="kl">Ansehen kostet nichts. Sie zahlen erst, wenn Sie das Exposé freigeben.</p>
+    </div>
+    <div class="rech">
+      <h2>Was bleibt für Ihr neues Zuhause?</h2>
+      <dl>
+        <div><dt>Verkaufspreis, Beispiel</dt><dd>CHF&nbsp;1'100'000</dd></div>
+        <div><dt>Makler, 2,5&nbsp;%</dt><dd>CHF&nbsp;27'500</dd></div>
+        <div><dt>Eigenhand «Begleitet»</dt><dd>CHF&nbsp;5'400</dd></div>
+        <div class="mehr"><dt>Bleibt mehr</dt><dd>CHF&nbsp;22'100</dd></div>
+      </dl>
+      <p>Mit «Selbst verkaufen» für CHF&nbsp;1'290 sind es sogar CHF&nbsp;26'210.</p>
+    </div>
+  </div>
+
+  <section class="wiss">
+    <h2 class="gr">Was Sie vorher wissen müssen</h2>
+    <dl>
+      <div><dt>Zuerst kaufen oder zuerst verkaufen?</dt><dd>Wer zuerst verkauft, kennt sein Budget genau. Wer zuerst kauft, hat das neue Zuhause sicher, braucht aber eine Bank, die eine Zeit lang beides finanziert. Klären Sie das vor der Unterschrift.</dd></div>
+      <div><dt>Die Hypothek kann mitkommen</dt><dd>Kaufen Sie gleichzeitig ein neues Zuhause, können Sie eine laufende Hypothek oft darauf übertragen. Dann zahlen Sie keine Entschädigung für die vorzeitige Auflösung. Fragen Sie Ihre Bank nach den Bedingungen.</dd></div>
+      <div><dt>Die Steuer kann warten</dt><dd>Ersetzen Sie Ihr selbst bewohntes Zuhause durch ein neues in der Schweiz, wird die Grundstückgewinnsteuer aufgeschoben, soweit Sie den Erlös wieder investieren. Haben Sie schon gekauft, verkaufen Sie das alte in der Regel innert ein bis zwei Jahren.</dd></div>
+      <div><dt>Stimmen Sie beide Termine ab</dt><dd>Einige Wochen Überschneidung sind angenehmer als eine Zwischenlösung mit Möbellager. Halten Sie die Termine in beiden Verträgen fest.</dd></div>
+    </dl>
+  </section>
+
+  <div class="zwei">
+    <section class="weg">
+      <h2 class="gr">So gehen Sie vor</h2>
+      <ol>
+        <li><b>Heute: Angaben und Fotos erfassen</b>Rund 10&nbsp;Minuten, gratis.</li>
+        <li><b>Morgen: Exposé anschauen</b>Innert 24&nbsp;Stunden, Montag bis Samstag. Es liegt bereit, bis Sie so weit sind.</li>
+        <li><b>Sobald das neue Zuhause sicher ist: freigeben</b>Ihr Inserat ist innert 2&nbsp;Werktagen online.</li>
+        <li><b>Beim Notar unterschreiben</b>Mit einem Übergabetermin, der zu Ihrem Umzug passt.</li>
+      </ol>
+    </section>
+    <aside class="rat">
+      <h2>Unsere Empfehlung: «Selbst verkaufen» für CHF&nbsp;1'290</h2>
+      <p>Sie wohnen noch dort und können die Besichtigungen selbst machen. Keine Zeit neben dem Umzug? Dann übernehmen wir alles mit <a href="/begleitet.html">«Begleitet»</a> für CHF&nbsp;5'400.</p>
+      <p>Homegate, ImmoScout24, Comparis und tutti sind dabei, bis verkauft ist.</p>
+      <a class="btn" href="/objekt-erfassen.html">Exposé gratis erstellen</a>
+    </aside>
+  </div>
+
+  <nav class="and" aria-label="Andere Situationen">Ist es bei Ihnen anders?<br><a href="/haus-geerbt-verkaufen.html">Haus geerbt</a><a href="/haus-im-alter-verkaufen.html">Haus zu gross geworden</a><a href="/haus-bei-trennung-verkaufen.html">Trennung oder Scheidung</a></nav>
+  <p class="quel">Stand Dezember 2026. Allgemeine Informationen, keine Rechts- oder Steuerberatung. Fristen und Steuern unterscheiden sich je nach Kanton. Maklerprovisionen liegen in der Schweiz üblicherweise bei 2 bis 3&nbsp;%. Quellen: <a href="https://www.zh.ch/de/steuern-finanzen/steuern/treuhaender/steuerbuch/steuerbuch-definition/zstb-216-3.html" target="_blank" rel="noopener">Kanton Zürich, Steuerbuch 216.3</a>, <a href="https://www.vermoegenszentrum.ch/wissen/grundstuckgewinnsteuern" target="_blank" rel="noopener">VermögensZentrum, Grundstückgewinnsteuer</a>, <a href="https://www.postfinance.ch/de/blog/geld-einfach-erklaert/hypothek-uebertragen.html" target="_blank" rel="noopener">PostFinance, Hypothek übertragen</a>.</p>
+</div>
+
+<footer class="sf">
+  <div class="wrap">Eigenhand · 8302 Kloten · <a href="mailto:info@eigenhand.ch">info@eigenhand.ch</a> · <a href="/#impressum">Impressum</a> · <a href="/#datenschutz">Datenschutz</a></div>
+</footer>
+</body>
+</html>

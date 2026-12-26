@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Verkaufsmappe: Käufer-Check, Antworten, Besichtigung und Notar | Eigenhand</title>
-<meta name="description" content="Vier Werkzeuge für den Verkauf ohne Makler: prüfen, ob sich ein Käufer Ihr Zuhause leisten kann, Antworten zum Kopieren, Besichtigung und Unterlagen für das Notariat.">
+<title>Verkaufsmappe: Käufer-Check, Antworten, Notar und Übergabe | Eigenhand</title>
+<meta name="description" content="Fünf Werkzeuge für den Verkauf ohne Makler: Käufer-Check, Antworten zum Kopieren, Besichtigung, Unterlagen für das Notariat und Übergabe.">
 <link rel="canonical" href="https://eigenhand.ch/verkaufsmappe.html">
 <meta name="theme-color" content="#123D2F">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -16,7 +16,8 @@
 <link rel="stylesheet" href="/orte.css">
 <link rel="stylesheet" href="/selbst.css">
 <style>
-.wahlw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:28px}
+.wahlw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:28px}
+.wahlw a{grid-column:span 2}.wahlw a:nth-child(n+4){grid-column:span 3}
 .wahlw a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 16px;color:var(--ink);font-weight:800;line-height:1.25}
 .wahlw a:hover{border-color:var(--green)}
 .wahlw small{display:block;font-weight:500;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.4}
@@ -57,7 +58,7 @@
 .zeitp b{display:block;color:var(--ink);font-size:17px}
 section h3{margin-top:28px}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
-@media(max-width:760px){.wahlw{grid-template-columns:1fr 1fr}.kc{grid-template-columns:minmax(0,1fr)}.pers{grid-template-columns:minmax(0,1fr)}.kc .ein,.kc .aus{padding:22px 20px}}
+@media(max-width:760px){.wahlw{grid-template-columns:1fr 1fr}.wahlw a,.wahlw a:nth-child(n+4){grid-column:auto}.wahlw a:last-child{grid-column:1/-1}.kc{grid-template-columns:minmax(0,1fr)}.pers{grid-template-columns:minmax(0,1fr)}.kc .ein,.kc .aus{padding:22px 20px}}
 @media print{header,footer,.wahlw,.btn,.um,.kc,.pers,.vor,.end,#antworten,#kaeufer,.crumb{display:none!important}body{background:#fff}section{break-inside:avoid-page;padding:14px 0}}
 </style>
 </head>
@@ -80,12 +81,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
   <p class="crumb"><a href="/">Eigenhand</a> › Verkaufsmappe</p>
   <div class="top">
     <h1>Ihre Verkaufsmappe</h1>
-    <p class="lead">Vier Werkzeuge für alle, die selbst verkaufen. Sie sehen, ob sich ein Käufer Ihr Zuhause leisten kann, was Sie antworten, wie die Besichtigung läuft und was das Notariat braucht.</p>
+    <p class="lead">Fünf Werkzeuge für alle, die selbst verkaufen, von der ersten Anfrage bis zur Schlüsselübergabe.</p>
     <nav class="wahlw" aria-label="Werkzeuge">
       <a href="#kaeufer">Käufer-Check<small>In 60 Sekunden</small></a>
       <a href="#antworten">Antworten<small>Fertig zum Kopieren</small></a>
       <a href="#besichtigung">Besichtigung<small>Zum Abhaken</small></a>
-      <a href="#notar">Notar<small>Alle Unterlagen</small></a>
+      <a href="#notar">Notar<small>Alle Unterlagen auf einer Liste</small></a>
+      <a href="#danach">Nach dem Verkauf<small>Übergabe, Steuer, Abmeldungen</small></a>
     </nav>
   </div>
 
@@ -189,6 +191,14 @@ Freundliche Grüsse
       <li><b>Übergabe</b>Der Käufer wird im Grundbuch eingetragen, der Kaufpreis wird bezahlt, Sie übergeben die Schlüssel.</li>
     </ol>
     <p class="klein">Stand Dezember 2026. Allgemeine Informationen, keine Rechts- oder Steuerberatung. Der genaue Ablauf hängt vom Kanton ab, Ihr Notariat gibt Auskunft.</p>
+  </section>
+
+  <section id="danach">
+    <h2>Nach dem Verkauf</h2>
+    <p class="body">Unterschrieben ist unterschrieben. Diese Punkte gehen danach gerne vergessen.</p>
+    <h3>Vor der Übergabe</h3><ul class="haken"><li><label><input type="checkbox" data-k="a0"><span>Übergabetermin und Schlüssel mit den Käufern abmachen</span></label></li><li><label><input type="checkbox" data-k="a1"><span>Bei der Bank die Rückzahlung oder Übertragung der Hypothek bestätigen lassen<small>Die Bank klärt mit dem Notariat, was mit dem Schuldbrief passiert</small></span></label></li><li><label><input type="checkbox" data-k="a2"><span>Im Vertrag nachschauen, wie die Grundstückgewinnsteuer gesichert ist<small>Oft geht ein Teil des Kaufpreises direkt als Depot an das Steueramt</small></span></label></li><li><label><input type="checkbox" data-k="a3"><span>Strom, Gas, Wasser und Internet auf den Termin abmelden</span></label></li><li><label><input type="checkbox" data-k="a4"><span>Bei einer Wohnung: Verwaltung informieren<small>Name der Käufer, Datum der Übergabe</small></span></label></li></ul>
+    <h3>Am Tag der Übergabe</h3><ul class="haken"><li><label><input type="checkbox" data-k="b0"><span>Zählerstände fotografieren<small>Strom, Gas, Wasser, Heizung</small></span></label></li><li><label><input type="checkbox" data-k="b1"><span>Übergabeprotokoll ausfüllen<small>Zustand der Räume, Anzahl Schlüssel, was im Haus bleibt. Beide unterschreiben, beide bekommen eine Kopie</small></span></label></li><li><label><input type="checkbox" data-k="b2"><span>Anleitungen, Garantiescheine und Servicehefte übergeben</span></label></li></ul>
+    <h3>In den Wochen danach</h3><ul class="haken"><li><label><input type="checkbox" data-k="c0"><span>Verkauf der Gebäudeversicherung melden<small>Sie geht auf die Käufer über</small></span></label></li><li><label><input type="checkbox" data-k="c1"><span>Steuererklärung für die Grundstückgewinnsteuer einreichen<small>Im Kanton Zürich bei der Gemeinde, in Winterthur zum Beispiel innert 30 Tagen nach der Handänderung</small></span></label></li><li><label><input type="checkbox" data-k="c2"><span>Steueraufschub verlangen, wenn Sie wieder ein Zuhause kaufen<small>Gilt für das selbst bewohnte Zuhause, die Frist beträgt meist zwei Jahre</small></span></label></li><li><label><input type="checkbox" data-k="c3"><span>Adresse ändern<small>Gemeinde, Post, Bank, Krankenkasse, Versicherungen</small></span></label></li><li><label><input type="checkbox" data-k="c4"><span>Kaufvertrag und Belege aufbewahren<small>Für die Steuern und falls später Fragen kommen</small></span></label></li></ul>
   </section>
 
   <div class="end">

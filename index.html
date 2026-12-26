@@ -373,6 +373,16 @@ table.who thead th+th{text-align:center}
 .portale .eh .ic{width:19px;height:19px;color:var(--mint);vertical-align:-4px;margin-right:7px}
 .portale .fussnote{grid-column:1/-1;font-size:13.5px;margin-top:6px;color:#B9CCC2}.portale .fussnote a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 
+/* Verkaufsgründe */
+.grund{background:#fff;border-bottom:1px solid var(--line)}
+.grund .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:44px;align-items:center;padding-top:26px;padding-bottom:26px}
+.grund h2{font-size:21px;font-weight:800;letter-spacing:-.025em;line-height:1.2;max-width:120px}
+.grund ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.grund li{border-left:1px solid var(--line)}
+.grund a{display:block;padding:8px 14px 8px 20px;font-size:17px;font-weight:800;letter-spacing:-.015em;line-height:1.25;color:var(--green-d)}
+.grund a:hover{text-decoration:underline;text-underline-offset:3px}
+.grund small{display:block;font-size:14px;font-weight:500;letter-spacing:0;line-height:1.4;color:var(--muted);margin-top:4px}
+
 /* Sorgen */
 .sorgen dl{margin:38px 0 0;border-top:2px solid var(--ink)}
 .sorgen dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:10px 60px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
@@ -418,6 +428,7 @@ table.who thead th+th{text-align:center}
 @media(max-width:520px){.rk .zwei.mail{grid-template-columns:1fr}}
 .leiste{display:none}
 @media(max-width:760px){
+  .grund .wrap{grid-template-columns:minmax(0,1fr);gap:10px;padding-top:26px;padding-bottom:14px}.grund h2{max-width:none;font-size:22px}.grund ul{grid-template-columns:minmax(0,1fr)}.grund li{border-left:0;border-top:1px solid var(--line)}.grund a{padding:13px 0;font-size:18px}
   .sorgen dl{margin-top:26px}.sorgen dl div{grid-template-columns:minmax(0,1fr);padding:20px 0}.sorgen dt{font-size:20px}.sorgen dd{font-size:16.5px}
   .portale table{font-size:15px}.portale th,.portale td{padding:14px 10px 14px 0}.portale tbody th{font-size:15.5px}.portale thead th{font-size:14px}.portale p{font-size:17px}.portale .fussnote{font-size:13px}
   .wa-fab{display:none}
@@ -445,6 +456,7 @@ table.who thead th+th{text-align:center}
   .zeit .chf{margin-top:12px;font-size:26px}
 }
 @media(max-width:860px){
+  .grund .wrap{grid-template-columns:minmax(0,1fr);gap:14px}.grund h2{max-width:none}
   .pakete{grid-template-columns:1fr}
   .pk{padding:32px 24px 30px}
   .pk .preis{font-size:46px}
@@ -540,6 +552,18 @@ table.who thead th+th{text-align:center}
   </div>
 </div>
 
+<nav class="grund" aria-labelledby="grund_t">
+  <div class="wrap">
+    <h2 id="grund_t">Warum verkaufen Sie?</h2>
+    <ul>
+      <li><a href="haus-geerbt-verkaufen.html">«Wir haben geerbt»<small>Wer zustimmen muss und was die Steuer macht</small></a></li>
+      <li><a href="haus-im-alter-verkaufen.html">«Das Haus ist zu gross»<small>In Ihrem Tempo zur nächsten Wohnung</small></a></li>
+      <li><a href="haus-bei-trennung-verkaufen.html">«Wir trennen uns»<small>Eine neutrale Zahl für beide</small></a></li>
+      <li><a href="neues-zuhause-altes-verkaufen.html">«Wir ziehen um»<small>Hypothek, Steuer und Termine</small></a></li>
+    </ul>
+  </div>
+</nav>
+
 <section class="live" id="expose">
   <div class="wrap">
     <div class="l-kopf">
@@ -588,22 +612,6 @@ table.who thead th+th{text-align:center}
     <h2 class="h2">Wer zeigt Ihr Zuhause den Käufern?</h2>
     <p class="lead">Mehr müssen Sie nicht entscheiden. Preisschätzung, Exposé und alle Inserate sind in beiden Paketen dabei.</p>
     <div class="pakete">
-      <div class="pk">
-        <h3>Selbst verkaufen</h3>
-        <p class="wer">Ich zeige es selbst. Eigenhand liefert alles, was ich dafür brauche.</p>
-        <div class="preis">CHF&nbsp;1'290</div>
-        <p class="wann">Einmalig, erst nach Ihrer Freigabe. Kein Abo.</p>
-        <ul>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg><span><b>Homegate, ImmoScout24, Comparis, tutti</b> und weitere, bis verkauft ist</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg><span><b>Preisschätzung</b> anhand vergleichbarer Verkäufe</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg>Exposé, Verkaufsdossier und eigene Objekt-Website</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg>Ihre Fotos, professionell bearbeitet</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg><span><a href="verkaufsmappe.html"><b>Verkaufsmappe</b></a>: Käufer-Check, fertige Antworten, Besichtigung und Notar</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg>Hilfe per WhatsApp und E-Mail</li>
-        </ul>
-        <div class="knopf"><a class="btn x-start" href="objekt-erfassen.html">Exposé gratis erstellen</a></div>
-        <p class="unten">Ansehen kostet nichts. Wird Ihnen der Verkauf später zu viel, wechseln Sie zu «Begleitet» und wir rechnen die CHF&nbsp;1'290 an.</p>
-      </div>
       <div class="pk wir">
         <h3>Begleitet</h3>
         <p class="wer">Eigenhand zeigt es und verkauft es. Ich sage nur noch Ja oder Nein.</p>
@@ -616,10 +624,26 @@ table.who thead th+th{text-align:center}
           <li><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg>Wir prüfen, ob die Käufer die Finanzierung haben</li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg>Professionelle Fotos vor Ort</li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg>Jeden Freitag ein kurzer Bericht für Sie</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg>Dazu alles aus «Selbst verkaufen»</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg><span>Dazu <b>Preisschätzung, Exposé, Objekt-Website</b> und alle Inserate, bis verkauft ist</span></li>
         </ul>
         <div class="knopf"><a class="btn mint x-start" href="begleitet.html">Preisschätzung gratis anfordern</a></div>
         <p class="unten">Kommt innert 24&nbsp;Stunden per WhatsApp oder E-Mail. Nach dem Unterschreiben können Sie bis zum Fototermin zurücktreten und erhalten alles zurück.</p>
+      </div>
+      <div class="pk">
+        <h3>Selbst verkaufen</h3>
+        <p class="wer">Ich zeige es selbst. Eigenhand liefert alles, was ich dafür brauche.</p>
+        <div class="preis">CHF&nbsp;1'290</div>
+        <p class="wann">Einmalig, erst nach Ihrer Freigabe. Kein Abo.</p>
+        <ul>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg><span><b>Homegate, ImmoScout24, Comparis, tutti</b> und weitere, bis verkauft ist</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg><span><b>Preisschätzung</b> anhand vergleichbarer Verkäufe</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg>Exposé, Verkaufsdossier und eigene Objekt-Website</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg>Ihre Fotos, professionell bearbeitet</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg><span><a href="verkaufsmappe.html"><b>Verkaufsmappe</b></a>: Käufer-Check, fertige Antworten, Besichtigung, Notar und Übergabe</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg>Hilfe per WhatsApp und E-Mail</li>
+        </ul>
+        <div class="knopf"><a class="btn x-start" href="objekt-erfassen.html">Exposé gratis erstellen</a></div>
+        <p class="unten">Ansehen kostet nichts. Wird Ihnen der Verkauf später zu viel, wechseln Sie zu «Begleitet» und wir rechnen die CHF&nbsp;1'290 an.</p>
       </div>
     </div>
     <details class="mehr">
@@ -796,8 +820,8 @@ table.who thead th+th{text-align:center}
 <section class="band kon" id="kontakt">
   <div class="wrap">
     <div>
-      <h2 class="h2">Noch unsicher? Fragen Sie uns.</h2>
-      <p class="lead">Sie erhalten innert 24&nbsp;Stunden gratis Ihren Verkaufs-Check: eine Preisspanne, Ihre Ersparnis und eine ehrliche Empfehlung. Passt ein klassischer Makler besser zu Ihnen, sagen wir Ihnen das auch.</p>
+      <h2 class="h2">Heute müssen Sie noch nichts entscheiden.</h2>
+      <p class="lead">Schauen Sie sich zuerst Ihre Zahlen an. Innert 24&nbsp;Stunden erhalten Sie gratis Ihren Verkaufs-Check: eine Preisspanne, Ihre Ersparnis und eine ehrliche Empfehlung. Passt ein klassischer Makler besser zu Ihnen, sagen wir Ihnen das auch.</p>
       <div class="wege">
         <a class="wa-inline" href="https://wa.me/41787528177?text=Hallo%20Eigenhand%2C%20ich%20%C3%BCberlege%2C%20meine%20Immobilie%20zu%20verkaufen%2C%20und%20interessiere%20mich%20f%C3%BCr%20den%20Gratis%20Verkaufs-Check." target="_blank" rel="noopener"><svg width="22" height="22" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp schreiben</a>
         <a class="zeile" href="tel:+41787528177">078 752 81 77</a>
@@ -908,7 +932,7 @@ table.who thead th+th{text-align:center}
 <footer>
   <div class="wrap row">
     <span><strong style="color:#fff">Eigenhand</strong> · Festpreis statt Provision. «Selbst verkaufen» in der ganzen Deutschschweiz, «Begleitet» im Grossraum Zürich.</span>
-    <span><a href="ratgeber.html">Ratgeber</a> · <a href="kaufen.html">Kaufen</a> · <a href="foto-anleitung.html">Foto-Anleitung</a> · <a href="verkaufsmappe.html">Verkaufsmappe</a> · <a href="objekt-erfassen.html">Objekt erfassen</a> · <a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a> · <a href="#agb">AGB</a> · <a href="mailto:info@eigenhand.ch">info@eigenhand.ch</a> · <a href="tel:+41787528177">078 752 81 77</a></span>
+    <span><a href="ratgeber.html">Ratgeber</a> · <a href="kaufen.html">Kaufen</a> · <a href="foto-anleitung.html">Foto-Anleitung</a> · <a href="verkaufsmappe.html">Verkaufsmappe</a> · <a href="haus-geerbt-verkaufen.html">Haus geerbt</a> · <a href="haus-im-alter-verkaufen.html">Haus im Alter</a> · <a href="haus-bei-trennung-verkaufen.html">Trennung</a> · <a href="neues-zuhause-altes-verkaufen.html">Umzug</a> · <a href="objekt-erfassen.html">Objekt erfassen</a> · <a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a> · <a href="#agb">AGB</a> · <a href="mailto:info@eigenhand.ch">info@eigenhand.ch</a> · <a href="tel:+41787528177">078 752 81 77</a></span>
   </div>
   <!-- orte:start -->
   <div class="wrap row orte-links"><span>Verkaufen in Ihrer Gemeinde: <a href="/immobilie-verkaufen-kloten.html">Kloten</a> · <a href="/immobilie-verkaufen-buelach.html">Bülach</a> · <a href="/immobilie-verkaufen-opfikon.html">Opfikon</a> · <a href="/immobilie-verkaufen-wallisellen.html">Wallisellen</a> · <a href="/immobilie-verkaufen-bassersdorf.html">Bassersdorf</a> · <a href="/immobilie-verkaufen-dietlikon.html">Dietlikon</a> · <a href="/immobilie-verkaufen-embrach.html">Embrach</a> · <a href="/immobilie-verkaufen-nuerensdorf.html">Nürensdorf</a> · <a href="/immobilie-verkaufen-duebendorf.html">Dübendorf</a> · <a href="/immobilie-verkaufen-regensdorf.html">Regensdorf</a> · <a href="/immobilie-verkaufen-volketswil.html">Volketswil</a> · <a href="/immobilie-verkaufen-ruemlang.html">Rümlang</a> · <a href="/immobilie-verkaufen-niederhasli.html">Niederhasli</a> · <a href="/immobilie-verkaufen-oberglatt.html">Oberglatt</a> · <a href="/immobilie-verkaufen-wangen-bruettisellen.html">Wangen-Brüttisellen</a> · <a href="/immobilie-verkaufen-winkel.html">Winkel</a> · <a href="/immobilie-verkaufen-bachenbuelach.html">Bachenbülach</a> · <a href="/immobilie-verkaufen-dielsdorf.html">Dielsdorf</a> · <a href="/immobilie-verkaufen-eglisau.html">Eglisau</a> · <a href="/immobilie-verkaufen-glattfelden.html">Glattfelden</a></span></div>
