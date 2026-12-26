@@ -360,6 +360,19 @@ table.who thead th+th{text-align:center}
 .vgl .ja{font-weight:600}
 .fussnote{font-size:13.5px;line-height:1.55;color:var(--muted2);margin-top:18px;max-width:820px}
 
+/* Portale */
+.portale{background:var(--green-d);color:#fff}
+.portale .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 70px;align-items:center}
+.portale .h2{color:var(--mint)}
+.portale p{font-size:18.5px;line-height:1.6;color:#D3E0D9;margin-top:18px}
+.portale table{width:100%;border-collapse:collapse;font-size:17px}
+.portale th,.portale td{padding:16px 14px 16px 0;text-align:left;border-bottom:1px solid rgba(255,255,255,.2);line-height:1.35;vertical-align:top}
+.portale thead th{font-size:15.5px;font-weight:600;color:#D3E0D9}
+.portale tbody th{font-weight:800;font-size:18px}
+.portale .eh{color:var(--mint);font-weight:700;white-space:nowrap}
+.portale .eh .ic{width:19px;height:19px;color:var(--mint);vertical-align:-4px;margin-right:7px}
+.portale .fussnote{grid-column:1/-1;font-size:13.5px;margin-top:6px;color:#B9CCC2}.portale .fussnote a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
 /* Haris */
 .ich{background:var(--green-d);color:#fff}
 .ich .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:70px;align-items:end}
@@ -398,6 +411,7 @@ table.who thead th+th{text-align:center}
 @media(max-width:520px){.rk .zwei.mail{grid-template-columns:1fr}}
 .leiste{display:none}
 @media(max-width:760px){
+  .portale table{font-size:15px}.portale th,.portale td{padding:14px 10px 14px 0}.portale tbody th{font-size:15.5px}.portale thead th{font-size:14px}.portale p{font-size:17px}.portale .fussnote{font-size:13px}
   .wa-fab{display:none}
   .leiste{position:fixed;left:0;right:0;bottom:0;z-index:80;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.97);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s ease;visibility:hidden}
   .leiste.an{transform:none;visibility:visible}
@@ -412,6 +426,7 @@ table.who thead th+th{text-align:center}
   .rk{max-width:560px;width:100%}
   .ich .wrap,.fragen .wrap,.kon .wrap{grid-template-columns:minmax(0,1fr);gap:44px}
   .ich .wrap{gap:26px}
+  .portale .wrap{grid-template-columns:minmax(0,1fr);gap:26px}
   .live .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:'k' 't' 'b' 'c';grid-template-rows:none;gap:26px}
   .probe{grid-template-columns:minmax(0,1fr) auto;gap:20px 18px}.probe>:nth-child(3){grid-column:1/-1}
   .fragen .links{position:static}
@@ -552,7 +567,7 @@ table.who thead th+th{text-align:center}
     <ol class="zeit">
       <li><div class="wann">Heute, rund 10 Minuten</div><h3>Angaben und Fotos</h3><p>Sie füllen das Formular aus und laden Handyfotos hoch. Unsere Foto-Anleitung zeigt, wie.</p><div class="chf null">CHF&nbsp;0</div></li>
       <li><div class="wann">Innert 2 Werktagen</div><h3>Ihr fertiges Exposé</h3><p>Wir bearbeiten die Fotos, schätzen den Preis und bauen Exposé und Objekt-Website. Sie schauen alles an.</p><div class="chf null">CHF&nbsp;0</div></li>
-      <li><div class="wann">Sobald Sie freigeben</div><h3>Inserat geht online</h3><p>Innert 2 Werktagen auf Homegate, ImmoScout24 und weiteren Portalen.</p><div class="chf">CHF&nbsp;1'290</div></li>
+      <li><div class="wann">Sobald Sie freigeben</div><h3>Inserat geht online</h3><p>Innert 2 Werktagen auf Homegate, ImmoScout24, Comparis, tutti und weiteren Plattformen.</p><div class="chf">CHF&nbsp;1'290</div></li>
       <li><div class="wann">Bis verkauft ist</div><h3>Käufer melden sich</h3><p>Ihr Inserat bleibt ohne Verlängerungsgebühr online. Den Vertrag beurkundet das Notariat.</p><div class="chf null">CHF&nbsp;0</div></li>
     </ol>
     <p class="auch">Sie möchten verkaufen lassen? <a href="begleitet.html" class="x-start">So läuft «Begleitet» ab</a></p>
@@ -563,7 +578,7 @@ table.who thead th+th{text-align:center}
   <div class="wrap">
     <a id="wegfinder"></a>
     <h2 class="h2">Wer zeigt Ihr Zuhause den Käufern?</h2>
-    <p class="lead">Mehr müssen Sie nicht entscheiden. Preisschätzung, Exposé, Homegate und ImmoScout24 sind in beiden Paketen dabei.</p>
+    <p class="lead">Mehr müssen Sie nicht entscheiden. Preisschätzung, Exposé und alle Inserate sind in beiden Paketen dabei.</p>
     <div class="pakete">
       <div class="pk">
         <h3>Selbst verkaufen</h3>
@@ -571,7 +586,7 @@ table.who thead th+th{text-align:center}
         <div class="preis">CHF&nbsp;1'290</div>
         <p class="wann">Einmalig, erst nach Ihrer Freigabe. Kein Abo.</p>
         <ul>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg><span><b>Homegate und ImmoScout24</b>, bis verkauft ist</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg><span><b>Homegate, ImmoScout24, Comparis, tutti</b> und weitere, bis verkauft ist</span></li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg><span><b>Preisschätzung</b> anhand vergleichbarer Verkäufe</span></li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg>Exposé, Verkaufsdossier und eigene Objekt-Website</li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg>Ihre Fotos, professionell bearbeitet</li>
@@ -622,6 +637,25 @@ table.who thead th+th{text-align:center}
   </div>
 </section>
 
+<section class="portale" id="portale">
+  <div class="wrap">
+    <div>
+      <h2 class="h2">Portale kosten jede Woche. Wir nicht.</h2>
+      <p>Wer selbst auf Homegate und ImmoScout24 inseriert, zahlt bis CHF&nbsp;448 pro Woche, auch wenn niemand kauft. Bei uns zahlen Sie das Inserat nicht extra. Es bleibt online, bis verkauft ist.</p>
+    </div>
+    <table>
+      <thead><tr><td></td><th scope="col">Selbst inserieren</th><th scope="col">Mit Eigenhand</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Homegate</th><td>bis CHF&nbsp;199.95 pro Woche</td><td class="eh"><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg>Dabei</td></tr>
+        <tr><th scope="row">ImmoScout24</th><td>bis CHF&nbsp;249 pro Woche</td><td class="eh"><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg>Dabei</td></tr>
+        <tr><th scope="row">Comparis</th><td>Gratis, Sie erfassen es selbst</td><td class="eh"><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg>Dabei</td></tr>
+        <tr><th scope="row">tutti</th><td>Gratis, Sie erfassen es selbst</td><td class="eh"><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg>Dabei</td></tr>
+      </tbody>
+    </table>
+    <p class="fussnote">Preise für Private am 26. Dezember 2026, je nach Paket und Ort auch günstiger: <a href="https://www.homegate.ch/c/de/lp/unsere-inserat-pakete" target="_blank" rel="noopener">Preise Homegate</a>, <a href="https://www.immoscout24.ch/c/de/lp/unsere-inserat-pakete" target="_blank" rel="noopener">Preise ImmoScout24</a>.</p>
+  </div>
+</section>
+
 <section class="band" id="vergleich">
   <div class="wrap">
     <h2 class="h2">Allein ist mühsam. Ein Makler ist teuer.</h2>
@@ -629,8 +663,8 @@ table.who thead th+th{text-align:center}
     <table class="vgl">
       <thead><tr><td></td><th scope="col">Allein</th><th scope="col">Makler</th><th scope="col" class="eh">Eigenhand</th></tr></thead>
       <tbody>
-        <tr class="geld"><th scope="row">Was kostet es?</th><td>bis CHF&nbsp;1'900<small>pro Monat, nur für die Portale</small></td><td class="nein">CHF&nbsp;20'000 bis 30'000<small>2 bis 3&nbsp;% vom Verkaufspreis</small></td><td class="eh">CHF&nbsp;1'290<small>oder CHF&nbsp;5'400, wenn wir alles übernehmen</small></td></tr>
-        <tr><th scope="row">Und wenn es länger dauert?</th><td class="nein">Die Portale kosten erneut</td><td>Meist inbegriffen</td><td class="eh ja">Nichts extra, bis verkauft ist</td></tr>
+        <tr class="geld"><th scope="row">Was kostet es?</th><td>bis CHF&nbsp;448<small>pro Woche, nur für die Portale</small></td><td class="nein">CHF&nbsp;20'000 bis 30'000<small>2 bis 3&nbsp;% vom Verkaufspreis</small></td><td class="eh">CHF&nbsp;1'290<small>oder CHF&nbsp;5'400, wenn wir alles übernehmen</small></td></tr>
+        <tr><th scope="row">Und wenn es länger dauert?</th><td class="nein">Die Portale kosten jede Woche weiter</td><td>Meist inbegriffen</td><td class="eh ja">Nichts extra, bis verkauft ist</td></tr>
         <tr><th scope="row">Wer findet den richtigen Preis?</th><td class="nein">Sie. 3&nbsp;% zu tief sind CHF&nbsp;30'000 weniger</td><td>Der Makler</td><td class="eh ja">Wir, anhand echter Verkäufe. Sie entscheiden</td></tr>
         <tr><th scope="row">Wer macht Exposé und Bilder?</th><td class="nein">Sie</td><td>Der Makler</td><td class="eh ja">Wir</td></tr>
         <tr><th scope="row">Wer führt die Besichtigungen?</th><td>Sie</td><td>Der Makler</td><td class="eh ja">Sie, oder wir mit «Begleitet»</td></tr>
@@ -641,7 +675,7 @@ table.who thead th+th{text-align:center}
       <a class="btn x-start" href="objekt-erfassen.html">Exposé gratis erstellen</a>
       <a class="btn rand x-start" href="begleitet.html">Preisschätzung gratis anfordern</a>
     </div>
-    <p class="fussnote">Richtwerte, Stand Dezember 2026. Maklerprovisionen liegen in der Schweiz üblicherweise bei 2 bis 3&nbsp;%. Portalkosten: Top-Variante für Privatpersonen auf Homegate und ImmoScout24 zusammen, für rund 30 Tage. Längere Laufzeiten und einfachere Varianten sind pro Monat günstiger, der genaue Preis hängt von Lage und Objekt ab.</p>
+    <p class="fussnote">Richtwerte, Stand Dezember 2026. Maklerprovisionen liegen in der Schweiz üblicherweise bei 2 bis 3&nbsp;%. Portalkosten: Homegate und ImmoScout24 zusammen, teuerste Variante für Private, je nach Paket und Ort auch günstiger.</p>
     <details class="mehr" id="rechner">
       <summary>Nettoerlös mit Hypothek und Steuern genau nachrechnen</summary>
 <div class="calc">
