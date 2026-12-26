@@ -50,13 +50,32 @@ header{position:sticky;top:0;z-index:20;background:var(--green-d);color:#fff}
 nav.tabs{display:flex;gap:4px;flex-wrap:wrap;padding:0 0 10px}
 nav.tabs button{background:rgba(255,255,255,.08);color:#DCE7E1;border:0;border-radius:9px;padding:9px 14px;font-weight:600;font-size:14px}
 nav.tabs button.active{background:var(--mint);color:var(--green-d)}
-main{padding:26px 0 80px}
+main.wrap{padding-top:28px;padding-bottom:80px}
 .view{display:none}
 .view.active{display:block}
 .vhead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
 .vhead h2{font-size:24px}
 .vhead p{margin-top:4px}
 
+.tagbox{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+.tg{position:relative;padding:13px 60px 13px 16px;border-left:1px solid var(--line);font-size:14px;line-height:1.35;color:var(--muted)}
+.tg:first-child{border-left:0}
+.tg b{display:block;font-size:18px;letter-spacing:-.02em;color:var(--ink)}
+.tg.ok{background:var(--mint-bg)}.tg.ok b{color:var(--green)}
+.tg button{position:absolute;right:10px;top:50%;margin-top:-18px;width:44px;height:36px;border:1px solid var(--line);border-radius:9px;background:#fff;font-weight:700;font-size:14px;color:var(--green-d)}
+.tg button:hover{border-color:var(--green)}
+.tg-w{grid-column:1/-1;border-top:1px solid var(--line);padding:9px 16px;font-size:13px;color:var(--muted2)}
+.heute{background:var(--green-d);color:#fff;border-radius:16px;padding:20px 20px 18px;margin-bottom:22px}
+.hd-t{font-size:20px;margin-bottom:12px}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 132px;gap:6px 18px;align-items:center;width:100%;text-align:left;background:#fff;color:var(--ink);border:0;border-radius:12px;padding:13px 16px;margin-bottom:8px;font-size:15px}
+.hd:hover{background:var(--mint-bg)}
+.hd b{display:block;font-size:16px}.hd small{display:block;font-size:13px;color:var(--muted)}
+.hd-s{font-weight:600;color:var(--green-d)}.hd .due{justify-self:end}
+.hd-leer,.hd-sp{color:#C9DAD1;font-size:14.5px}.hd-sp{margin-top:10px}
+.tipp{background:var(--mint-bg);color:var(--green-d);border-radius:10px;padding:10px 13px;font-size:14px;font-weight:600;line-height:1.4;margin:-4px 0 12px}
+.mrow{display:flex;gap:8px;flex-wrap:wrap}
+.mrow+.mrow{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
 .pipeline{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 .pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--muted);display:inline-flex;gap:7px;align-items:center}
 .pill.active{border-color:var(--green);background:var(--mint-bg);color:var(--green-d)}
@@ -134,6 +153,8 @@ table.rates td.num{width:130px}
   .grid2,.grid3{grid-template-columns:1fr}
   .vhead{align-items:flex-start}
   .leadrow{grid-template-columns:1fr}
+  .tagbox{grid-template-columns:repeat(2,minmax(0,1fr))}.tg:nth-child(3){border-left:0}.tg:nth-child(n+3):not(p){border-top:1px solid var(--line)}
+  .hd{grid-template-columns:minmax(0,1fr) auto}.hd-s{grid-column:1/-1;grid-row:2;font-size:14.5px}.heute{padding:16px 14px}
   .leadrow .right{justify-content:flex-start}
 }
 @media print{
@@ -429,7 +450,7 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
   </div>
   <div class="wrap">
     <nav class="tabs" id="tabs">
-      <button data-v="crm" class="active">CRM</button>
+      <button data-v="crm" class="active">Verkaufen</button>
       <button data-v="calc">Preisrechner</button>
       <button data-v="expose">Exposé</button>
       <button data-v="abschluss">Abschluss</button>
@@ -446,13 +467,15 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
   <!-- CRM -->
   <section class="view active" id="v-crm">
     <div class="vhead">
-      <div><h2>Lead-Pipeline</h2><p class="muted">Anfragen kommen automatisch von der Website. Synchron auf allen Geräten.</p></div>
+      <div><h2>Verkaufen</h2><p class="muted">Anfragen vom Formular kommen automatisch. Wer per WhatsApp oder Marketplace schreibt, trägst du hier ein.</p></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn sec sm" id="refreshBtn">Aktualisieren</button>
-        <button class="btn sec sm" id="pasteBtn">Aus E-Mail</button>
-        <button class="btn sec sm" id="addLeadBtn">+ Lead manuell</button>
+        <button class="btn sec sm" id="pasteBtn">Nachricht einfügen</button>
+        <button class="btn sm" id="addLeadBtn">+ Person eintragen</button>
       </div>
     </div>
+    <div class="heute" id="heute"></div>
+    <div class="tagbox" id="tagbox"></div>
     <div class="pipeline" id="pipeline"></div>
     <div class="toolbar">
       <input type="search" id="search" placeholder="Suche nach Name, Gemeinde, E-Mail ...">
@@ -777,6 +800,7 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
             <button class="btn sm" id="ab_copy" disabled>Text kopieren</button>
             <button class="btn sec sm" id="ab_mailto" disabled>Als E-Mail öffnen</button>
             <button class="btn sec sm" id="ab_toInv" disabled>→ QR-Rechnung für dieses Paket</button>
+            <button class="btn sec sm" id="ab_sent">Verschickt, in 2 Tagen nachfassen</button>
           </div>
           <p class="tiny" id="ab_hint" style="margin-top:12px">Tipp: Erst Mail senden, dann mit demselben Knopf die passende QR-Rechnung erstellen und als PDF anhängen.</p>
         </div>
@@ -937,14 +961,20 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
       <div class="fld"><label class="fl">Erreichbar</label><input id="l_err"></div>
       <div class="fld"><label class="fl">Paket / Interesse</label><input id="l_paket"></div>
     </div>
+    <div class="grid3">
+      <div class="fld"><label class="fl" for="l_quelle">Woher kommt der Kontakt?</label><select id="l_quelle"></select></div>
+      <div class="fld"><label class="fl" for="l_grund">Grund für den Verkauf</label><input id="l_grund" placeholder="z. B. geerbt, zu gross, Umzug"></div>
+      <div class="fld"><label class="fl" for="l_ent">Wer entscheidet mit?</label><input id="l_ent" placeholder="z. B. Ehefrau, Bruder"></div>
+    </div>
     <div class="fld"><label class="fl">Notizen</label><textarea id="l_notes"></textarea></div>
     <div class="nextbox" id="l_next">
       <div class="t">Nächster Schritt</div>
       <div class="row">
-        <button class="btn sm" id="l_eiBtn">1 · Ersteinschätzung</button>
-        <button class="btn sec sm" id="l_abBtn">2 · Kunde sagt «Start» → Abschluss</button>
+        <button class="btn sm" id="l_msgBtn">Nachricht schreiben</button>
+        <button class="btn sec sm" id="l_eiBtn">Schätzung senden</button>
+        <button class="btn sec sm" id="l_abBtn">Sagt Ja: Auftrag und Rechnung</button>
       </div>
-      <p class="tiny" style="margin:8px 0 0">Die Ersteinschätzung endet mit «Antworten Sie einfach mit Start». Kommt die Antwort, gehst du direkt zum Abschluss: Mail, Auftrag, QR-Rechnung.</p>
+      <p class="tiny" style="margin:8px 0 0">Zuerst fragen, dann schätzen, dann um den Auftrag bitten. Danach fasst du nach, bis ein Ja oder ein Nein kommt.</p>
     </div>
     <div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap">
       <button class="btn danger sm" id="l_del">Löschen</button>
@@ -974,9 +1004,39 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
       <button class="btn sm" id="ei_mailto">Als E-Mail öffnen</button>
       <button class="btn sm" id="ei_wa">In WhatsApp öffnen</button>
       <button class="btn sec sm" id="ei_copy">Text kopieren</button>
-      <button class="btn sec sm" id="ei_done">Als «Kontaktiert» markieren</button>
+      <button class="btn sm" id="ei_done">Gesendet, weiter</button>
     </div>
     <p class="tiny" id="ei_msg" style="margin-top:10px"></p>
+  </div>
+</div>
+
+<!-- Nachricht -->
+<div class="ovl" id="msgOvl">
+  <div class="modal" style="max-width:720px">
+    <button class="x" id="msgX" aria-label="Schliessen">×</button>
+    <h3 id="m_titel" style="margin-bottom:4px"></h3>
+    <p class="muted" id="m_unter" style="margin-bottom:16px"></p>
+    <div class="grid3">
+      <div class="fld"><label class="fl" for="m_grund">Warum verkaufen?</label><input id="m_grund" placeholder="in den Worten der Person"></div>
+      <div class="fld"><label class="fl" for="m_zeit">Bis wann?</label><input id="m_zeit" placeholder="z. B. bis Sommer"></div>
+      <div class="fld"><label class="fl" for="m_ent">Wer entscheidet mit?</label><input id="m_ent" placeholder="z. B. Ehefrau"></div>
+    </div>
+    <div class="fld"><label class="fl" for="m_was">Was ist passiert?</label><select id="m_was"></select></div>
+    <p class="tipp" id="m_tipp"></p>
+    <div class="fld"><label class="fl" for="m_text">Nachricht</label><textarea id="m_text" style="min-height:270px"></textarea></div>
+    <div class="mrow">
+      <button class="btn sm" id="m_wa">In WhatsApp öffnen</button>
+      <button class="btn sec sm" id="m_mail">Als E-Mail öffnen</button>
+      <button class="btn sec sm" id="m_copy">Text kopieren</button>
+      <button class="btn sm" id="m_ok">Gesendet, weiter</button>
+    </div>
+    <div class="mrow">
+      <button class="btn sec sm" id="m_schaetz">Fragen beantwortet: Schätzung</button>
+      <button class="btn sec sm" id="m_ja">Sagt Ja: Auftrag</button>
+      <button class="btn sec sm" id="m_spaeter">Morgen</button>
+      <button class="btn danger sm" id="m_nein">Kein Interesse</button>
+    </div>
+    <p class="tiny" id="m_info" style="margin-top:10px" role="status"></p>
   </div>
 </div>
 
@@ -1099,7 +1159,7 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
       if(res.error){ $("leadList").innerHTML='<div class="empty">Laden fehlgeschlagen: '+esc(res.error.message)+'</div>'; return; }
       LEADS = res.data || [];
       $("syncInfo").textContent = "Stand "+new Date().toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit"});
-      renderPipeline(); renderLeads(); fillAbLeads(); fillExpoLeads();
+      renderHeute(); renderPipeline(); renderLeads(); fillAbLeads(); fillExpoLeads();
     });
   }
   $("refreshBtn").addEventListener("click", function(){ $("refreshBtn").disabled=true; loadLeads().then(function(){ $("refreshBtn").disabled=false; }); });
@@ -1126,12 +1186,10 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
       if(q){ var hay=((l.name||"")+" "+(l.gemeinde||"")+" "+(l.email||"")+" "+(l.plz||"")+" "+(l.art||"")).toLowerCase(); return hay.indexOf(q)>=0; }
       return true;
     });
-    var overdue=LEADS.filter(function(l){ return (l.status||"neu")==="neu" && hoursSince(l.created_at)>=18; }).length;
-    var banner = overdue ? '<div class="dueBanner" id="dueBanner">⚠ '+overdue+' neue'+(overdue===1?"r Lead wartet":" Leads warten")+' seit über 18 Stunden auf die Ersteinschätzung (Versprechen: 24 h). Antippen zum Filtern.</div>' : "";
-    if(!list.length){ $("leadList").innerHTML=banner+'<div class="empty">Keine Leads'+(LEADS.length?" in dieser Ansicht.":" vorhanden. Sobald jemand das Formular ausfüllt, erscheinen sie hier automatisch.")+'</div>'; return; }
-    $("leadList").innerHTML=banner+list.map(function(l){
+    if(!list.length){ $("leadList").innerHTML='<div class="empty">Keine Leads'+(LEADS.length?" in dieser Ansicht.":" vorhanden. Sobald jemand das Formular ausfüllt, erscheinen sie hier automatisch.")+'</div>'; return; }
+    $("leadList").innerHTML=list.map(function(l){
       var meta=[l.art,l.gemeinde,(l.zi?l.zi+" Zi":""),(l.fl?l.fl+" m²":""),l.tel].filter(Boolean).join(" · ");
-      var web = l.quelle==="website" ? '<span class="badgewebsite">Website</span>' : "";
+      var web = l.quelle&&l.quelle!=="manuell" ? '<span class="badgewebsite">'+esc(l.quelle==="website"?"Website":l.quelle)+'</span>' : "";
       var due = dueBadge(l);
       return '<div class="leadrow" data-id="'+l.id+'"><div class="main"><div class="nm">'+esc(l.name||"Ohne Namen")+'</div><div class="meta">'+esc(meta)+'</div></div>'+
         '<div class="right">'+due+web+'<span class="stat s-'+(l.status||"neu")+'">'+statLabel(l.status)+'</span><button class="btn sec sm" data-open="'+l.id+'">Öffnen</button></div></div>';
@@ -1142,9 +1200,9 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
     if((l.status||"neu")!=="neu") return "";
     var h=hoursSince(l.created_at); if(!h) return "";
     var txt = h<1 ? "gerade eben" : (h<48 ? Math.floor(h)+" h" : Math.floor(h/24)+" Tage");
-    return h>=18 ? '<span class="due">Antwort fällig · '+txt+'</span>' : '<span class="due ok">neu · '+txt+'</span>';
+    return h>=2 ? '<span class="due">Antwort fällig · '+txt+'</span>' : '<span class="due ok">neu · '+txt+'</span>';
   }
-  $("leadList").addEventListener("click", function(e){ if(e.target.closest("#dueBanner")){ filterStatus="neu"; renderPipeline(); renderLeads(); return; } var b=e.target.closest("[data-open]")||e.target.closest(".leadrow"); if(b){ var id=b.getAttribute("data-open")||b.getAttribute("data-id"); openLead(id); } });
+  $("leadList").addEventListener("click", function(e){ var b=e.target.closest("[data-open]")||e.target.closest(".leadrow"); if(b){ var id=b.getAttribute("data-open")||b.getAttribute("data-id"); openLead(id); } });
   $("search").addEventListener("input", function(){ searchQ=this.value; renderLeads(); });
 
   /* ---------- Lead modal ---------- */
@@ -1155,12 +1213,14 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
     var l = id ? leadById(id) : null;
     $("leadTitle").textContent = l ? "Lead bearbeiten" : "Neuer Lead";
     $("l_id").value = l?l.id:"";
-    [["l_name","name"],["l_tel","tel"],["l_email","email"],["l_art","art"],["l_plz","plz"],["l_gem","gemeinde"],["l_zi","zi"],["l_fl","fl"],["l_bj","bj"],["l_preis","preis"],["l_zeit","zeit"],["l_err","err"],["l_paket","paket"],["l_notes","notes"]].forEach(function(p){ $(p[0]).value = l?(l[p[1]]||""):""; });
-    $("l_status").value = l?(l.status||"neu"):"neu";
+    [["l_name","name"],["l_tel","tel"],["l_email","email"],["l_art","art"],["l_plz","plz"],["l_gem","gemeinde"],["l_zi","zi"],["l_fl","fl"],["l_bj","bj"],["l_preis","preis"],["l_zeit","zeit"],["l_err","err"],["l_paket","paket"],["l_notes","notes"],["l_grund","grund"],["l_ent","entscheider"]].forEach(function(p){ $(p[0]).value = l?(l[p[1]]||""):""; });
+    $("l_status").value = l?(l.status||"neu"):"neu"; fillQuelle(l?(l.quelle||"manuell"):"WhatsApp");
     $("l_del").style.display = l?"":"none";
     $("l_next").style.display = l?"":"none";
     $("leadOvl").classList.add("open");
   }
+  var QUELLEN=["WhatsApp","Selbst angeschrieben","Flyer","Reel oder Instagram","Google","Empfehlung","website","manuell"];
+  function fillQuelle(v){ var q=QUELLEN.slice(); if(v&&q.indexOf(v)<0) q.push(v); $("l_quelle").innerHTML=q.map(function(x){ return '<option value="'+esc(x)+'">'+esc(x==="website"?"Website":x==="manuell"?"Anderes":x)+'</option>'; }).join(""); $("l_quelle").value=v||"manuell"; }
   function closeLead(){ $("leadOvl").classList.remove("open"); }
   $("addLeadBtn").addEventListener("click", function(){ openLead(null); });
   $("leadX").addEventListener("click", closeLead);
@@ -1173,9 +1233,12 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
       art:$("l_art").value.trim(), plz:$("l_plz").value.trim(), gemeinde:$("l_gem").value.trim(),
       zi:$("l_zi").value.trim(), fl:$("l_fl").value.trim(), bj:$("l_bj").value.trim(),
       preis:$("l_preis").value.trim(), zeit:$("l_zeit").value.trim(), err:$("l_err").value.trim(),
-      paket:$("l_paket").value.trim(), notes:$("l_notes").value.trim() };
+      paket:$("l_paket").value.trim(), notes:$("l_notes").value.trim(),
+      quelle:$("l_quelle").value, grund:$("l_grund").value.trim()||null, entscheider:$("l_ent").value.trim()||null };
+    var alt=id?leadById(id):null;
+    if(!alt || (alt.status||"neu")!==row.status || (alt.quelle||"")!==row.quelle) Object.assign(row, planFuerStatus(row.status,row));
     $("l_save").disabled=true; $("l_save").textContent="Speichern ...";
-    var op = id ? SB.from("leads").update(row).eq("id",id) : SB.from("leads").insert([Object.assign({quelle:"manuell"},row)]);
+    var op = id ? SB.from("leads").update(row).eq("id",id) : SB.from("leads").insert([row]);
     op.then(function(res){
       $("l_save").disabled=false; $("l_save").textContent="Speichern";
       if(res.error){ alert("Speichern fehlgeschlagen: "+res.error.message); return; }
@@ -1207,7 +1270,7 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
     $("l_bj").value=map.baujahr||""; $("l_preis").value=map.preisvorstellung||map.preis||"";
     $("l_zeit").value=map.zeithorizont||""; $("l_err").value=map.erreichbar||"";
     $("l_paket").value=map.paket||map.buchungstyp||""; $("l_notes").value=map.bemerkungen||"";
-    $("l_status").value="neu"; $("l_del").style.display="none"; $("leadOvl").classList.add("open");
+    $("l_status").value="neu"; fillQuelle("WhatsApp"); $("l_grund").value=map.grund||""; $("l_ent").value=""; $("l_next").style.display="none"; $("l_del").style.display="none"; $("leadOvl").classList.add("open");
   });
   function parseLead(text){
     var map={};
@@ -1220,7 +1283,7 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
 
   /* ---------- CSV / JSON export ---------- */
   function toCsv(){
-    var cols=["created_at","name","tel","email","art","plz","gemeinde","zi","fl","bj","preis","zeit","err","paket","status","quelle","notes"];
+    var cols=["created_at","name","tel","email","art","plz","gemeinde","zi","fl","bj","preis","zeit","err","paket","grund","entscheider","status","schritt","naechster_am","quelle","notes"];
     var head=cols.join(";");
     var rows=LEADS.map(function(l){ return cols.map(function(c){ var v=l[c]==null?"":String(l[c]); return '"'+v.replace(/"/g,'""')+'"'; }).join(";"); });
     return head+"\n"+rows.join("\n");
@@ -2457,6 +2520,11 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
       document.querySelector('#tabs button[data-v="invoice"]').click();
       window.scrollTo(0,0);
     });
+    $("ab_sent").addEventListener("click", function(){
+      var l=leadById($("ab_lead").value), b=$("ab_sent"); if(!l){ b.textContent="Zuerst oben eine Person wählen"; setTimeout(function(){ b.textContent="Verschickt, in 2 Tagen nachfassen"; },2200); return; }
+      SB.from("leads").update(Object.assign({status:"offerte", letzter_kontakt:new Date().toISOString(), notes:((l.notes||"")+"\n"+new Date().toLocaleDateString("de-CH")+": Auftrag verschickt").trim()}, plan("auftrag1",2))).eq("id",l.id).then(function(res){
+        b.textContent=res.error?"Speichern fehlgeschlagen":"Gespeichert ✓"; setTimeout(function(){ b.textContent="Verschickt, in 2 Tagen nachfassen"; },2200); loadLeads(); });
+    });
     $("ab_aufgen").addEventListener("click", buildAuftrag);
     $("auf_print").addEventListener("click", function(){ document.body.classList.add("auf-print"); window.print(); });
     window.addEventListener("afterprint", function(){ document.body.classList.remove("auf-print"); });
@@ -2493,43 +2561,30 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
     var lo=eiNum($("ei_lo").value), hi=eiNum($("ei_hi").value), mid=(lo+hi)/2;
     var pk=$("ei_pak").value, pkName={selbst:"Selbst verkaufen",pro:"Selbst verkaufen",begleitet:"Begleitet"}[pk], price=EI_PRICE[pk];
     var prov=mid*0.025, bleibt=Math.max(0,prov-price);
-    var art=(l.art||"Immobilie"), ort=l.gemeinde||"", objekt=art+(ort?" in "+ort:"")+(l.fl?" ("+l.fl+" m²)":"");
-    var why={
-      begleitet: sie ? "Sie müssen sich um nichts kümmern: Wir führen die Besichtigungen durch, prüfen die Käufer und verhandeln für Sie. CHF 900 beim Unterschreiben, CHF 4'500 erst, wenn der Verkauf beim Notar beurkundet ist. Bis zum Fototermin können Sie zurücktreten und erhalten alles zurück."
-                     : "Du musst dich um nichts kümmern: Wir führen die Besichtigungen durch, prüfen die Käufer und verhandeln für dich. CHF 900 beim Unterschreiben, CHF 4'500 erst, wenn der Verkauf beim Notar beurkundet ist. Bis zum Fototermin kannst du zurücktreten und erhältst alles zurück.",
-      pro: sie ? "Sie zeigen die Immobilie selbst, haben aber Profi-Fotos, eine detaillierte Marktanalyse und mich als Berater bei Angeboten und Verhandlung an Ihrer Seite."
-               : "Du zeigst die Immobilie selbst, hast aber Profi-Fotos, eine detaillierte Marktanalyse und mich als Berater bei Angeboten und Verhandlung an deiner Seite.",
-      selbst: sie ? "Sie übernehmen Anfragen, Besichtigungen und Verhandlung selbst und sparen am meisten. Preisschätzung, Bildbearbeitung, Exposé und das Inserat bis zum Verkauf kommen von uns."
-                  : "Du übernimmst Anfragen, Besichtigungen und Verhandlung selbst und sparst am meisten. Preisschätzung, Bildbearbeitung, Exposé und das Inserat bis zum Verkauf kommen von uns."
-    }[pk];
-    var name=(l.name||"").trim(), fn=name.split(/\s+/)[0]||"";
+    var ort=l.gemeinde||"", o=objName(l)+(l.fl?" ("+l.fl+" m²)":""), name=(l.name||"").trim(), fn=name.split(/\s+/)[0]||"";
+    if(!sie) o=o.replace(/^Ihre/,"deine").replace(/^Ihr/,"dein");
     var range = lo&&hi ? "CHF "+eiFmt(lo)+" bis CHF "+eiFmt(hi) : "[Spanne eintragen]";
-    var subj = (sie?"Ihre":"Deine")+" Einschätzung: "+objekt;
-    var b;
+    var subj = (sie?"Ihre":"Deine")+" Schätzung"+(ort?" für "+ort:""), b, bg=pk==="begleitet";
+    var grund=(l.grund||"").trim(), zeit=(l.zeit||"").trim();
+    var worte = grund||zeit ? (sie?"So habe ich Sie verstanden: ":"So habe ich dich verstanden: ")+[grund?grund+".":"", zeit?"Zeitpunkt: "+zeit+".":""].filter(Boolean).join(" ")+"\n" : "";
     if(sie){
-      b="Guten Tag "+name+"\n\n"+
-"vielen Dank für Ihre Anfrage. Hier ist meine Einschätzung zu Ihrer "+objekt+".\n\n"+
-"Geschätzter Marktwert: "+range+"\n"+
-"Grundlage sind vergleichbare Verkäufe in "+(ort||"Ihrer Gemeinde")+" und Umgebung. Den genauen Angebotspreis legen wir beim Start gemeinsam fest, anhand Ihrer Unterlagen und Fotos.\n\n"+
-"Was Ihnen mehr bleibt:\n"+
-"Bei rund CHF "+eiFmt(mid)+" verlangt ein Makler mit 2.5 % etwa CHF "+eiFmt(prov)+" Provision. Mit Eigenhand «"+pkName+"» zahlen Sie CHF "+eiFmt(price)+" fix. Es bleiben Ihnen also rund CHF "+eiFmt(bleibt)+" mehr.\n\n"+
-"Meine Empfehlung: «"+pkName+"»\n"+why+"\n\n"+
-"So starten Sie:\n"+
-(pk==="begleitet" ? "Antworten Sie einfach mit «Start» auf diese E-Mail. Sie erhalten dann den kurzen Auftrag zur Unterschrift und die Rechnung über CHF 900. Danach machen wir den Fototermin ab.\n\n" : "Laden Sie Ihre Fotos und Angaben hoch, das dauert rund 10 Minuten: https://eigenhand.ch/objekt-erfassen.html\nInnert 24 Stunden (Montag bis Samstag) sehen Sie das fertige Exposé. Bezahlt wird erst, wenn Sie es freigeben.\n\n")+
-"Haben Sie noch Fragen? Antworten Sie einfach auf diese E-Mail, ich melde mich innert 24 Stunden.\n\n"+
-"Freundliche Grüsse\nHaris Savran\nEigenhand\ninfo@eigenhand.ch\neigenhand.ch";
+      b="Guten Tag"+(name?" "+name:"")+"\n\n"+
+"Hier ist meine Schätzung für "+o+":\n\n"+range+"\n\n"+
+"Grundlage sind Lage, Fläche, Zustand und die Preise vergleichbarer Objekte"+(ort?" in "+ort+" und Umgebung":"")+". Den Verkaufspreis legen am Schluss Sie fest.\n\n"+
+worte+"Darum empfehle ich Ihnen «"+pkName+"» für CHF "+eiFmt(price)+".\n"+
+(bg?"Wir fotografieren, beantworten jede Anfrage, führen alle Besichtigungen und verhandeln. Sie sagen am Schluss Ja oder Nein.":"Sie zeigen "+(/haus/i.test(l.art||"")?"das Haus":/wohnung/i.test(l.art||"")?"die Wohnung":"die Immobilie")+" selbst. Exposé, Bilder, alle Inserate und die Verkaufsmappe kommen von uns.")+"\n\n"+
+(mid?"Das bleibt Ihnen: Ein Makler mit 2,5 % kostet rund CHF "+eiFmt(prov)+". Mit uns bleiben Ihnen rund CHF "+eiFmt(bleibt)+" mehr.\n\n":"")+
+(bg?"Sie zahlen CHF 900 beim Unterschreiben und CHF 4'500 erst am Tag der Beurkundung. Kein Verkauf, keine CHF 4'500.\n\nSoll ich Ihnen den Auftrag unverbindlich zum Durchlesen schicken?":"Sie zahlen erst, wenn Sie Ihr fertiges Exposé gesehen und freigegeben haben. Fotos und Angaben erfassen Sie hier in rund 10 Minuten: https://eigenhand.ch/objekt-erfassen.html\n\nMöchten Sie Ihr Exposé einmal gratis anschauen?")+
+"\n\nFreundliche Grüsse\nHaris Savran, Eigenhand\neigenhand.ch";
     } else {
       b="Hoi "+fn+"\n\n"+
-"danke für deine Anfrage. Hier ist meine Einschätzung zu deiner "+objekt+".\n\n"+
-"Geschätzter Marktwert: "+range+"\n"+
-"Grundlage sind vergleichbare Verkäufe in "+(ort||"deiner Gemeinde")+" und Umgebung. Den genauen Angebotspreis legen wir beim Start gemeinsam fest.\n\n"+
-"Was dir mehr bleibt:\n"+
-"Bei rund CHF "+eiFmt(mid)+" verlangt ein Makler mit 2.5 % etwa CHF "+eiFmt(prov)+" Provision. Mit Eigenhand «"+pkName+"» zahlst du CHF "+eiFmt(price)+" fix. Es bleiben dir also rund CHF "+eiFmt(bleibt)+" mehr.\n\n"+
-"Meine Empfehlung: «"+pkName+"»\n"+why+"\n\n"+
-"So startest du:\n"+
-(pk==="begleitet" ? "Antworte einfach mit «Start» auf diese Mail. Du bekommst dann den kurzen Auftrag zur Unterschrift und die Rechnung über CHF 900. Danach machen wir den Fototermin ab.\n\n" : "Lade deine Fotos und Angaben hoch, das dauert rund 10 Minuten: https://eigenhand.ch/objekt-erfassen.html\nInnert 24 Stunden (Montag bis Samstag) siehst du das fertige Exposé. Bezahlt wird erst, wenn du es freigibst.\n\n")+
-"Fragen? Schreib mir einfach zurück.\n\n"+
-"Liebe Grüsse\nHaris Savran\nEigenhand\ninfo@eigenhand.ch\neigenhand.ch";
+"Hier ist meine Schätzung für "+o+":\n\n"+range+"\n\n"+
+"Grundlage sind Lage, Fläche, Zustand und die Preise vergleichbarer Objekte"+(ort?" in "+ort+" und Umgebung":"")+". Den Verkaufspreis legst am Schluss du fest.\n\n"+
+worte+"Darum empfehle ich dir «"+pkName+"» für CHF "+eiFmt(price)+".\n"+
+(bg?"Wir fotografieren, beantworten jede Anfrage, führen alle Besichtigungen und verhandeln. Du sagst am Schluss Ja oder Nein.":"Du zeigst "+(/haus/i.test(l.art||"")?"das Haus":/wohnung/i.test(l.art||"")?"die Wohnung":"die Immobilie")+" selbst. Exposé, Bilder, alle Inserate und die Verkaufsmappe kommen von uns.")+"\n\n"+
+(mid?"Das bleibt dir: Ein Makler mit 2,5 % kostet rund CHF "+eiFmt(prov)+". Mit uns bleiben dir rund CHF "+eiFmt(bleibt)+" mehr.\n\n":"")+
+(bg?"Du zahlst CHF 900 beim Unterschreiben und CHF 4'500 erst am Tag der Beurkundung. Kein Verkauf, keine CHF 4'500.\n\nSoll ich dir den Auftrag unverbindlich zum Durchlesen schicken?":"Du zahlst erst, wenn du dein fertiges Exposé gesehen und freigegeben hast. Fotos und Angaben erfasst du hier in rund 10 Minuten: https://eigenhand.ch/objekt-erfassen.html\n\nMöchtest du dein Exposé einmal gratis anschauen?")+
+"\n\nLiebe Grüsse\nHaris Savran, Eigenhand\neigenhand.ch";
     }
     $("ei_subj").value=subj; $("ei_body").value=b;
   }
@@ -2577,14 +2632,191 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
       if(!EI_LEAD) return;
       var note=((EI_LEAD.notes||"")+"\n"+new Date().toLocaleDateString("de-CH")+": Ersteinschätzung gesendet ("+$("ei_lo").value+" – "+$("ei_hi").value+", Empfehlung "+$("ei_pak").value+")").trim();
       $("ei_done").disabled=true;
-      SB.from("leads").update({status:"kontaktiert", notes:note}).eq("id",EI_LEAD.id).then(function(res){
+      SB.from("leads").update(Object.assign({status:"kontaktiert", notes:note, letzter_kontakt:new Date().toISOString()}, plan("frage",2))).eq("id",EI_LEAD.id).then(function(res){
         $("ei_done").disabled=false;
         if(res.error){ $("ei_msg").textContent="Speichern fehlgeschlagen: "+res.error.message; return; }
-        $("ei_msg").textContent="Gespeichert: Status «Kontaktiert», Notiz ergänzt.";
+        $("ei_msg").textContent="Gespeichert. In zwei Tagen erscheint die Person wieder unter «Heute dran».";
         $("eiOvl").classList.remove("open"); closeLead(); loadLeads();
       });
     });
   }
+  /* ---------- Verkaufstexte: Schritte und Einwände (Quelle: verkauf_texte.js) ---------- */
+  var VK_GRUSS="\n\nFreundliche Grüsse\nHaris Savran, Eigenhand";
+  /* dann: nächster Schritt und nach wie vielen Tagen */
+  var VK_SCHRITTE={
+    antwort:{t:"Erste Antwort mit Fragen", tipp:"Je schneller, desto besser: am liebsten in den ersten Minuten. Erst fragen, dann schätzen.", dann:["schaetzung",1]},
+    schaetzung:{t:"Schätzung mit Empfehlung", tipp:"Nimm die Worte der Person auf. Am Schluss nur eine Frage, dann warten.", dann:["frage",2]},
+    frage:{t:"Nachfassen: Was ist noch offen?", tipp:"Kurz halten. Nichts nachschieben, bis eine Antwort kommt.", dann:["wert",3]},
+    wert:{t:"Nachfassen: etwas Nützliches schicken", tipp:"Der Link passt zum Grund des Verkaufs. Er hilft auch dann, wenn die Person nicht kauft.", dann:["kurz",5]},
+    kurz:{t:"Nachfassen: Ja oder Nein?", tipp:"Diese kurze Frage bringt oft die ehrlichste Antwort.", dann:["spaeter",35]},
+    spaeter:{t:"Letztes Mal melden", tipp:"Danach ist Schluss, ausser die Person meldet sich selbst.", dann:["ende",0]},
+    auftrag1:{t:"Nachfassen zum Auftrag", tipp:"Frag nach dem einen Punkt, der noch stört.", dann:["auftrag2",3]},
+    auftrag2:{t:"Auftrag: Was hält Sie noch ab?", tipp:"Direkt fragen. Die Antwort findest du dann unter «Die Person sagt».", dann:["spaeter",20]},
+    bericht:{t:"Freitagsbericht", tipp:"Jeden Freitag, auch wenn wenig passiert ist.", dann:["bericht",7]},
+    empfehlung:{t:"Gratulieren und um Empfehlung bitten", tipp:"Der beste Moment ist direkt nach dem Notartermin.", dann:["ende",0]},
+    selbst1:{t:"Einmal nachfassen", tipp:"Nur dieses eine Mal. Kommt nichts zurück, ist Schluss.", dann:["ende",0]}
+  };
+  var VK_EINWAND=[
+    {k:"ueberlegen", s:"Ich muss es mir noch überlegen", tipp:"Hinter «überlegen» steckt fast immer etwas Konkretes. Frag danach.",
+      a:"Natürlich, das ist eine grosse Entscheidung.\n\nWas ist für Sie der wichtigste Punkt, der noch offen ist?"},
+    {k:"partner", s:"Das muss ich zuerst zu Hause besprechen", tipp:"Hilf der Person, die Fragen zu Hause zu beantworten.",
+      a:"Das verstehe ich, so etwas entscheidet man gemeinsam.\n\nIch schreibe Ihnen die wichtigsten Antworten gerne auf, damit Sie alles zusammen anschauen können. Was wird wohl die erste Frage sein?"},
+    {k:"teuer", s:"CHF 5'400 ist mir zu viel", tipp:"Nicht verteidigen. Vergleichen und dann eine Wahl geben.",
+      a:"Das kann ich verstehen.\n\nZum Vergleich: Ein Makler mit 2,5 % kostet bei {preis} rund {prov}. Wenn Sie die Besichtigungen selbst machen, sind es bei uns CHF 1'290.\n\nMöchten Sie die Besichtigungen lieber selbst machen oder abgeben?"},
+    {k:"rabatt", s:"Geht es auch günstiger?", tipp:"Wer nach Rabatt fragt, will eigentlich kaufen. Preis halten.",
+      a:"Der Preis ist für alle gleich, darum gebe ich keinen Rabatt.\n\nGünstiger wird es nur, wenn Sie Besichtigungen und Verhandlung selbst übernehmen: CHF 1'290 statt CHF 5'400. Wäre das etwas für Sie?"},
+    {k:"kaeufer", s:"Ein Makler hat schon Käufer für uns", tipp:"Nicht schlechtreden. Zeig, wie man es prüft.",
+      a:"Das kann stimmen. Lassen Sie sich das Angebot schriftlich geben, zusammen mit der Finanzierungsbestätigung der Käufer.\n\nIn der Zwischenzeit können Sie Ihr Exposé bei uns gratis anschauen. Kommt kein Angebot, sind Sie bereit. Soll ich Ihnen den Link schicken?"},
+    {k:"selbst", s:"Ich versuche es zuerst selbst", tipp:"Nicht dagegenreden. Die Antwort auf diese Frage sagt alles.",
+      a:"Das kann gut klappen.\n\nWie viele ernsthafte Anfragen hatten Sie in den letzten vier Wochen?"},
+    {k:"fruehling", s:"Wir warten noch bis zum Frühling", tipp:"Zustimmen und den Vorlauf nutzen.",
+      a:"Das ist ein guter Plan. Grundbuchauszug, Fotos und Exposé brauchen etwas Vorlauf.\n\nSollen wir das jetzt in Ruhe vorbereiten, und Sie bestimmen, wann es online geht?"},
+    {k:"referenzen", s:"Haben Sie Referenzen?", tipp:"Immer ehrlich. Dann zeigen, wie wenig Risiko die Person trägt.",
+      a:"Kundenstimmen kann ich Ihnen im Moment noch keine zeigen, das sage ich Ihnen offen.\n\nDafür tragen Sie wenig Risiko: Bei «Selbst verkaufen» sehen Sie das fertige Exposé, bevor Sie etwas bezahlen. Bei «Begleitet» zahlen Sie CHF 4'500 von CHF 5'400 erst, wenn verkauft ist.\n\nWas möchten Sie sehen, damit Sie sich sicher fühlen?"},
+    {k:"garantie", s:"Garantieren Sie mir den Verkauf?", tipp:"Nichts versprechen, was du nicht halten kannst.",
+      a:"Nein, das kann niemand ehrlich versprechen.\n\nDarum zahlen Sie bei «Begleitet» die CHF 4'500 nur, wenn verkauft wird.\n\nWas müsste passieren, damit der Verkauf für Sie ein Erfolg ist?"},
+    {k:"erfahrung", s:"Ich hatte schlechte Erfahrungen mit Maklern", tipp:"Zuhören. Nicht sofort sagen, dass bei dir alles anders ist.",
+      a:"Das tut mir leid.\n\nIch möchte Ihnen offen sagen können, ob es bei uns anders wäre. Was ist damals schiefgelaufen?"},
+    {k:"zeit", s:"Ich habe im Moment keine Zeit", tipp:"Den Aufwand klein machen, dann um eine kleine Sache bitten.",
+      a:"Das verstehe ich. Bei «Begleitet» machen wir Anfragen, Besichtigungen und Verhandlung.\n\nVon Ihnen brauche ich nur Ort, Wohnfläche und ein paar Handyfotos. Können Sie mir die bis Ende Woche schicken?"},
+    {k:"preis", s:"Ich will aber einen höheren Preis", tipp:"Der Preis gehört dem Verkäufer. Vereinbare, wann ihr ihn wieder anschaut.",
+      a:"Den Preis bestimmen Sie, und wir können mit Ihrem Preis starten.\n\nMelden sich in den ersten vier Wochen zu wenige, schauen wir die Zahlen gemeinsam an. Sind Sie damit einverstanden?"},
+    {k:"vorbei", s:"Kommen Sie doch zuerst vorbei", tipp:"Vor Ort erst, wenn der Auftrag unterschrieben ist.",
+      a:"Die Schätzung mache ich schriftlich. So haben Sie sie schwarz auf weiss und können in Ruhe vergleichen. Für die Fotos komme ich vorbei, sobald wir zusammenarbeiten.\n\nKönnen Sie mir ein paar Handyfotos und das Baujahr schicken?"},
+    {k:"telefon", s:"Können wir kurz telefonieren?", tipp:"Wer telefonieren will, ist interessiert. Biete zwei Zeiten an und lies vorher das Skript laut.",
+      a:"Sehr gerne. Passt es Ihnen heute um [Zeit] oder morgen um [Zeit]?"},
+    {k:"nein", s:"Nein danke, kein Interesse", tipp:"Schluss. Kein Nachhaken.",
+      a:"Alles klar, danke für Ihre ehrliche Antwort. Ich wünsche Ihnen viel Erfolg beim Verkauf."}
+  ];
+  var TRAINER="https://claude.ai/artifact/G8KjUnqEmWC6NmDzTmnWAb";
+
+  /* ---------- Heute dran: nachfassen, bis ein Ja oder Nein kommt ---------- */
+  var VK_LEAD=null, VK_WAHL="";
+  function tagStr(d){ return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
+  function inTagen(n){ var d=new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()+n); if(d.getDay()===0) d.setDate(d.getDate()+1); return tagStr(d); }
+  function naechsterFreitag(){ var d=new Date(); d.setHours(12,0,0,0); do{ d.setDate(d.getDate()+1); }while(d.getDay()!==5); return tagStr(d); }
+  function tageBis(s){ var h=new Date(); h.setHours(12,0,0,0); return Math.round((new Date(s+"T12:00:00")-h)/864e5); }
+  function plan(schritt, tage){ return {schritt:schritt, naechster_am: schritt==="ende"||schritt==="ruht"?null:(schritt==="bericht"?naechsterFreitag():inTagen(tage))}; }
+  function planFuerStatus(st, l){
+    if(st==="neu") return istSelbst(l) ? plan("selbst1",4) : plan("antwort",0);
+    if(st==="kontaktiert") return istSelbst(l) ? plan("selbst1",4) : plan("frage",2);
+    if(st==="termin") return plan("frage",2);
+    if(st==="offerte") return plan("auftrag1",2);
+    if(st==="gebucht") return /begleit/i.test((l&&l.paket)||"") ? plan("bericht",0) : plan("ruht",0);
+    if(st==="verkauft") return plan("empfehlung",0);
+    return plan("ende",0);
+  }
+  function istSelbst(l){ return !!l && /angeschrieben/i.test(l.quelle||""); }
+  /* Welcher Schritt ist dran? Ältere Einträge ohne Plan werden aus dem Status abgeleitet. */
+  function dran(l){
+    if(l.schritt) return VK_SCHRITTE[l.schritt] && l.naechster_am ? {k:l.schritt, am:l.naechster_am} : null;
+    var st=l.status||"neu"; if(st==="verloren"||st==="gebucht") return null;
+    var p=planFuerStatus(st,l); if(!VK_SCHRITTE[p.schritt]) return null;
+    return {k:p.schritt, am: st==="neu"&&!istSelbst(l) ? String(l.created_at||"").slice(0,10)||tagStr(new Date()) : tagStr(new Date())};
+  }
+  function objName(l){ var a=l.art||"", o=l.gemeinde?" in "+l.gemeinde:""; return (/wohnung/i.test(a)?"Ihre Wohnung":/haus/i.test(a)?"Ihr Haus":"Ihre Immobilie")+o; }
+  function renderHeute(){
+    var alle=LEADS.map(function(l){ return {l:l,d:dran(l)}; }).filter(function(x){ return x.d; });
+    var jetzt=alle.filter(function(x){ return tageBis(x.d.am)<=0; }).sort(function(a,b){ return a.d.am<b.d.am?-1:a.d.am>b.d.am?1:0; });
+    var spaeter=alle.filter(function(x){ return tageBis(x.d.am)>0; }).sort(function(a,b){ return a.d.am<b.d.am?-1:1; });
+    var h='<h3 class="hd-t">Heute dran</h3>';
+    if(!jetzt.length) h+='<p class="hd-leer">'+(LEADS.length?"Alles erledigt. Jetzt neue Leute ansprechen.":"Noch niemand in der Liste. Trag jede Person ein, der du schreibst.")+'</p>';
+    h+=jetzt.map(function(x){
+      var t=-tageBis(x.d.am), f = x.d.k==="antwort"&&hoursSince(x.l.created_at)<24 ? "Jetzt antworten" : t===0?"heute":t===1?"seit gestern":"seit "+t+" Tagen";
+      return '<button type="button" class="hd" data-msg="'+esc(x.l.id)+'"><span><b>'+esc(x.l.name||"Ohne Namen")+'</b><small>'+esc([x.l.art,x.l.gemeinde].filter(Boolean).join(" in "))+'</small></span><span class="hd-s">'+esc(VK_SCHRITTE[x.d.k].t)+'</span><span class="due'+(t>0||x.d.k==="antwort"?"":" ok")+'">'+f+'</span></button>';
+    }).join("");
+    if(spaeter.length) h+='<p class="hd-sp">Danach: '+spaeter.slice(0,4).map(function(x){ var t=tageBis(x.d.am); return esc(x.l.name||"Ohne Namen")+" "+(t===1?"morgen":"am "+new Date(x.d.am+"T12:00:00").toLocaleDateString("de-CH",{weekday:"short",day:"numeric",month:"numeric"})); }).join(", ")+(spaeter.length>4?" und "+(spaeter.length-4)+" weitere":"")+'</p>';
+    $("heute").innerHTML=h; renderTag(jetzt.length);
+  }
+  $("heute").addEventListener("click", function(e){ var b=e.target.closest("[data-msg]"); if(b) openMsg(b.dataset.msg); });
+
+  /* Vier Dinge jeden Tag, nur auf diesem Gerät gezählt */
+  var K_TAG="eh_tag", TAG=[["k","Neue Leute anschreiben",5],["s","Skript laut lesen",10],["u","Übungsgespräch",1]];
+  function tagDaten(){ var t=LS.get(K_TAG,{})||{}, h=tagStr(new Date()); if(t.d!==h) t={d:h,k:0,s:0,u:0,ok:t.ok||{}}; if(!t.ok) t.ok={}; return t; }
+  function renderTag(offen){
+    var t=tagDaten(); if(offen==null) offen=$("heute").querySelectorAll("[data-msg]").length;
+    var fertig=offen===0&&TAG.every(function(x){ return (t[x[0]]||0)>=x[2]; });
+    if(fertig&&!t.ok[t.d]){ t.ok[t.d]=1; LS.set(K_TAG,t); }
+    var mo=new Date(); mo.setHours(12,0,0,0); mo.setDate(mo.getDate()-((mo.getDay()+6)%7)); var n=0; for(var i=0;i<7;i++){ var d=new Date(mo); d.setDate(mo.getDate()+i); if(t.ok[tagStr(d)]) n++; }
+    $("tagbox").innerHTML='<div class="tg'+(offen?"":" ok")+'"><b>'+(offen?offen+" offen":"Erledigt")+'</b><span>Heute dran leer machen</span></div>'+
+      TAG.map(function(x){ var v=t[x[0]]||0, l=x[0]==="k"?"":' <a href="'+TRAINER+'" target="_blank" rel="noopener">Trainer</a>'; return '<div class="tg'+(v>=x[2]?" ok":"")+'"><b>'+v+' von '+x[2]+'</b><span>'+x[1]+l+'</span><button type="button" data-plus="'+x[0]+'" aria-label="'+x[1]+': eins mehr">+1</button></div>'; }).join("")+
+      '<p class="tg-w">'+(n?"Diese Woche "+n+(n===1?" Tag":" Tage")+" ganz geschafft.":"Sind alle vier grün, zählt der Tag.")+'</p>';
+  }
+  $("tagbox").addEventListener("click", function(e){ var b=e.target.closest("[data-plus]"); if(!b) return; var t=tagDaten(); t[b.dataset.plus]=(t[b.dataset.plus]||0)+1; LS.set(K_TAG,t); renderTag(); });
+
+  /* ---------- Nachricht: Text ist fertig, du prüfst und sendest ---------- */
+  function vkWert(l){
+    var g=((l.grund||"")+" "+(l.notes||"")).toLowerCase(), S="https://eigenhand.ch/";
+    if(/erb/.test(g)) return "Vielleicht hilft Ihnen das am Anfang. Auf dieser Seite steht, wer zustimmen muss und was mit der Steuer passiert:\n"+S+"haus-geerbt-verkaufen.html\n\nSind sich bei Ihnen schon alle einig?";
+    if(/trenn|scheid/.test(g)) return "Vielleicht hilft Ihnen das. Auf dieser Seite steht kurz, wer beim gemeinsamen Zuhause zustimmen muss und welche Wege es gibt:\n"+S+"haus-bei-trennung-verkaufen.html\n\nWissen Sie schon, welcher Weg für Sie beide passt?";
+    if(/zu gross|alter|pension|kinder|treppe|garten/.test(g)) return "Das könnte Ihnen bei der Planung helfen. Auf dieser Seite steht, wann die Grundstückgewinnsteuer aufgeschoben wird und wie Sie genug Zeit für den Umzug einplanen:\n"+S+"haus-im-alter-verkaufen.html\n\nHaben Sie schon etwas Neues in Aussicht?";
+    if(/umzug|umzieh|zieh|neues? (haus|wohnung|zuhause)|gekauft/.test(g)) return "Das könnte Ihnen bei der Planung helfen. Auf dieser Seite steht, wie Sie Verkauf, Hypothek und Umzug aufeinander abstimmen:\n"+S+"neues-zuhause-altes-verkaufen.html\n\nWann ziehen Sie um?";
+    var r=eiRange(l), p=r[1]?Math.round((r[0]+r[1])/2):0;
+    return "Vielleicht hilft Ihnen das bei den Interessenten. Damit sehen Sie in 60 Sekunden, welches Einkommen und wie viel Eigenmittel ein Käufer für Ihr Zuhause ungefähr braucht:\n"+S+"verkaufsmappe.html"+(p?"?preis="+p:"")+"\n\nHaben Sie schon Interessenten?";
+  }
+  function vkText(k,l){
+    var n=(l.name||"").trim(), G="Guten Tag"+(n?" "+n:"")+"\n\n", o=objName(l);
+    if(k==="antwort"){
+      var q=[]; if(!l.gemeinde||!l.fl) q.push(!l.gemeinde&&!l.fl?"Wo liegt die Immobilie, und wie viele m² Wohnfläche hat sie?":!l.fl?"Wie viele m² Wohnfläche sind es?":"In welcher Gemeinde liegt sie?");
+      q.push(l.bj?"Was wurde in den letzten Jahren erneuert?":"Welches Baujahr, und was wurde in den letzten Jahren erneuert?"); if(!l.grund) q.push("Warum möchten Sie verkaufen?"); if(!l.zeit) q.push("Bis wann soll es verkauft sein?");
+      return G+"Vielen Dank für Ihre Nachricht. Ich schätze "+o+" gerne, gratis und unverbindlich.\n\nDamit die Zahl stimmt, habe ich "+(q.length===1?"eine kurze Frage":["","","zwei","drei","vier"][q.length]+" kurze Fragen")+":\n"+(q.length===1?q[0]:q.map(function(x,i){ return (i+1)+". "+x; }).join("\n"))+"\n\nEin paar Handyfotos helfen ebenfalls. Die Schätzung haben Sie innert 24 Stunden, Montag bis Samstag."+VK_GRUSS;
+    }
+    if(k==="frage") return G+"Konnten Sie die Schätzung schon in Ruhe anschauen? Welche Frage ist für Sie noch offen?"+VK_GRUSS;
+    if(k==="wert") return G+vkWert(l)+VK_GRUSS;
+    if(k==="kurz") return G+"Soll ich davon ausgehen, dass der Verkauf im Moment kein Thema ist? Ein kurzes Ja oder Nein genügt mir."+VK_GRUSS;
+    if(k==="spaeter") return G+"Vor einigen Wochen hatten wir Kontakt wegen "+(/^Ihre Immobilie/.test(o)?"Ihrer Immobilie":/^Ihre/.test(o)?o.replace(/^Ihre/,"Ihrer"):o.replace(/^Ihr Haus/,"Ihres Hauses"))+". Ist der Verkauf wieder ein Thema? Dann mache ich Ihnen gerne eine aktuelle Schätzung, gratis."+VK_GRUSS;
+    if(k==="auftrag1") return G+"Haben Sie den Auftrag erhalten? Gibt es einen Punkt, der für Sie noch nicht stimmt?"+VK_GRUSS;
+    if(k==="auftrag2") return G+"Was hält Sie im Moment noch ab? Sagen Sie es mir ruhig direkt, dann finden wir eine Lösung oder lassen es sein."+VK_GRUSS;
+    if(k==="bericht") return G+"Ihr Bericht zu dieser Woche:\n\nAnfragen: [Zahl]\nBesichtigungen: [Zahl]\nRückmeldungen: [Was gefällt, was fehlt]\nNächste Woche: [Termine, nächste Schritte]\nVon Ihnen brauche ich: [nichts oder ein Entscheid]\n\nSchönes Wochenende\nHaris Savran, Eigenhand";
+    if(k==="empfehlung") return G+"Herzliche Gratulation zum Verkauf!\n\nKennen Sie jemanden, der in nächster Zeit auch verkaufen möchte? Diese Zeilen können Sie einfach weiterleiten:\n\n«Wir haben mit Eigenhand verkauft, zum Festpreis statt mit Provision. Falls ihr auch verkaufen möchtet: Haris Savran, 078 752 81 77, eigenhand.ch»\n\nWenn Sie zwei Minuten haben, freue ich mich auch über eine ehrliche Google-Bewertung: [Link]"+VK_GRUSS;
+    if(k==="selbst1") return G+"Konnten Sie die Hinweise zu Ihrem Inserat schon brauchen? Wenn Sie möchten, schätze ich "+o+" gratis. Und falls Sie alles selbst machen, wünsche ich Ihnen viel Erfolg."+VK_GRUSS;
+    var e=VK_EINWAND.filter(function(x){ return "e_"+x.k===k; })[0]; if(!e) return "";
+    var r=eiRange(l), mid=r[1]?round10k((r[0]+r[1])/2):1000000;
+    return G+e.a.replace("{preis}","CHF "+eiFmt(mid)).replace("{prov}","CHF "+eiFmt(mid*0.025))+VK_GRUSS;
+  }
+  function openMsg(id){
+    var l=leadById(id); if(!l) return; VK_LEAD=l;
+    var d=dran(l), k=d?d.k:"frage"; if(k==="schaetzung"){ closeLead(); $("l_id").value=l.id; openEi(); return; }
+    $("m_titel").textContent=l.name||"Ohne Namen"; $("m_unter").textContent=[l.art,l.gemeinde,l.fl?l.fl+" m²":"",statLabel(l.status)].filter(Boolean).join(", ");
+    $("m_grund").value=l.grund||""; $("m_zeit").value=l.zeit||""; $("m_ent").value=l.entscheider||"";
+    $("m_was").innerHTML='<optgroup label="Nächste Nachricht">'+Object.keys(VK_SCHRITTE).filter(function(x){ return x!=="schaetzung"; }).map(function(x){ return '<option value="'+x+'">'+esc(VK_SCHRITTE[x].t)+'</option>'; }).join("")+'</optgroup><optgroup label="Die Person sagt">'+VK_EINWAND.map(function(x){ return '<option value="e_'+x.k+'">«'+esc(x.s)+'»</option>'; }).join("")+'</optgroup>';
+    $("m_was").value=k; msgSetzen(); $("m_info").textContent=""; closeLead(); $("msgOvl").classList.add("open");
+  }
+  function msgLead(){ return Object.assign({},VK_LEAD,{grund:$("m_grund").value.trim(),zeit:$("m_zeit").value.trim(),entscheider:$("m_ent").value.trim()}); }
+  function msgSetzen(){
+    VK_WAHL=$("m_was").value; var s=VK_SCHRITTE[VK_WAHL]||VK_EINWAND.filter(function(x){ return "e_"+x.k===VK_WAHL; })[0]||{};
+    $("m_tipp").textContent=s.tipp||""; $("m_text").value=vkText(VK_WAHL,msgLead());
+  }
+  function waLink(tel,txt){ var t=String(tel||"").replace(/[^0-9+]/g,"").replace(/^\+/,"").replace(/^00/,"").replace(/^0/,"41"); return "https://wa.me/"+(t.length>=10?t:"")+"?text="+encodeURIComponent(txt); }
+  function msgSpeichern(felder, notiz){
+    var l=msgLead(), row=Object.assign({grund:l.grund||null,zeit:l.zeit||null,entscheider:l.entscheider||null},felder);
+    if(notiz) row.notes=((VK_LEAD.notes||"")+"\n"+new Date().toLocaleDateString("de-CH")+": "+notiz).trim();
+    return SB.from("leads").update(row).eq("id",VK_LEAD.id).then(function(res){
+      if(res.error){ $("m_info").textContent="Speichern fehlgeschlagen: "+res.error.message; return false; }
+      $("msgOvl").classList.remove("open"); return loadLeads().then(function(){ return true; });
+    });
+  }
+  $("m_was").addEventListener("change", msgSetzen);
+  ["m_grund","m_zeit"].forEach(function(i){ $(i).addEventListener("change", function(){ if(VK_WAHL==="antwort"||VK_WAHL==="wert") msgSetzen(); }); });
+  $("msgX").addEventListener("click", function(){ $("msgOvl").classList.remove("open"); });
+  $("msgOvl").addEventListener("click", function(e){ if(e.target===this) this.classList.remove("open"); });
+  $("m_wa").addEventListener("click", function(){ window.open(waLink(VK_LEAD.tel,$("m_text").value),"_blank","noopener"); });
+  $("m_mail").addEventListener("click", function(){ window.location.href="mailto:"+encodeURIComponent(VK_LEAD.email||"")+"?subject="+encodeURIComponent("Ihr Verkauf"+(VK_LEAD.gemeinde?" in "+VK_LEAD.gemeinde:""))+"&body="+encodeURIComponent($("m_text").value); });
+  $("m_copy").addEventListener("click", function(){ copyText($("m_text").value,$("m_copy")); });
+  $("m_ok").addEventListener("click", function(){
+    var s=VK_SCHRITTE[VK_WAHL], e=!s, p;
+    if(VK_WAHL==="e_nein") p=Object.assign(plan("ende",0),{status:"verloren"});
+    else if(e) p=plan(istSelbst(VK_LEAD)&&(VK_LEAD.status||"neu")==="neu"?"frage":(VK_LEAD.status==="offerte"?"auftrag2":"frage"),2);
+    else p=plan(s.dann[0],s.dann[1]);
+    p.letzter_kontakt=new Date().toISOString();
+    if((VK_LEAD.status||"neu")==="neu"&&!p.status) p.status="kontaktiert";
+    msgSpeichern(p, (e?"Antwort auf «"+VK_EINWAND.filter(function(x){ return "e_"+x.k===VK_WAHL; })[0].s+"»":s.t)+" gesendet");
+  });
+  $("m_spaeter").addEventListener("click", function(){ var d=dran(VK_LEAD); msgSpeichern(plan(d?d.k:"frage",1)); });
+  $("m_nein").addEventListener("click", function(){ msgSpeichern(Object.assign(plan("ende",0),{status:"verloren"}),"Kein Interesse, nicht mehr melden"); });
+  $("m_schaetz").addEventListener("click", function(){ var id=VK_LEAD.id; msgSpeichern(plan("schaetzung",0)).then(function(ok){ if(ok){ $("l_id").value=id; openEi(); } }); });
+  $("m_ja").addEventListener("click", function(){ var id=VK_LEAD.id; msgSpeichern({}).then(function(ok){ if(ok){ $("l_id").value=id; $("l_abBtn").click(); } }); });
+  $("l_msgBtn").addEventListener("click", function(){ var id=$("l_id").value; if(id) openMsg(id); });
 
   function buildAuftrag(){
     var p=abPkg($("ab_pak").value);

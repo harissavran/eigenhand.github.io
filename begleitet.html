@@ -121,6 +121,13 @@ details.opt-mehr .fgrid{margin-top:8px}
 .mw th,.mw td{text-align:left;padding:14px 10px 14px 0;border-bottom:1px solid var(--line);font-weight:500;white-space:nowrap}
 .mw thead th{font-size:14.5px;font-weight:600;color:var(--muted);border-bottom:2px solid var(--ink)}
 .mw .p{font-weight:800;color:var(--green)}
+.brief{margin:18px 0 34px;background:#fff;border:1px solid var(--line);border-radius:4px 18px 18px 18px;padding:20px 22px 16px}
+.mw .brief p{font-size:16px;line-height:1.5;color:var(--ink)}.mw .brief p+p{margin-top:10px}
+.brief figcaption{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:16px;padding-top:11px}
+.fertig ol{margin:12px 0 0;padding-left:22px;font-size:16.5px;line-height:1.55;color:var(--muted)}.fertig li{padding:3px 0}
+.fertig ol+p{margin-top:12px}
+.fertig h3{font-size:19px;letter-spacing:-.02em;margin:26px 0 0}
+.fertig video{display:block;width:100%;border-radius:14px;margin-top:12px;background:#123D2F}
 .mw .kl{font-size:13.5px}
 .zus h3{font-size:22px;font-weight:800;letter-spacing:-.025em;line-height:1.2;margin:0 0 8px}
 .zus p+h3{margin-top:34px}
@@ -183,8 +190,12 @@ details.opt-mehr .fgrid{margin-top:8px}
     <h2 id="f_titel">Danke.</h2>
     <p class="was" id="f_was"></p>
     <p id="f_text"></p>
-    <p>Tipp: Schicken Sie zwei, drei Fotos und das Baujahr mit. Dann wird die Preisschätzung genauer.</p>
+    <h3>Damit die Zahl stimmt</h3>
+    <ol><li>Welches Baujahr, und was wurde in den letzten Jahren erneuert?</li><li>Warum möchten Sie verkaufen, und bis wann?</li><li>Zwei, drei Handyfotos, wenn Sie gerade welche haben</li></ol>
+    <p id="f_wie"></p>
     <p id="f_nochmal" class="hidden">WhatsApp hat sich nicht geöffnet? <a id="f_walink" href="#" target="_blank" rel="noopener">Nochmals öffnen</a> oder <a href="#" id="f_mailweg">lieber per E-Mail senden</a>.</p>
+    <h3>In der Zwischenzeit: Eigenhand in 80 Sekunden</h3>
+    <video controls playsinline preload="none" poster="img/video-poster.jpg?v=3"><source src="video/eigenhand-erklaert.mp4?v=3" type="video/mp4"><track kind="captions" src="video/eigenhand-erklaert.vtt?v=3" srclang="de" label="Deutsch"></video>
     <p><a href="index.html">Zur Startseite</a></p>
   </div>
   </div>
@@ -250,6 +261,13 @@ details.opt-mehr .fgrid{margin-top:8px}
     <div class="zus">
       <h3>Jeden Freitag wissen Sie, was läuft.</h3>
       <p>Sobald Ihr Inserat online ist, schreiben wir Ihnen jede Woche: wie viele Anfragen und Besichtigungen es gab, was die Interessenten gesagt haben und was wir als Nächstes tun.</p>
+      <figure class="brief">
+        <p>Guten Tag Frau Muster</p>
+        <p>Diese Woche: 9 Anfragen, 4 Besichtigungen. Die Küche gefällt, zweimal wurde nach einem zweiten Parkplatz gefragt.</p>
+        <p>Ein Paar kommt am Dienstag nochmals und klärt bis dann die Finanzierung. Von Ihnen brauche ich nur eine Antwort: Wäre eine Übergabe schon im Juni möglich?</p>
+        <p>Schönes Wochenende<br>Haris Savran</p>
+        <figcaption>So sieht ein Freitagsbericht aus. Beispiel mit erfundenen Angaben.</figcaption>
+      </figure>
       <h3>Höchstens drei Verkäufe gleichzeitig.</h3>
       <p>So bleibt genug Zeit für Ihre Anfragen und Besichtigungen. Sind alle drei Plätze besetzt, sagen wir Ihnen, ab wann wir starten können.</p>
     </div>
@@ -299,6 +317,7 @@ details.opt-mehr .fgrid{margin-top:8px}
     $("f_was").textContent = "Preisschätzung für " + objekt() + ", " + flaeche() + " m² in " + v("ort");
     $("f_text").textContent = wa ? "Ihre Nachricht steht in WhatsApp bereit. Sobald Sie sie gesendet haben, antwortet Haris Savran innert 24 Stunden, Montag bis Samstag."
                                  : "Ihre Anfrage ist bei uns. Haris Savran antwortet innert 24 Stunden, Montag bis Samstag.";
+    $("f_wie").textContent = wa ? "Schreiben Sie es einfach gleich in WhatsApp dazu." : "Antworten Sie dafür einfach auf unsere Bestätigung per E-Mail.";
     $("f_nochmal").classList.toggle("hidden", !wa); if (link) $("f_walink").href = link;
     $("tf").classList.add("hidden"); $("kopf").classList.add("hidden"); $("fertig").classList.remove("hidden");
     window.scrollTo({ top: 0 }); $("fertig").focus({ preventScroll: true });
