@@ -151,7 +151,7 @@
     var idx = order.indexOf(O.status); if (O.status === "verkauft") idx = 5;
     var steps = [
       ["Objekt erfasst", "Ihre Angaben und Fotos sind bei uns."],
-      ["Exposé in Arbeit", "Wir bearbeiten Ihre Fotos und erstellen Exposé und Objekt-Website. Innert 2 Werktagen erhalten Sie den Link zur Vorschau."],
+      ["Exposé in Arbeit", "Wir bearbeiten Ihre Fotos und erstellen Exposé und Objekt-Website. Innert 24 Stunden (Montag bis Samstag) erhalten Sie den Link zur Vorschau."],
       ["Ihre Freigabe", isBegleitet() ? "Sie prüfen die Vorschau und geben das Inserat frei. Zu bezahlen ist jetzt nichts, die CHF 4'500 werden erst am Tag der Beurkundung fällig." : "Sie prüfen die Vorschau, geben frei und bezahlen " + betrag() + "."],
       isBegleitet() ? ["Letzte Prüfung", "Wir prüfen Fotos, Texte, Angaben und Preis ein letztes Mal."] : ["Zahlung", "Direkt nach der Freigabe per QR-Code mit Ihrer Banking-App."],
       isBegleitet() ? ["Veröffentlichung", "Ihr Inserat geht innert 2 Werktagen nach Ihrer Freigabe online."] : ["Prüfung und Veröffentlichung", "Nach Zahlungseingang prüfen wir Fotos, Texte, Angaben und Preis. Ihr Inserat geht innert 2 Werktagen online."],
