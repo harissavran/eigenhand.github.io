@@ -338,26 +338,47 @@ table.who thead th+th{text-align:center}
 @media(max-width:720px){table.who{min-width:0;table-layout:fixed;font-size:14px}table.who th,table.who td{padding:11px 8px}table.who th:first-child{width:40%}table.who td.c{white-space:normal}table.who .tg{font-size:12.5px;border-radius:8px;line-height:1.35}}
 
 /* Vergleich */
-.vgl-tat{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.vgl-tat .btn{display:flex;align-items:center;justify-content:center;min-height:56px;padding:12px 26px;font-size:17px}
 .btn.rand{background:transparent;color:var(--green-d);box-shadow:inset 0 0 0 2px var(--green)}
 .btn.rand:hover{background:var(--mint-bg)}
 .pk .unten a,.kopf ul a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.vgl{width:100%;border-collapse:collapse;margin-top:42px;font-size:17px;table-layout:fixed}
-.vgl th,.vgl td{padding:19px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);line-height:1.4}
-.vgl thead th{font-size:19px;font-weight:800;letter-spacing:-.02em;border-bottom:2px solid var(--ink);padding-top:14px}
-.vgl thead td{border-bottom:2px solid var(--ink)}
-.vgl th,.vgl td{overflow-wrap:break-word;hyphens:manual}
-.vgl tbody th{font-weight:600;color:var(--muted);font-size:16px;width:24%}
-.vgl .geld th{padding-top:28px}
-.vgl .geld td{font-size:23px;font-weight:800;letter-spacing:-.025em;padding-top:24px;padding-bottom:24px}
-.vgl .geld small{display:block;font-size:14px;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:3px}
-.vgl .eh{background:var(--mint-bg)}
-.vgl thead .eh{background:var(--green-d);color:#fff;border-bottom-color:var(--green-d);border-radius:12px 12px 0 0}
-.vgl .geld .eh{color:var(--green)}
-.vgl tbody tr:last-child .eh{border-radius:0 0 12px 12px;border-bottom-color:transparent}
-.vgl .nein{color:var(--warn);font-weight:600}
-.vgl .ja{font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.geld{list-style:none;margin:44px 0 0;padding:0;display:grid;gap:22px}
+.geld li{display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px;align-items:center}
+.geld div>b{display:block;font-size:16px;font-weight:700}
+.geld strong{display:block;white-space:nowrap;font-size:31px;font-weight:800;letter-spacing:-.035em;line-height:1.15;color:var(--green)}
+.geld small{display:block;font-size:14.5px;line-height:1.35;color:var(--muted);margin-top:2px}
+.geld .mk strong{color:var(--warn)}
+.geld p{display:flex;height:78px;border-radius:8px;overflow:hidden;margin:0}
+.geld i{flex:none;background:var(--green-d)}
+.geld span{flex:1;display:flex;align-items:center;gap:.36em;padding:0 22px;background:var(--mint);color:var(--green-d);font-size:19px;font-weight:600;white-space:nowrap}
+.geld span b{font-size:30px;font-weight:800;letter-spacing:-.035em}
+.geld .mk span{background:var(--warn);color:#fff}
+.duelle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:54px;margin-top:64px}
+.duelle>div{display:flex;flex-direction:column}
+.duelle h3{font-size:25px;letter-spacing:-.028em;line-height:1.2}
+.duelle .btn{display:flex;align-items:center;justify-content:center;min-height:56px;padding:12px 22px;font-size:17px;margin-top:24px}
+.duelle table{flex:1}
+.vgl{width:100%;border-collapse:collapse;margin-top:20px;font-size:16.5px;table-layout:fixed}
+.vgl th,.vgl td{padding:13px 14px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line);line-height:1.38;overflow-wrap:break-word}
+.vgl thead th{font-size:15.5px;font-weight:800;letter-spacing:-.01em;line-height:1.25;vertical-align:bottom}
+.vgl tbody th{font-weight:600;padding-left:0}
+.vgl .eh{background:var(--mint-bg);font-weight:700;color:var(--green-d)}
+.vgl thead .eh{background:var(--green-d);color:#fff;border-bottom-color:var(--green-d);border-radius:10px 10px 0 0;vertical-align:middle}
+.vgl tbody tr:last-child .eh{border-radius:0 0 10px 10px;border-bottom-color:transparent}
+.vgl .nein{color:var(--warn);font-weight:700}
+.vgl .je,.paar td+td{color:var(--muted)}
+.vgl .summe th,.vgl .summe td{font-size:20px;font-weight:800;letter-spacing:-.025em;padding-top:18px;padding-bottom:18px}
+.vgl .summe .eh{color:var(--green)}.vgl .summe .nein{color:var(--warn)}
+#vergleich .h2 span{display:inline-block}
+.haken thead td,.haken tbody th{width:48%}
+.haken .summe td{padding-left:2px;padding-right:2px;white-space:nowrap}
+.haken td,.haken thead th{text-align:center}
+.haken td .ic{width:23px;height:23px;margin:0;vertical-align:middle;color:var(--muted2)}
+.haken .eh .ic{color:var(--green);stroke-width:3.2}
+.haken .je{font-size:14.5px}
+.paar .eh{width:52%}
+.paar .eh div{display:flex;gap:10px}
+.paar .eh .ic{color:var(--green)}
 .fussnote{font-size:13.5px;line-height:1.55;color:var(--muted2);margin-top:18px;max-width:820px}
 
 /* Portale */
@@ -365,13 +386,16 @@ table.who thead th+th{text-align:center}
 .portale .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 70px;align-items:center}
 .portale .h2{color:var(--mint)}
 .portale p{font-size:18.5px;line-height:1.6;color:#D3E0D9;margin-top:18px}
-.portale table{width:100%;border-collapse:collapse;font-size:17px}
-.portale th,.portale td{padding:16px 14px 16px 0;text-align:left;border-bottom:1px solid rgba(255,255,255,.2);line-height:1.35;vertical-align:top}
-.portale thead th{font-size:15.5px;font-weight:600;color:#D3E0D9}
-.portale tbody th{font-weight:800;font-size:18px}
-.portale .eh{color:var(--mint);font-weight:700;white-space:nowrap}
-.portale .eh .ic{width:19px;height:19px;color:var(--mint);vertical-align:-4px;margin-right:7px}
-.portale .fussnote{grid-column:1/-1;font-size:13.5px;margin-top:6px;color:#B9CCC2}.portale .fussnote a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.beleg{background:#fff;color:var(--ink);border-radius:6px;padding:30px 32px 26px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.beleg h3{font-size:25px;letter-spacing:-.03em;line-height:1.15}
+.portale .beleg p{font-size:15.5px;color:var(--muted);margin-top:4px}
+.beleg dl{margin:18px 0 0;border-top:1px solid var(--line)}
+.beleg dl div{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid var(--line);font-size:16.5px;line-height:1.35}
+.beleg dd{margin:0;font-weight:700;color:var(--green);white-space:nowrap}
+.beleg dl .total{border-bottom:0;border-top:2px solid var(--ink);margin-top:-1px;padding-top:16px;align-items:baseline;font-size:20px;font-weight:800}
+.beleg .total dd{font-size:36px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--ink)}
+.portale .beleg .und{margin-top:8px;color:var(--ink);font-weight:600}
+.portale .fussnote{grid-column:1/-1;font-size:13.5px;margin-top:6px;color:#B9CCC2}
 
 /* Verkaufsgründe */
 .grund{background:#fff;border-bottom:1px solid var(--line)}
@@ -388,7 +412,7 @@ table.who thead th+th{text-align:center}
 .sorgen dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:10px 60px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .sorgen dt{font-size:22px;font-weight:800;letter-spacing:-.025em;line-height:1.25}
 .sorgen dd{margin:0;font-size:17px;line-height:1.55;color:var(--muted)}
-.sorgen dd a,.pk li a,.vgl td a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.sorgen dd a,.pk li a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
 /* Haris */
 .ich{background:var(--green-d);color:#fff}
@@ -430,7 +454,7 @@ table.who thead th+th{text-align:center}
 @media(max-width:760px){
   .grund .wrap{grid-template-columns:minmax(0,1fr);gap:10px;padding-top:26px;padding-bottom:14px}.grund h2{max-width:none;font-size:22px}.grund ul{grid-template-columns:minmax(0,1fr)}.grund li{border-left:0;border-top:1px solid var(--line)}.grund a{padding:13px 0;font-size:18px}
   .sorgen dl{margin-top:26px}.sorgen dl div{grid-template-columns:minmax(0,1fr);padding:20px 0}.sorgen dt{font-size:20px}.sorgen dd{font-size:16.5px}
-  .portale table{font-size:15px}.portale th,.portale td{padding:14px 10px 14px 0}.portale tbody th{font-size:15.5px}.portale thead th{font-size:14px}.portale p{font-size:17px}.portale .fussnote{font-size:13px}
+  .portale p{font-size:17px}.beleg{padding:24px 20px 22px}.beleg h3{font-size:22px}.beleg dl div{font-size:16px}.portale .fussnote{font-size:13px}
   .wa-fab{display:none}
   .leiste{position:fixed;left:0;right:0;bottom:0;z-index:80;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.97);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s ease;visibility:hidden}
   .leiste.an{transform:none;visibility:visible}
@@ -455,6 +479,13 @@ table.who thead th+th{text-align:center}
   .zeit li::before{left:-10px;top:3px}
   .zeit .chf{margin-top:12px;font-size:26px}
 }
+@media(max-width:940px){
+  .duelle{grid-template-columns:minmax(0,1fr);gap:50px;margin-top:52px}
+  .geld{margin-top:34px;gap:26px}
+  .geld li{grid-template-columns:minmax(0,1fr);gap:10px}
+  .geld p{height:62px}
+  .geld span{padding:0 14px;font-size:16px}.geld span b{font-size:23px}
+}
 @media(max-width:860px){
   .grund .wrap{grid-template-columns:minmax(0,1fr);gap:14px}.grund h2{max-width:none}
   .pakete{grid-template-columns:1fr}
@@ -474,18 +505,18 @@ table.who thead th+th{text-align:center}
   footer .row{padding-left:16px;padding-right:16px}
   .live .tat .btn{width:100%}
   .live .tat span{max-width:none}
-  /* Tabelle: Zeilentitel über die Zellen, drei Spalten bleiben sichtbar */
-  .vgl{font-size:14.5px;margin-top:30px}
-  .vgl-tat .btn{width:100%}
-  .vgl th,.vgl td{hyphens:auto}
-  .vgl thead td{display:none}
-  .vgl thead tr,.vgl tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-  .vgl tbody th{grid-column:1/-1;width:auto;border:0;padding:16px 0 5px;font-size:14.5px}
-  .vgl td,.vgl thead th{padding:8px 9px 13px}
-  .vgl thead th{font-size:16px;padding:11px 9px}
-  .vgl .geld td{font-size:17px;padding:8px 9px 14px}
-  .vgl .geld small{font-size:13px}
-  .vgl tbody tr:last-child .eh{border-radius:0 0 10px 10px}
+  .vgl{font-size:15px}
+  .vgl th,.vgl td{padding:12px 9px}
+  .vgl thead th{font-size:14px}
+  .haken thead td,.haken tbody th{width:44%}
+  .vgl .summe th,.vgl .summe td{font-size:17px}.haken .summe td{font-size:16px}
+  .haken .je{font-size:13.5px}
+  .paar .eh div{gap:7px}
+}
+@media(max-width:374px){
+  .geld span{padding:0 10px;font-size:14.5px}.geld span b{font-size:20px}
+  .vgl{font-size:14px}.vgl th,.vgl td{padding:11px 6px}.vgl thead th{font-size:12.5px}
+  .haken thead td,.haken tbody th{width:40%}.haken .summe td{font-size:14.5px}
 }
 </style>
 </head>
@@ -674,41 +705,71 @@ table.who thead th+th{text-align:center}
   <div class="wrap">
     <div>
       <h2 class="h2">Portale kosten jede Woche. Wir nicht.</h2>
-      <p>Wer selbst auf Homegate und ImmoScout24 inseriert, zahlt bis CHF&nbsp;448 pro Woche, auch wenn niemand kauft. Bei uns zahlen Sie das Inserat nicht extra. Es bleibt online, bis verkauft ist.</p>
+      <p>Bei uns zahlen Sie einmal. Ihr Inserat bleibt auf Homegate, ImmoScout24, Comparis und tutti, bis verkauft ist. Wir schreiben es, stellen es ein und verbessern es, wenn sich zu wenige melden.</p>
+      <p>Wer allein inseriert, zahlt nur für Homegate und ImmoScout24 bis CHF&nbsp;448 pro Woche. Auch in den Wochen, in denen niemand anruft.</p>
     </div>
-    <table>
-      <thead><tr><td></td><th scope="col">Selbst inserieren</th><th scope="col">Mit Eigenhand</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Homegate</th><td>bis CHF&nbsp;199.95 pro Woche</td><td class="eh"><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg>Dabei</td></tr>
-        <tr><th scope="row">ImmoScout24</th><td>bis CHF&nbsp;249 pro Woche</td><td class="eh"><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg>Dabei</td></tr>
-        <tr><th scope="row">Comparis</th><td>Gratis, Sie erfassen es selbst</td><td class="eh"><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg>Dabei</td></tr>
-        <tr><th scope="row">tutti</th><td>Gratis, Sie erfassen es selbst</td><td class="eh"><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg>Dabei</td></tr>
-      </tbody>
-    </table>
-    <p class="fussnote">Preise für Private am 26. Dezember 2026, je nach Paket und Ort auch günstiger: <a href="https://www.homegate.ch/c/de/lp/unsere-inserat-pakete" target="_blank" rel="noopener">Preise Homegate</a>, <a href="https://www.immoscout24.ch/c/de/lp/unsere-inserat-pakete" target="_blank" rel="noopener">Preise ImmoScout24</a>.</p>
+    <div class="beleg">
+      <h3>Ihre Rechnung nach 20&nbsp;Wochen</h3>
+      <p>Paket «Selbst verkaufen»</p>
+      <dl>
+        <div><dt>Homegate, 20&nbsp;Wochen</dt><dd>dabei</dd></div>
+        <div><dt>ImmoScout24, 20&nbsp;Wochen</dt><dd>dabei</dd></div>
+        <div><dt>Comparis, tutti und weitere</dt><dd>dabei</dd></div>
+        <div><dt>Preisschätzung und Exposé</dt><dd>dabei</dd></div>
+        <div><dt>Bearbeitete Fotos, eigene Objekt-Website</dt><dd>dabei</dd></div>
+        <div><dt>Verlängerungen</dt><dd>CHF&nbsp;0</dd></div>
+        <div class="total"><dt>Total</dt><dd>CHF&nbsp;1'290</dd></div>
+      </dl>
+      <p class="und">Nach 40&nbsp;Wochen steht hier dasselbe.</p>
+    </div>
+    <p class="fussnote">CHF&nbsp;448: teuerste Variante für Private laut den Preisseiten von Homegate und ImmoScout24 am 26. Dezember 2026, je nach Paket und Ort auch günstiger.</p>
   </div>
 </section>
 
 <section class="band" id="vergleich">
   <div class="wrap">
-    <h2 class="h2">Allein ist mühsam. Ein Makler ist teuer.</h2>
-    <p class="lead">Eigenhand nimmt Ihnen die Arbeit ab und verlangt dafür keine Prozente. Gerechnet für eine Wohnung zu CHF&nbsp;1&nbsp;Million.</p>
-    <table class="vgl">
-      <thead><tr><td></td><th scope="col">Allein</th><th scope="col">Makler</th><th scope="col" class="eh">Eigenhand</th></tr></thead>
-      <tbody>
-        <tr class="geld"><th scope="row">Was kostet es?</th><td>bis CHF&nbsp;448<small>pro Woche, nur für die Portale</small></td><td class="nein">CHF&nbsp;20'000 bis 30'000<small>2 bis 3&nbsp;% vom Verkaufspreis</small></td><td class="eh">CHF&nbsp;1'290<small>oder CHF&nbsp;5'400, wenn wir alles übernehmen</small></td></tr>
-        <tr><th scope="row">Und wenn es länger dauert?</th><td class="nein">Die Portale kosten jede Woche weiter</td><td>Meist inbegriffen</td><td class="eh ja">Nichts extra, bis verkauft ist</td></tr>
-        <tr><th scope="row">Wer findet den richtigen Preis?</th><td class="nein">Sie. 3&nbsp;% zu tief sind CHF&nbsp;30'000 weniger</td><td>Der Makler</td><td class="eh ja">Wir, anhand echter Verkäufe. Sie entscheiden</td></tr>
-        <tr><th scope="row">Wer macht Exposé und Bilder?</th><td class="nein">Sie</td><td>Der Makler</td><td class="eh ja">Wir</td></tr>
-        <tr><th scope="row">Wer führt die Besichtigungen?</th><td>Sie</td><td>Der Makler</td><td class="eh ja">Sie, oder wir mit «Begleitet»</td></tr>
-        <tr><th scope="row">Wer hilft bei Käuferprüfung und Notar?</th><td class="nein">Sie organisieren alles selbst</td><td>Der Makler</td><td class="eh ja">Unsere <a href="verkaufsmappe.html">Verkaufsmappe</a>, oder wir mit «Begleitet»</td></tr>
-      </tbody>
-    </table>
-    <div class="vgl-tat">
-      <a class="btn x-start" href="objekt-erfassen.html">Exposé gratis erstellen</a>
-      <a class="btn rand x-start" href="begleitet.html">Preisschätzung gratis anfordern</a>
+    <h2 class="h2"><span>CHF&nbsp;25'000 für den Makler.</span> <span>Oder CHF&nbsp;5'400 für dieselbe Arbeit.</span></h2>
+    <p class="lead">Gerechnet für eine Wohnung zu CHF&nbsp;1&nbsp;Million. Unser Preis bleibt gleich, auch wenn Ihr Zuhause mehr wert ist.</p>
+    <ul class="geld">
+      <li class="mk"><div><b>Makler</b><strong>CHF&nbsp;25'000</strong><small>2,5&nbsp;% vom Verkaufspreis</small></div><p><span style="width:100%">Geht an den Makler</span></p></li>
+      <li><div><b>Eigenhand «Begleitet»</b><strong>CHF&nbsp;5'400</strong><small>Wir übernehmen den ganzen Verkauf</small></div><p><i style="width:21.6%"></i><span><b>CHF&nbsp;19'600</b> bleiben Ihnen</span></p></li>
+      <li><div><b>Eigenhand «Selbst verkaufen»</b><strong>CHF&nbsp;1'290</strong><small>Exposé und Inserate von uns, Besichtigungen von Ihnen</small></div><p><i style="width:5.16%"></i><span><b>CHF&nbsp;23'710</b> bleiben Ihnen</span></p></li>
+    </ul>
+    <div class="duelle">
+      <div>
+        <h3>Sie dachten an einen Makler?</h3>
+        <table class="vgl haken">
+          <thead><tr><td></td><th scope="col" class="eh">Eigenhand «Begleitet»</th><th scope="col">Makler mit Provision</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Preisschätzung, Fotos und Exposé</th><td class="eh"><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg><span class="sr">Ja</span></td><td><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg><span class="sr">Ja</span></td></tr>
+            <tr><th scope="row">Homegate, ImmoScout24 und weitere Portale</th><td class="eh"><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg><span class="sr">Ja</span></td><td><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg><span class="sr">Ja</span></td></tr>
+            <tr><th scope="row">Alle Anfragen und Besichtigungen</th><td class="eh"><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg><span class="sr">Ja</span></td><td><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg><span class="sr">Ja</span></td></tr>
+            <tr><th scope="row">Verhandeln, Käufer prüfen, Notariat vorbereiten</th><td class="eh"><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg><span class="sr">Ja</span></td><td><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg><span class="sr">Ja</span></td></tr>
+            <tr><th scope="row">Preis bleibt gleich, auch wenn Sie teurer verkaufen</th><td class="eh"><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg><span class="sr">Ja</span></td><td class="nein">Nein</td></tr>
+            <tr><th scope="row">Bericht jeden Freitag</th><td class="eh"><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg><span class="sr">Ja</span></td><td class="je">je nach Makler</td></tr>
+            <tr><th scope="row">Höchstens drei Verkäufe gleichzeitig</th><td class="eh"><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg><span class="sr">Ja</span></td><td class="je">je nach Makler</td></tr>
+            <tr class="summe"><th scope="row">Das zahlen Sie</th><td class="eh">CHF&nbsp;5'400</td><td class="nein">CHF&nbsp;25'000</td></tr>
+          </tbody>
+        </table>
+        <a class="btn x-start" href="begleitet.html">Preisschätzung gratis anfordern</a>
+      </div>
+      <div>
+        <h3>Sie dachten, Sie machen es allein?</h3>
+        <table class="vgl paar">
+          <thead><tr><th scope="col" class="eh">Selbst verkaufen mit Eigenhand</th><th scope="col">Ganz allein</th></tr></thead>
+          <tbody>
+            <tr><td class="eh"><div><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg><span>Gratis Preisschätzung, bevor Sie etwas zahlen</span></div></td><td>Preis selbst herausfinden. 3&nbsp;% zu tief sind CHF&nbsp;30'000 weniger</td></tr>
+            <tr><td class="eh"><div><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg><span>Exposé innert 24&nbsp;Stunden, Sie geben nur noch frei</span></div></td><td>Abende mit Text, Bildern und Formularen</td></tr>
+            <tr><td class="eh"><div><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg><span>Portale dabei, bis verkauft ist</span></div></td><td>Jede Woche weiterzahlen</td></tr>
+            <tr><td class="eh"><div><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg><span>Fertige Antworten und ein Käufer-Check</span></div></td><td>Jede Antwort selbst schreiben und hoffen, dass die Bank des Käufers Ja sagt</td></tr>
+            <tr><td class="eh"><div><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg><span>Zu viel? Wir übernehmen, und die CHF&nbsp;1'290 rechnen wir an</span></div></td><td>Zu viel? Nochmals von vorne, mit einem Makler</td></tr>
+            <tr class="summe"><td class="eh">CHF&nbsp;1'290, einmal</td><td class="nein">Offen, bis verkauft ist</td></tr>
+          </tbody>
+        </table>
+        <a class="btn rand x-start" href="objekt-erfassen.html">Exposé gratis erstellen</a>
+      </div>
     </div>
-    <p class="fussnote">Richtwerte, Stand Dezember 2026. Maklerprovisionen liegen in der Schweiz üblicherweise bei 2 bis 3&nbsp;%. Portalkosten: Homegate und ImmoScout24 zusammen, teuerste Variante für Private, je nach Paket und Ort auch günstiger.</p>
+    <p class="fussnote">Beispiel, Stand Dezember 2026. Maklerprovisionen liegen in der Schweiz üblicherweise bei 2 bis 3&nbsp;%, hier gerechnet mit 2,5&nbsp;%. «Begleitet» gibt es im Grossraum Zürich: CHF&nbsp;900 beim Unterschreiben, CHF&nbsp;4'500 beim Notar. 24&nbsp;Stunden gelten von Montag bis Samstag.</p>
     <details class="mehr" id="rechner">
       <summary>Nettoerlös mit Hypothek und Steuern genau nachrechnen</summary>
 <div class="calc">
