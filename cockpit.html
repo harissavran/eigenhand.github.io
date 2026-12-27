@@ -76,6 +76,38 @@ main.wrap{padding-top:28px;padding-bottom:80px}
 .mrow{display:flex;gap:8px;flex-wrap:wrap}
 .mrow+.mrow{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.bz-zeit{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.bz-zeit button{border:0;background:#fff;padding:9px 14px;font-weight:600;font-size:14px;color:var(--muted);border-left:1px solid var(--line)}
+.bz-zeit button:first-child{border-left:0}.bz-zeit button[aria-pressed=true]{background:var(--green-d);color:#fff}
+.bz-stufen{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:18px}
+.bz-stufen div{padding:18px 18px 16px;border-left:1px solid var(--line)}.bz-stufen div:first-child{border-left:0;background:var(--green-d);color:#fff}
+.bz-stufen b{display:block;font-size:34px;letter-spacing:-.04em;line-height:1.05}.bz-stufen span{display:block;font-size:14px;font-weight:600;line-height:1.3;margin-top:5px}
+.bz-stufen small{display:block;font-size:13px;color:var(--muted2);margin-top:3px}.bz-stufen div:first-child small{color:#C9DAD1}
+.bz-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px}
+#bz_inhalt .card{margin-bottom:18px}.bz-g .card{margin-bottom:0!important;min-width:0}
+#bz_inhalt h3,.bz-links summary{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.bz-links summary{cursor:pointer}
+.bz-kopf{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.bz-kopf select{width:auto;max-width:100%;padding:8px 10px;font-size:14px}
+.bz-tage{display:flex;align-items:flex-end;gap:2px;height:150px;border-bottom:1px solid var(--line);margin-top:26px}
+.bz-tage button{flex:1;min-width:0;height:100%;border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.bz-tage i{display:block;width:100%;max-width:46px;background:var(--green);border-radius:4px 4px 0 0;min-height:0}
+.bz-tage button:hover i,.bz-tage button:focus-visible i{background:var(--green-d)}
+.bz-tage em{font-style:normal;font-size:13px;font-weight:700;margin-bottom:3px}
+.bz-achse{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted2);margin-top:6px}
+.bz-info{font-size:14px;color:var(--muted);min-height:21px;margin-top:8px}
+.bz-t{width:100%;border-collapse:collapse;font-size:14.5px}
+.bz-t th{font-size:12.5px;font-weight:600;color:var(--muted2);text-align:left;padding:0 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:bottom}
+.bz-t td{padding:9px 8px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word;hyphens:auto;line-height:1.35}
+.bz-t .z{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-right:0;padding-left:8px}
+.bz-t tr:last-child td{border-bottom:0}.bz-t small{display:block;color:var(--muted2);font-size:12.5px}
+.bz-l{display:grid;gap:11px}.bz-l div{font-size:14.5px}.bz-l p{display:flex;justify-content:space-between;gap:12px;margin-bottom:4px}
+.bz-l p b{white-space:nowrap}.bz-l i{display:block;height:9px;border-radius:4px;background:var(--mint-bg);overflow:hidden}.bz-l i::before{content:"";display:block;height:100%;width:var(--w);background:var(--green);border-radius:4px}
+.bz-w{border-top:1px solid var(--line);padding:11px 0;display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 18px;font-size:14.5px;line-height:1.5}
+.bz-w:first-of-type{border-top:0}.bz-w small{display:block;color:var(--muted2);font-size:13px}.bz-w b{color:var(--green)}
+.bz-a{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+.bz-a code{font-size:13.5px;overflow-wrap:anywhere}
+@media(max-width:860px){.bz-t{font-size:14px}.bz-g{grid-template-columns:minmax(0,1fr)}.bz-stufen{grid-template-columns:repeat(2,minmax(0,1fr))}.bz-stufen div{border-top:1px solid var(--line)}.bz-stufen div:first-child{grid-column:1/-1;border-top:0}.bz-stufen div:nth-child(even){border-left:0}.bz-w,.bz-a{grid-template-columns:minmax(0,1fr)}.bz-a{gap:4px;padding:12px 0}.bz-a button{justify-self:start}}
 .pipeline{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 .pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--muted);display:inline-flex;gap:7px;align-items:center}
 .pill.active{border-color:var(--green);background:var(--mint-bg);color:var(--green-d)}
@@ -451,6 +483,7 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
   <div class="wrap">
     <nav class="tabs" id="tabs">
       <button data-v="crm" class="active">Verkaufen</button>
+      <button data-v="besucher">Besucher</button>
       <button data-v="calc">Preisrechner</button>
       <button data-v="expose">Exposé</button>
       <button data-v="abschluss">Abschluss</button>
@@ -484,6 +517,23 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
       <button class="btn sec sm" id="exportCsv">CSV-Export</button>
     </div>
     <div id="leadList"><div class="empty">Lade Leads ...</div></div>
+  </section>
+
+  <!-- Besucher -->
+  <section class="view" id="v-besucher">
+    <div class="vhead">
+      <div><h2>Besucher</h2><p class="muted" id="bz_stand">Wer auf eigenhand.ch war, woher und was geklickt wurde. Ohne Namen.</p></div>
+      <div class="bz-zeit" id="bz_zeit" role="group" aria-label="Zeitraum">
+        <button type="button" data-t="1">Heute</button><button type="button" data-t="7" aria-pressed="true">7 Tage</button><button type="button" data-t="30">30 Tage</button><button type="button" data-t="90">90 Tage</button>
+      </div>
+    </div>
+    <div id="bz_inhalt"><div class="empty">Lade Besuche ...</div></div>
+    <details class="card bz-links">
+      <summary>Links für Werbung und Profile</summary>
+      <p class="muted" style="margin:8px 0 14px">Benutze überall den passenden Link. Dann steht unter «Woher sie kommen», was wirklich Leute bringt.</p>
+      <div id="bz_links"></div>
+      <p class="tiny" style="margin-top:12px">Deine eigenen Besuche werden nicht gezählt, sobald du dich auf einem Gerät einmal im Cockpit angemeldet hast.</p>
+    </details>
   </section>
 
   <!-- Preisrechner -->
@@ -1091,7 +1141,7 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
 
   /* ---------- Auth ---------- */
   function showLogin(msg){ $("app").classList.add("hidden"); $("gate").classList.remove("hidden"); if(msg){ $("loginMsg").textContent=msg; } setTimeout(function(){ try{$("loginEmail").focus();}catch(e){} },80); }
-  function openApp(){ $("gate").classList.add("hidden"); $("app").classList.remove("hidden"); renderStatic(); loadLeads(); startPolling(); showAccount();
+  function openApp(){ try{ localStorage.setItem("eh_nicht_zaehlen","1"); }catch(e){} $("gate").classList.add("hidden"); $("app").classList.remove("hidden"); renderStatic(); loadLeads(); startPolling(); showAccount();
     if(/^#ehimport/.test(location.hash) || /[?&]i=\d/.test(location.search)) history.replaceState(null,"",location.pathname);
     if(PENDING_IMPORT){ var pd=PENDING_IMPORT; PENDING_IMPORT=null; setTimeout(function(){ applyImport(pd); },200); } }
   function showAccount(){
@@ -1156,6 +1206,67 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
     Array.prototype.forEach.call(document.querySelectorAll(".view"), function(v){ v.classList.toggle("active", v.id==="v-"+b.dataset.v); });
     window.scrollTo(0,0);
   });
+
+  /* ---------- Besucher (Quelle: ck_besucher.js) ---------- */
+  var BZ_TAGE=7, BZ=null, BZ_SEITE="", BZ_KSEITE="index";
+  var BZ_NAMEN={index:"Startseite",begleitet:"Begleitet","objekt-erfassen":"Exposé erstellen",verkaufsmappe:"Verkaufsmappe",ratgeber:"Ratgeber",kaufen:"Kaufen",objekte:"Online-Objekte","foto-anleitung":"Foto-Anleitung",
+    "haus-geerbt-verkaufen":"Haus geerbt","haus-im-alter-verkaufen":"Haus im Alter","haus-bei-trennung-verkaufen":"Trennung","neues-zuhause-altes-verkaufen":"Umzug","404":"Seite nicht gefunden"};
+  var BZ_WOHER={direkt:"Direkt oder unbekannt",intern:"Direkt oder unbekannt",google:"Google-Suche","google-anzeige":"Google-Anzeige","google-profil":"Google-Profil",facebook:"Facebook",instagram:"Instagram","meta-anzeige":"Meta-Anzeige",
+    flyer:"Flyer",marketplace:"Marketplace",whatsapp:"WhatsApp",mail:"E-Mail","andere-suche":"Andere Suchmaschine","ki-suche":"ChatGPT und andere KI"};
+  var BZ_LINKS=[["Instagram-Profil","instagram"],["Facebook-Seite","facebook"],["Google-Profil","google-profil"],["Marketplace-Nachricht","marketplace"],["E-Mail","mail"],["Meta-Anzeige","meta-anzeige"],["Google-Anzeige","google-anzeige"],["Flyer","flyer"]];
+  function bzOrt(x){ x=x.replace(/ue/g,"ü").replace(/oe/g,"ö").replace(/ae/g,"ä"); return x.split("-").map(function(w){ return w.charAt(0).toUpperCase()+w.slice(1); }).join("-"); }
+  function bzSeite(s){ if(BZ_NAMEN[s]) return BZ_NAMEN[s]; var m=/^immobilie-(verkaufen|kaufen)-(.+)$/.exec(s||""); return m ? (m[1]==="kaufen"?"Kaufen in ":"Verkaufen in ")+bzOrt(m[2]) : (s||""); }
+  function bzWoher(q){ return BZ_WOHER[q]||q; }
+  function bzTag(iso){ var p=iso.split("-"); return (+p[2])+"."+(+p[1])+"."; }
+  function bzDauer(s){ return s==null ? "" : s<60 ? s+" Sek." : Math.round(s/60)+" Min."; }
+  function bzLade(){
+    var bis=new Date(), von=new Date(); von.setDate(von.getDate()-BZ_TAGE+1);
+    function d(x){ return x.toLocaleDateString("sv-SE",{timeZone:"Europe/Zurich"}); }
+    return SB.rpc("besuche_bericht",{p_von:d(von),p_bis:d(bis)}).then(function(res){
+      if(res.error){ $("bz_inhalt").innerHTML='<div class="empty">Laden fehlgeschlagen: '+esc(res.error.message)+'</div>'; return; }
+      BZ=res.data; $("bz_stand").textContent="Stand "+new Date().toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit"})+". Wer an zwei Tagen kommt, zählt zweimal.";
+      bzZeige();
+    });
+  }
+  function bzZeige(){
+    var s=BZ.summe, n=s.leute;
+    if(!n){ $("bz_inhalt").innerHTML='<div class="empty">In dieser Zeit war noch niemand auf der Website.<br>Schick jemandem den Link oder poste ihn, dann erscheint der Besuch hier nach wenigen Sekunden.</div>'; return; }
+    function p(x){ return Math.round(x/n*100)+" % der Leute"; }
+    var h='<div class="bz-stufen"><div><b>'+n+'</b><span>'+(n===1?"Person":"Leute")+' auf der Website</span><small>'+s.handy+' am Handy, '+s.seiten+' Seiten angeschaut</small></div>'+
+      [["rechner","Rechner benutzt"],["begonnen","Formular begonnen"],["kontakt","WhatsApp, Telefon oder E-Mail angetippt"],["gesendet","Formular abgeschickt"]].map(function(x){ return '<div><b>'+s[x[0]]+'</b><span>'+x[1]+'</span><small>'+p(s[x[0]])+'</small></div>'; }).join("")+'</div>';
+    if(BZ.tage.length>1){
+      var max=Math.max.apply(null,BZ.tage.map(function(t){ return t.leute; }))||1, viele=BZ.tage.length>14;
+      h+='<div class="card"><h3>Leute pro Tag</h3><div class="bz-tage" id="bz_tage">'+BZ.tage.map(function(t){
+        return '<button type="button" data-i="'+bzTag(t.tag)+': '+t.leute+(t.leute===1?" Person":" Leute")+', davon '+t.kontakt+' mit Kontakt" aria-label="'+bzTag(t.tag)+' '+t.leute+' Leute">'+((!viele&&t.leute)||t.leute===max?'<em>'+t.leute+'</em>':'')+'<i style="height:'+Math.round(t.leute/max*118)+'px"></i></button>'; }).join("")+
+        '</div><div class="bz-achse"><span>'+bzTag(BZ.tage[0].tag)+'</span><span>'+bzTag(BZ.tage[BZ.tage.length-1].tag)+'</span></div><p class="bz-info" id="bz_info" role="status">Tippe auf einen Balken für Details.</p></div>';
+    }
+    h+='<div class="bz-g"><div class="card"><div class="bz-kopf"><h3>Woher sie kommen</h3></div><table class="bz-t"><thead><tr><th>Quelle</th><th class="z">Leute</th><th class="z">mit Kontakt</th></tr></thead><tbody>'+
+      BZ.quellen.map(function(q){ return '<tr><td>'+esc(bzWoher(q.quelle))+'</td><td class="z">'+q.leute+'</td><td class="z">'+q.kontakt+'</td></tr>'; }).join("")+'</tbody></table></div>'+
+      '<div class="card"><div class="bz-kopf"><h3>Welche Seiten sie anschauen</h3></div><table class="bz-t"><thead><tr><th>Seite</th><th class="z">Leute</th><th class="z">gelesen</th><th class="z">Zeit</th></tr></thead><tbody>'+
+      BZ.seiten.slice(0,12).map(function(x){ return '<tr><td>'+esc(bzSeite(x.seite))+'</td><td class="z">'+x.leute+'</td><td class="z">'+(x.tiefe==null?"":x.tiefe+" %")+'</td><td class="z">'+bzDauer(x.sek)+'</td></tr>'; }).join("")+'</tbody></table></div></div>';
+    var ks=[], gs=[]; BZ.klicks.forEach(function(k){ if(ks.indexOf(k.seite)<0) ks.push(k.seite); }); BZ.gelesen.forEach(function(g){ if(gs.indexOf(g.seite)<0) gs.push(g.seite); });
+    if(BZ_SEITE&&ks.indexOf(BZ_SEITE)<0) BZ_SEITE=""; if(gs.indexOf(BZ_KSEITE)<0) BZ_KSEITE=gs.indexOf("index")>-1?"index":(gs[0]||"");
+    function wahl(id,l,v,alle){ return l.length?'<select id="'+id+'" aria-label="Seite wählen">'+(alle?'<option value="">Alle Seiten</option>':'')+l.map(function(x){ return '<option value="'+esc(x)+'"'+(x===v?" selected":"")+'>'+esc(bzSeite(x))+'</option>'; }).join("")+'</select>':""; }
+    h+='<div class="card"><div class="bz-kopf"><h3>Was sie anklicken</h3>'+wahl("bz_ks",ks,BZ_SEITE,true)+'</div><div id="bz_klicks"></div></div>';
+    h+='<div class="card"><div class="bz-kopf"><h3>Wie weit sie lesen</h3>'+wahl("bz_gs",gs,BZ_KSEITE,false)+'</div><div id="bz_gelesen"></div></div>';
+    h+='<div class="card"><h3 style="margin-bottom:8px">Die letzten Besuche</h3>'+BZ.letzte.slice(0,15).map(function(l){
+      var weg=[], alt=""; (l.weg||[]).forEach(function(w){ if(w.seite!==alt||w.art==="seite"){ if(w.seite!==alt) weg.push(esc(bzSeite(w.seite))); alt=w.seite; }
+        if(w.art==="klick"&&/^(WhatsApp|Telefon|E-Mail)$/.test(w.ziel||"")) weg.push("<b>"+esc(w.ziel)+" angetippt</b>"); else if(w.art==="aktion") weg.push("<b>"+esc(w.was)+"</b>"); else if(w.art==="klick"&&/^(aufgeklappt|Video|Knopf|Sprung auf der Seite)$/.test(w.ziel||"")) weg.push("«"+esc(w.was)+"»"); });
+      var t=new Date(l.erst); return '<div class="bz-w"><div>'+t.toLocaleDateString("de-CH",{day:"numeric",month:"numeric"})+' '+t.toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit"})+'<small>'+esc(l.geraet||"")+', '+esc(bzWoher(l.quelle))+'</small></div><div>'+weg.slice(0,16).join(", dann ")+(weg.length>16?" und weiter":"")+'</div></div>'; }).join("")+'</div>';
+    $("bz_inhalt").innerHTML=h; bzKlicks(); bzGelesen();
+  }
+  function bzKlicks(){ var l=BZ.klicks.filter(function(k){ return !BZ_SEITE||k.seite===BZ_SEITE; }).slice(0,25);
+    $("bz_klicks").innerHTML=l.length?'<table class="bz-t"><thead><tr><th>Knopf oder Link</th><th>Wo auf der Seite</th><th class="z">Leute</th><th class="z">Klicks</th></tr></thead><tbody>'+l.map(function(k){
+      var z=/^(Knopf|Video|aufgeklappt)$/.test(k.ziel||"")||!k.ziel?(k.ziel==="aufgeklappt"?"aufgeklappt":""):k.ziel==="Sprung auf der Seite"?"springt auf der Seite":"führt zu "+bzSeite(k.ziel);
+      return '<tr><td>'+esc(k.was)+(z?'<small>'+esc(z)+'</small>':'')+'</td><td>'+esc(k.abschnitt||"")+(BZ_SEITE?'':'<small>'+esc(bzSeite(k.seite))+'</small>')+'</td><td class="z">'+k.leute+'</td><td class="z">'+k.klicks+'</td></tr>'; }).join("")+'</tbody></table>':'<p class="muted">Noch keine Klicks.</p>'; }
+  function bzGelesen(){ var l=BZ.gelesen.filter(function(g){ return g.seite===BZ_KSEITE; }), max=Math.max.apply(null,l.map(function(g){ return g.leute; }).concat([1]));
+    $("bz_gelesen").innerHTML=l.length?'<div class="bz-l">'+l.map(function(g){ var p=Math.round(g.leute/max*100); return '<div><p><span>'+esc(g.name)+'</span><b>'+g.leute+(g.leute===1?" Person":" Leute")+'</b></p><i style="--w:'+p+'%"></i></div>'; }).join("")+'</div>':'<p class="muted">Noch keine Angaben. Sie kommen, sobald jemand die Seite wieder verlässt.</p>'; }
+  $("bz_zeit").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; BZ_TAGE=+b.dataset.t; Array.prototype.forEach.call(this.children,function(x){ x.setAttribute("aria-pressed",x===b); }); bzLade(); });
+  $("bz_inhalt").addEventListener("change",function(e){ if(e.target.id==="bz_ks"){ BZ_SEITE=e.target.value; bzKlicks(); } if(e.target.id==="bz_gs"){ BZ_KSEITE=e.target.value; bzGelesen(); } });
+  ["click","mouseover","focusin"].forEach(function(ev){ $("bz_inhalt").addEventListener(ev,function(e){ var b=e.target.closest(".bz-tage button"); if(b) $("bz_info").textContent=b.dataset.i; }); });
+  $("bz_links").innerHTML=BZ_LINKS.map(function(l){ var u="https://eigenhand.ch/?von="+l[1]; return '<div class="bz-a"><span>'+l[0]+'</span><code>'+u+'</code><button type="button" class="btn sec sm" data-u="'+u+'">Kopieren</button></div>'; }).join("");
+  $("bz_links").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; navigator.clipboard.writeText(b.dataset.u).then(function(){ b.textContent="Kopiert"; setTimeout(function(){ b.textContent="Kopieren"; },1500); }); });
+  $("tabs").addEventListener("click",function(e){ var b=e.target.closest("button"); if(b&&b.dataset.v==="besucher") bzLade(); });
 
   /* ---------- Leads: load & CRUD ---------- */
   function loadLeads(){

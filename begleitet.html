@@ -157,7 +157,7 @@ details.opt-mehr .fgrid{margin-top:8px}
   </div>
   <div class="er">
   <div>
-  <form id="tf" class="card" novalidate>
+  <form id="tf" class="card" data-zaehl="Begleitet" novalidate>
     <div class="hp" aria-hidden="true"><label>Bitte leer lassen <input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
     <fieldset class="frage"><legend>Was dürfen wir verkaufen?</legend>
       <div class="wahl drei">
@@ -334,7 +334,7 @@ details.opt-mehr .fgrid{margin-top:8px}
      ["email", wa || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("email"))]].forEach(function(p){
       $(p[0]).closest(".f").classList.toggle("bad", !p[1]); if (!p[1]) erst = erst || $(p[0]); });
     if (erst) { erst.focus(); erst.scrollIntoView({ block: "center" }); return; }
-    if (wa) { var link = "https://wa.me/41787528177?text=" + encodeURIComponent(nachricht()); window.open(link, "_blank", "noopener"); fertig(true, link); return; }
+    if (wa) { var link = "https://wa.me/41787528177?text=" + encodeURIComponent(nachricht()); window.open(link, "_blank", "noopener"); if(window.ehZaehl) ehZaehl("WhatsApp geöffnet: Begleitet", "WhatsApp"); fertig(true, link); return; }
     if ($("hp").value) { fertig(false); return; }
     btn.disabled = true; btn.textContent = "Wird gesendet …"; $("m_send").classList.add("hidden");
     var id = EH.uuid(), art = wahl("art");
@@ -344,11 +344,12 @@ details.opt-mehr .fgrid{margin-top:8px}
     var ml = EH.mail({ name: v("name"), email: v("email"), objektart: art, gemeinde: v("ort"), flaeche: String(flaeche()), zimmer: v("zi"), paket: "Begleitet" }, "Neue Anfrage Begleitet: " + art + ", " + v("ort"));
     Promise.all([db, ml]).then(function(r){
       btn.disabled = false; zeige();
-      if (r[0] || r[1]) { fertig(false); return; }
+      if (r[0] || r[1]) { if(window.ehZaehl) ehZaehl("Gesendet: Begleitet"); fertig(false); return; }
       $("m_send").textContent = "Das Senden hat nicht geklappt. Versuchen Sie es nochmals oder wählen Sie WhatsApp."; $("m_send").classList.remove("hidden");
     });
   });
 })();
 </script>
+<script src="/zaehler.js" defer></script>
 </body>
 </html>

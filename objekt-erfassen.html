@@ -90,7 +90,7 @@ details.opt-mehr .fgrid{margin-top:8px}
   <div id="fort"><div class="weg" aria-hidden="true"><i id="sb1" class="an"></i><i id="sb2"></i><i id="sb3"></i></div>
   <p class="wegtext" id="wegtext" role="status">Schritt 1 von 3</p></div>
 
-  <form id="ef" novalidate>
+  <form id="ef" data-zaehl="Exposé" novalidate>
     <div class="hp" aria-hidden="true"><label>Bitte leer lassen <input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
 
     <div class="card" id="s1">
@@ -409,10 +409,11 @@ details.opt-mehr .fgrid{margin-top:8px}
     try { localStorage.removeItem("eh_entwurf"); } catch(e){}
     $("ef").classList.add("hidden"); $("fort").classList.add("hidden"); $("kopf").classList.add("hidden"); $("er").setAttribute("data-s", "4");
     $("statusLink").href = "freigabe.html?t=" + token;
-    $("done").classList.remove("hidden");
+    $("done").classList.remove("hidden"); if(window.ehZaehl) ehZaehl("Gesendet: Exposé");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 })();
 </script>
+<script src="/zaehler.js" defer></script>
 </body>
 </html>

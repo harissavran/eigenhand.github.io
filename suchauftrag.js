@@ -65,6 +65,7 @@
     });
     function show(t, err){ msg.textContent = t; msg.className = "sa-msg" + (err ? " err" : ""); }
     function done(){
+      if(window.ehZaehl) ehZaehl("Gesendet: Suchauftrag");
       f.querySelector(".sa-fields").style.display = "none";
       show("Danke! Ihr Suchauftrag ist gespeichert. Sie erhalten gleich eine Bestätigung per E-Mail, und wir melden uns, sobald ein passendes Objekt da ist.", false);
       msg.classList.add("ok");

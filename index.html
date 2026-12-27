@@ -939,12 +939,13 @@ table.who thead th+th{text-align:center}
       <h2>Datenschutzerklärung</h2>
       <p>Verantwortlicher: Haris Ata Savran (Eigenhand), 8302 Kloten, info@eigenhand.ch, 078 752 81 77.</p>
       <h3>Welche Daten wir bearbeiten</h3>
-      <p>Kontaktdaten und Angaben zum Objekt, die Sie uns über Formulare, per E-Mail oder Telefon übermitteln, sowie technisch notwendige Nutzungsdaten der Website.</p>
+      <p>Kontaktdaten und Angaben zum Objekt, die Sie uns über Formulare, per E-Mail oder Telefon übermitteln, sowie anonyme Angaben zur Nutzung der Website (siehe «Besuche zählen»).</p>
       <h3>Zweck</h3>
       <p>Bearbeitung Ihrer Anfrage, Kommunikation mit Ihnen, Erbringung unserer Leistungen und Erfüllung gesetzlicher Pflichten.</p>
       <h3>Dienste Dritter</h3>
       <p>Die Website wird über GitHub Pages (GitHub Inc., USA) ausgeliefert. Schriftarten werden von Google Fonts (Google LLC, USA) geladen. Formularanfragen sowie hochgeladene Fotos und Unterlagen werden in einer Datenbank und einem geschützten Speicher bei Supabase (Serverstandort Irland, EU) gespeichert; hochgeladene Dateien sind nur für Eigenhand zugänglich und werden für Exposé und Inserat verwendet und zur Benachrichtigung zusätzlich über den Dienst FormSubmit (USA) an uns übermittelt. Dabei können Daten in die USA übertragen werden. Bestätigungen per E-Mail versenden wir über Brevo (Frankreich, EU). Wenn Sie uns über WhatsApp schreiben, gelten zusätzlich die Datenschutzbestimmungen von WhatsApp (Meta Platforms); auch dabei können Daten in die USA übertragen werden. Wenn Sie das nicht möchten, nutzen Sie bitte E-Mail, Telefon oder das Formular.</p>
       <p>Was Sie im Rechner und im Formular «Exposé gratis erstellen» eintippen, speichert Ihr Browser als Entwurf auf Ihrem Gerät. Wir erhalten diese Angaben erst, wenn Sie das Formular absenden.</p>
+      <p><b>Besuche zählen:</b> Damit wir sehen, welche Seiten nützlich sind, zählen wir Aufrufe, Klicks auf Knöpfe und Links, wie weit eine Seite gelesen wurde und von welcher Website jemand kommt. Das geschieht mit einem eigenen Zähler, ohne Cookies und ohne Werbenetzwerke. Was Sie in ein Formular schreiben, wird dabei nicht erfasst. Ihre IP-Adresse wird nur im Moment des Aufrufs mit einem Zufallswert zu einer Prüfsumme verrechnet und nicht gespeichert. Der Zufallswert wechselt jeden Tag, danach lässt sich ein Besuch keiner Person und keinem Gerät mehr zuordnen. Die Zahlen liegen bei Supabase (Irland, EU) und werden nach 12 Monaten gelöscht. Sendet Ihr Browser «Do Not Track» oder «Global Privacy Control», zählen wir nicht. Sie können das Zählen auf Ihrem Gerät auch <a href="index.html?nicht-zaehlen=1">hier ausschalten</a>.</p>
       <p>Hinterlegen Sie einen Suchauftrag als Kaufinteressent, speichern wir Ihre Suchkriterien und Kontaktangaben, um Sie über passende Objekte zu informieren. Wir geben diese Angaben nicht an Dritte weiter. Sie können den Suchauftrag jederzeit per E-Mail an info@eigenhand.ch löschen lassen.</p>
       <h3>Weitergabe an Dritte</h3>
       <p>Nur soweit für die Leistung nötig, zum Beispiel an Immobilienportale oder beauftragte Fotografen, oder mit Ihrer Einwilligung.</p>
@@ -1171,7 +1172,7 @@ function sendLead(fields, subject){
     btn.disabled = true; btn.textContent = "Wird gesendet …";
     var fields = {}; new FormData(f).forEach(function(v, k){ fields[k] = v; });
     sendLead(fields, "Eigenhand-Anfrage: Gratis Verkaufs-Check").then(function(){
-      btn.textContent = "Gesendet";
+      btn.textContent = "Gesendet"; if(window.ehZaehl) ehZaehl("Gesendet: Verkaufs-Check");
       msg.textContent = "Danke. Eine Bestätigung ist unterwegs in Ihr Postfach. Die persönliche Antwort folgt innert 24 Stunden (Montag bis Samstag).";
       msg.style.color = "var(--green)";
     }).catch(function(){
@@ -1256,6 +1257,7 @@ function sendLead(fields, subject){
         '<p class="klein" style="margin-top:0">Wir melden uns nur zu dieser Anfrage. <a href="#datenschutz">Datenschutz</a></p></form></div>'+
       '<div class="weiter"><a href="objekt-erfassen.html" class="x-start">Exposé gratis erstellen</a><a href="begleitet.html" class="x-start">Lieber verkaufen lassen</a><button type="button" id="bw_zurueck">Angaben ändern</button></div>';
     el("rk_ein").hidden = true; el("bw_result").hidden = false;
+    if(window.ehZaehl) ehZaehl("Rechner benutzt");
     var top = el("bewertung").getBoundingClientRect().top;
     if(top < 70 || top > innerHeight*0.4) window.scrollTo({ top: Math.max(0, scrollY+top-84), behavior: "smooth" });
     el("bw_zurueck").addEventListener("click", function(){ el("bw_result").hidden = true; el("rk_ein").hidden = false; });
@@ -1270,6 +1272,7 @@ function sendLead(fields, subject){
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ msg.textContent="Diese E-Mail-Adresse ist nicht vollständig."; el("bw_email").focus(); return; }
     msg.textContent=""; btn.disabled=true; btn.textContent="Wird gesendet …";
     sendLead(Object.assign({ name:name, email:email, hp_field:el("bw_web").value }, last), "Neue Online-Bewertung (Lead)").then(function(){
+      if(window.ehZaehl) ehZaehl("Gesendet: Preisspanne");
       el("bw_lead").innerHTML = '<div class="gut" role="status"><b>Danke, '+esc1(name.split(" ")[0])+'.</b>Ihre Preisspanne kommt innert 24 Stunden per E-Mail. Wenn Sie möchten, schauen Sie sich jetzt schon Ihr Exposé an.</div>'+
         '<a class="btn block x-start" style="margin-top:12px;display:flex;align-items:center;justify-content:center" href="objekt-erfassen.html">Exposé gratis erstellen</a>';
     }, function(){
@@ -1411,5 +1414,6 @@ function openVideo(){var m=document.getElementById('vidModal'),v=document.getEle
 function closeVideo(){var m=document.getElementById('vidModal'),v=document.getElementById('vidEl');v.pause();m.classList.remove('open');document.body.style.overflow='';}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('vidModal').classList.contains('open'))closeVideo();});
 </script>
+<script src="/zaehler.js" defer></script>
 </body>
 </html>
