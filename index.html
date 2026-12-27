@@ -31,6 +31,9 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ist ein Verkauf ohne Makler erlaubt und sicher?","acceptedAnswer":{"@type":"Answer","text":"Ja. Eigentümer dürfen selbst verkaufen. Den Kaufvertrag erstellt und beurkundet in der Schweiz immer ein Notariat, mit oder ohne Makler. Von uns erhalten Sie die Checkliste mit allen Unterlagen."}},{"@type":"Question","name":"Wie viel Zeit brauche ich, wenn ich selbst verkaufe?","acceptedAnswer":{"@type":"Answer","text":"Meist einige Stunden pro Woche für Anfragen und Besichtigungen. Exposé, Fotobearbeitung und Inserate übernehmen wir. Wird es zu viel, wechseln Sie zu «Begleitet», und wir übernehmen den Rest."}},{"@type":"Question","name":"Muss ich zuerst einen Termin abmachen?","acceptedAnswer":{"@type":"Answer","text":"Nein. Preisschätzung, Fragen und Freigabe laufen schriftlich, über die Website, per WhatsApp oder per E-Mail. Bei «Begleitet» kommen wir vorbei, sobald der Auftrag unterschrieben ist: zuerst für die Fotos, später für die Besichtigungen."}},{"@type":"Question","name":"Wann und wie bezahle ich?","acceptedAnswer":{"@type":"Answer","text":"«Selbst verkaufen»: einmalig CHF 1'290, erst nach Ihrer Freigabe und bevor das Inserat online geht. «Begleitet»: CHF 900, wenn Sie den Auftrag unterschreiben, und CHF 4'500 am Tag der Beurkundung beim Notar. Wird nicht verkauft, entfallen die CHF 4'500. Sie bezahlen per QR-Rechnung mit Ihrer Banking- oder TWINT-App."}},{"@type":"Question","name":"Welche Kosten kommen noch dazu?","acceptedAnswer":{"@type":"Answer","text":"Von uns keine. Portalkosten sind inklusive, es gibt keine Verlängerungsgebühren und kein Abo. Bei jedem Verkauf fallen unabhängig von uns Notar- und Grundbuchgebühren sowie die Grundstückgewinnsteuer an."}},{"@type":"Question","name":"Was, wenn ich selbst einen Käufer finde?","acceptedAnswer":{"@type":"Answer","text":"Bei «Selbst verkaufen» kostet das nichts extra. Bei «Begleitet» verkaufen wir exklusiv: Meldet sich jemand direkt bei Ihnen, geben Sie uns den Kontakt weiter, und wir erledigen den Rest. Der Festpreis bleibt gleich, egal wer den Käufer gefunden hat."}},{"@type":"Question","name":"Was, wenn ich es mir anders überlege?","acceptedAnswer":{"@type":"Answer","text":"Bei «Selbst verkaufen» treten Sie kostenlos zurück, bis Sie das Inserat freigeben. Bei «Begleitet» geht das bis zum Fototermin, die CHF 900 erhalten Sie dann vollständig zurück. Auch später können Sie jederzeit aufhören: Die CHF 900 bleiben dann bei uns. Die CHF 4'500 zahlen Sie nur, wenn Sie innert 12 Monaten an jemanden verkaufen, der sich über uns gemeldet hat. Die Einzelheiten stehen in Ziffer 8 und 9 unserer AGB."}},{"@type":"Question","name":"Für welche Immobilien und Regionen gilt das?","acceptedAnswer":{"@type":"Answer","text":"Für Eigentumswohnungen und Einfamilienhäuser in jeder Preisklasse. Im Grossraum Zürich kommen wir bei «Begleitet» für Fotos und Besichtigungen vorbei. Bei «Selbst verkaufen» spielt der Ort keine Rolle: Sie fotografieren mit unserer Foto-Anleitung, und wir bearbeiten die Bilder professionell. Für Mehrfamilienhäuser und besondere Objekte klären wir im Verkaufs-Check, wie wir am besten helfen."}}]}
 </script>
+<script type="application/ld+json" id="ld-film">
+{"@context":"https://schema.org","@type":"VideoObject","name":"So funktioniert Eigenhand: Immobilie verkaufen zum Festpreis","description":"In 80 Sekunden erklärt: Was ein Makler kostet, was bei Eigenhand immer dabei ist und wie «Begleitet» für CHF 5'400 und «Selbst verkaufen» für CHF 1'290 ablaufen.","thumbnailUrl":"https://eigenhand.ch/img/film-start.jpg","uploadDate":"2026-12-27T18:30:00+01:00","duration":"PT1M23S","contentUrl":"https://eigenhand.ch/video/eigenhand-film.mp4","inLanguage":"de-CH"}
+</script>
 <link rel="stylesheet" href="expose.css">
 <style>
 :root{--bg:#F5F4EF;--surface:#FFFFFF;--ink:#14211C;--muted:#3E4C46;--muted2:#5A675F;--line:#DBD8CF;--green:#1D5B46;--green-d:#123D2F;--mint:#9FE0C3;--mint-bg:#E4EEE8;--warn:#B45233}
@@ -48,15 +51,6 @@ button{font-family:inherit}
 .btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:600}
 .btn.sec:hover{border-color:var(--green)}
 .btn.mint{background:var(--mint);color:var(--green-d)}
-.vidbtn{display:inline-flex;align-items:center;gap:10px;margin-top:14px;background:none;border:0;padding:6px 2px;font:inherit;font-size:16px;font-weight:600;color:#fff;cursor:pointer;opacity:.95}
-.vidbtn[hidden]{display:none}
-.vidbtn:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
-.vidbtn .pl{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--mint);flex:none}
-.vidmodal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;background:rgba(10,24,19,.82);padding:20px}
-.vidmodal.open{display:flex}
-.vidmodal .box{position:relative;width:min(1100px,100%)}
-.vidmodal video{display:block;width:100%;aspect-ratio:16/9;background:#123D2F;border-radius:14px}
-.vidmodal .x{position:absolute;top:-46px;right:0;background:none;border:0;color:#fff;font-size:30px;line-height:1;cursor:pointer;padding:6px 10px}
 .btn.mint:hover{background:#b6ead3}
 .btn.block{display:block;width:100%}
 .btn:focus-visible,.navtoggle:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
@@ -518,6 +512,30 @@ table.who thead th+th{text-align:center}
   .vgl{font-size:14px}.vgl th,.vgl td{padding:11px 6px}.vgl thead th{font-size:12.5px}
   .haken thead td,.haken tbody th{width:40%}.haken .summe td{font-size:14.5px}
 }
+/* Erklaervideo */
+.vidbtn{display:inline-flex;align-items:center;gap:14px;margin-top:14px;background:none;border:0;padding:4px 6px 4px 0;font:inherit;font-size:16px;font-weight:600;color:#fff;cursor:pointer;text-align:left;border-radius:12px}
+.vidbtn[hidden]{display:none}
+.vidbtn .mini{position:relative;flex:none;width:112px;height:63px;border-radius:9px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 8px 22px rgba(0,0,0,.35)}
+.vidbtn .mini img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.vidbtn .mini i{position:absolute;inset:0;margin:auto;width:32px;height:32px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.vidbtn small{display:block;font-size:14px;font-weight:500;opacity:.85}
+.vidbtn:hover .mini img{transform:scale(1.06)}
+.vidbtn:hover b{text-decoration:underline;text-underline-offset:4px}
+.vidmodal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;background:rgba(10,24,19,.88);padding:20px}
+.vidmodal.open{display:flex}
+.vidmodal .box{position:relative;width:min(1240px,100%,calc((100vh - 130px)*16/9))}
+.vidmodal video{display:block;width:100%;aspect-ratio:16/9;background:#F5F4EF;border-radius:14px}
+.vidmodal.hoch{padding:0}
+.vidmodal.hoch .box{width:min(100vw,calc((100vh - 60px)*9/16));width:min(100vw,calc((100dvh - 60px)*9/16));margin-top:52px}
+.vidmodal.hoch video{aspect-ratio:9/16;border-radius:0}
+.vidmodal .x{position:absolute;top:-50px;right:0;width:44px;height:44px;background:none;border:0;color:#fff;font-size:30px;line-height:1;cursor:pointer;padding:0}
+.vidmodal .ziel{position:absolute;display:none;background:transparent;border:0;border-radius:18px;cursor:pointer;left:5.4%;top:63.4%;width:31.4%;height:9.2%}
+.vidmodal.hoch .ziel{left:6%;top:36.4%;width:63.5%;height:6.2%}
+.vidmodal.fertig .ziel{display:block}
+.vidmodal .ziel:hover{background:rgba(159,224,195,.16)}
+.vidmodal .ziel:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.vidbtn .mini img{transition:none}}
+/* Ende Erklaervideo */
 </style>
 </head>
 <body>
@@ -557,7 +575,7 @@ table.who thead th+th{text-align:center}
         <li><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg>Mit uns läuft alles online, per WhatsApp oder E-Mail</li>
         <li><svg class="ic" aria-hidden="true"><use href="#i-ja"/></svg><span>Lieber alles abgeben? <a href="begleitet.html">Wir verkaufen für Sie, für CHF&nbsp;5'400</a></span></li>
       </ul>
-      <button type="button" class="vidbtn" onclick="openVideo()" aria-haspopup="dialog"><span class="pl"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="#123D2F"/></svg></span>Eigenhand in 80 Sekunden erklärt</button>
+      <button type="button" class="vidbtn" onclick="openVideo()" aria-haspopup="dialog"><span class="mini"><img src="img/film-klein.jpg?v=4" width="224" height="126" alt=""><i><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="#123D2F"/></svg></i></span><span><b>So funktioniert Eigenhand</b><small>Video, 80 Sekunden</small></span></button>
       <p class="stern">* 3&nbsp;% Provision bei einem Verkaufspreis von CHF&nbsp;1&nbsp;Million.</p>
     </div>
 
@@ -933,7 +951,7 @@ table.who thead th+th{text-align:center}
       <h3>Handelsregister</h3>
       <p>Einzelunternehmen, noch nicht im Handelsregister eingetragen. In der Schweiz sind Einzelunternehmen erst ab einem Jahresumsatz von CHF 100'000 eintragungspflichtig. Die UID wird hier ergänzt, sobald die Eintragung erfolgt.</p>
       <h3>Haftungsausschluss</h3>
-      <p>Die Inhalte dieser Website werden mit Sorgfalt erstellt. Für Richtigkeit, Vollständigkeit und Aktualität wird keine Gewähr übernommen. Rechenbeispiele und der Ersparnisrechner sind unverbindliche Schätzungen und ersetzen keine Steuer- oder Rechtsberatung. Für Inhalte externer Links sind deren Betreiber verantwortlich.</p>
+      <p>Die Inhalte dieser Website werden mit Sorgfalt erstellt. Für Richtigkeit, Vollständigkeit und Aktualität wird keine Gewähr übernommen. Rechenbeispiele und der Ersparnisrechner sind unverbindliche Schätzungen und ersetzen keine Steuer- oder Rechtsberatung. Für Inhalte externer Links sind deren Betreiber verantwortlich.</p><h3 id="film-quellen">Erklärvideo</h3><p>Bilder, Musik und Geräusche sind eigene Arbeiten. Die Stimme ist mit künstlicher Intelligenz erzeugt. Klavierklänge: <a href="https://archive.org/details/SalamanderGrandPianoV3" target="_blank" rel="noopener">Salamander Grand Piano</a> von Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/deed.de" target="_blank" rel="noopener">CC BY 3.0</a>.</p>
     </div>
     <div id="datenschutz">
       <h2>Datenschutzerklärung</h2>
@@ -1400,19 +1418,40 @@ function sendLead(fields, subject){
   });
 })();
 </script>
-<div class="vidmodal" id="vidModal" role="dialog" aria-modal="true" aria-label="Eigenhand in 80 Sekunden erklärt" onclick="if(event.target===this)closeVideo()">
+<div class="vidmodal" id="vidModal" role="dialog" aria-modal="true" aria-label="So funktioniert Eigenhand, Video" onclick="if(event.target===this)closeVideo()">
   <div class="box">
-    <button type="button" class="x" onclick="closeVideo()" aria-label="Video schliessen">&times;</button>
-    <video id="vidEl" controls playsinline preload="none" poster="img/video-poster.jpg?v=3">
-      <source src="video/eigenhand-erklaert.mp4?v=3" type="video/mp4">
-      <track kind="captions" src="video/eigenhand-erklaert.vtt?v=3" srclang="de" label="Deutsch">
+    <button type="button" class="x" id="vidZu" onclick="closeVideo()" aria-label="Video schliessen">&times;</button>
+    <video id="vidEl" controls playsinline preload="none">
+      <track kind="captions" src="video/eigenhand-film.vtt?v=4" srclang="de" label="Deutsch">
     </video>
+    <button type="button" class="ziel" id="vidZiel" aria-label="Ersparnis gratis berechnen"></button>
   </div>
 </div>
 <script>
-function openVideo(){var m=document.getElementById('vidModal'),v=document.getElementById('vidEl');m.classList.add('open');document.body.style.overflow='hidden';try{var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}}
-function closeVideo(){var m=document.getElementById('vidModal'),v=document.getElementById('vidEl');v.pause();m.classList.remove('open');document.body.style.overflow='';}
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('vidModal').classList.contains('open'))closeVideo();});
+(function(){
+  var m=document.getElementById('vidModal'),v=document.getElementById('vidEl'),z=document.getElementById('vidZiel'),vorher=null,da='';
+  function zaehl(w){if(window.ehZaehl)ehZaehl(w,'Video');}
+  window.openVideo=function(){
+    var h=window.matchMedia('(max-aspect-ratio:3/4)').matches,art=h?'-hoch':'';
+    m.classList.toggle('hoch',h);
+    if(da!==art+'x'){v.poster='img/film-start'+art+'.jpg?v=4';v.src='video/eigenhand-film'+art+'.mp4?v=4';da=art+'x';}
+    vorher=document.activeElement;m.classList.add('open');document.body.style.overflow='hidden';
+    try{var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}
+    document.getElementById('vidZu').focus();zaehl('Video gestartet');
+  };
+  window.closeVideo=function(){v.pause();m.classList.remove('open');document.body.style.overflow='';if(vorher&&vorher.focus)vorher.focus();};
+  /* Der gruene Knopf am Schluss des Films ist wirklich anklickbar */
+  v.addEventListener('timeupdate',function(){
+    m.classList.toggle('fertig',v.currentTime>=79.4);
+    if(v.duration&&v.currentTime>v.duration/2)zaehl('Video halb geschaut');
+    if(v.duration&&v.currentTime>v.duration-4)zaehl('Video fertig geschaut');
+  });
+  z.addEventListener('click',function(){
+    vorher=null;closeVideo();var r=document.getElementById('bewertung');
+    if(r){r.scrollIntoView({behavior:'smooth',block:'center'});var s=r.querySelector('select,input');if(s)setTimeout(function(){s.focus({preventScroll:true});},500);}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))closeVideo();});
+})();
 </script>
 <script src="/zaehler.js" defer></script>
 </body>
