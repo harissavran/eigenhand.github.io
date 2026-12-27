@@ -1212,8 +1212,8 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
   var BZ_NAMEN={index:"Startseite",begleitet:"Begleitet","objekt-erfassen":"Exposé erstellen",verkaufsmappe:"Verkaufsmappe",ratgeber:"Ratgeber",kaufen:"Kaufen",objekte:"Online-Objekte","foto-anleitung":"Foto-Anleitung",
     "haus-geerbt-verkaufen":"Haus geerbt","haus-im-alter-verkaufen":"Haus im Alter","haus-bei-trennung-verkaufen":"Trennung","neues-zuhause-altes-verkaufen":"Umzug","404":"Seite nicht gefunden"};
   var BZ_WOHER={direkt:"Direkt oder unbekannt",intern:"Direkt oder unbekannt",google:"Google-Suche","google-anzeige":"Google-Anzeige","google-profil":"Google-Profil",facebook:"Facebook",instagram:"Instagram","meta-anzeige":"Meta-Anzeige",
-    flyer:"Flyer",marketplace:"Marketplace",whatsapp:"WhatsApp",mail:"E-Mail","andere-suche":"Andere Suchmaschine","ki-suche":"ChatGPT und andere KI"};
-  var BZ_LINKS=[["Instagram-Profil","instagram"],["Facebook-Seite","facebook"],["Google-Profil","google-profil"],["Marketplace-Nachricht","marketplace"],["E-Mail","mail"],["Meta-Anzeige","meta-anzeige"],["Google-Anzeige","google-anzeige"],["Flyer","flyer"]];
+    flyer:"Flyer",marketplace:"Marketplace",whatsapp:"WhatsApp",mail:"E-Mail",nachricht:"Nachricht von dir","bestaetigung":"Bestätigungsmail","andere-suche":"Andere Suchmaschine","ki-suche":"ChatGPT und andere KI"};
+  var BZ_LINKS=[["Instagram-Profil","instagram"],["Facebook-Seite","facebook"],["Google-Profil","google-profil"],["Marketplace-Nachricht","marketplace"],["E-Mail-Signatur","mail"],["Meta-Anzeige","meta-anzeige"],["Google-Anzeige","google-anzeige"],["Flyer","flyer"]];
   function bzOrt(x){ x=x.replace(/ue/g,"ü").replace(/oe/g,"ö").replace(/ae/g,"ä"); return x.split("-").map(function(w){ return w.charAt(0).toUpperCase()+w.slice(1); }).join("-"); }
   function bzSeite(s){ if(BZ_NAMEN[s]) return BZ_NAMEN[s]; var m=/^immobilie-(verkaufen|kaufen)-(.+)$/.exec(s||""); return m ? (m[1]==="kaufen"?"Kaufen in ":"Verkaufen in ")+bzOrt(m[2]) : (s||""); }
   function bzWoher(q){ return BZ_WOHER[q]||q; }
@@ -2690,7 +2690,7 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
 worte+"Darum empfehle ich Ihnen «"+pkName+"» für CHF "+eiFmt(price)+".\n"+
 (bg?"Wir fotografieren, beantworten jede Anfrage, führen alle Besichtigungen und verhandeln. Sie sagen am Schluss Ja oder Nein.":"Sie zeigen "+(/haus/i.test(l.art||"")?"das Haus":/wohnung/i.test(l.art||"")?"die Wohnung":"die Immobilie")+" selbst. Exposé, Bilder, alle Inserate und die Verkaufsmappe kommen von uns.")+"\n\n"+
 (mid?"Das bleibt Ihnen: Ein Makler mit 2,5 % kostet rund CHF "+eiFmt(prov)+". Mit uns bleiben Ihnen rund CHF "+eiFmt(bleibt)+" mehr.\n\n":"")+
-(bg?"Sie zahlen CHF 900 beim Unterschreiben und CHF 4'500 erst am Tag der Beurkundung. Kein Verkauf, keine CHF 4'500.\n\nSoll ich Ihnen den Auftrag unverbindlich zum Durchlesen schicken?":"Sie zahlen erst, wenn Sie Ihr fertiges Exposé gesehen und freigegeben haben. Fotos und Angaben erfassen Sie hier in rund 10 Minuten: https://eigenhand.ch/objekt-erfassen.html\n\nMöchten Sie Ihr Exposé einmal gratis anschauen?")+
+(bg?"Sie zahlen CHF 900 beim Unterschreiben und CHF 4'500 erst am Tag der Beurkundung. Kein Verkauf, keine CHF 4'500.\n\nSoll ich Ihnen den Auftrag unverbindlich zum Durchlesen schicken?":"Sie zahlen erst, wenn Sie Ihr fertiges Exposé gesehen und freigegeben haben. Fotos und Angaben erfassen Sie hier in rund 10 Minuten: https://eigenhand.ch/objekt-erfassen.html?von=nachricht\n\nMöchten Sie Ihr Exposé einmal gratis anschauen?")+
 "\n\nFreundliche Grüsse\nHaris Savran, Eigenhand\neigenhand.ch";
     } else {
       b="Hoi "+fn+"\n\n"+
@@ -2699,7 +2699,7 @@ worte+"Darum empfehle ich Ihnen «"+pkName+"» für CHF "+eiFmt(price)+".\n"+
 worte+"Darum empfehle ich dir «"+pkName+"» für CHF "+eiFmt(price)+".\n"+
 (bg?"Wir fotografieren, beantworten jede Anfrage, führen alle Besichtigungen und verhandeln. Du sagst am Schluss Ja oder Nein.":"Du zeigst "+(/haus/i.test(l.art||"")?"das Haus":/wohnung/i.test(l.art||"")?"die Wohnung":"die Immobilie")+" selbst. Exposé, Bilder, alle Inserate und die Verkaufsmappe kommen von uns.")+"\n\n"+
 (mid?"Das bleibt dir: Ein Makler mit 2,5 % kostet rund CHF "+eiFmt(prov)+". Mit uns bleiben dir rund CHF "+eiFmt(bleibt)+" mehr.\n\n":"")+
-(bg?"Du zahlst CHF 900 beim Unterschreiben und CHF 4'500 erst am Tag der Beurkundung. Kein Verkauf, keine CHF 4'500.\n\nSoll ich dir den Auftrag unverbindlich zum Durchlesen schicken?":"Du zahlst erst, wenn du dein fertiges Exposé gesehen und freigegeben hast. Fotos und Angaben erfasst du hier in rund 10 Minuten: https://eigenhand.ch/objekt-erfassen.html\n\nMöchtest du dein Exposé einmal gratis anschauen?")+
+(bg?"Du zahlst CHF 900 beim Unterschreiben und CHF 4'500 erst am Tag der Beurkundung. Kein Verkauf, keine CHF 4'500.\n\nSoll ich dir den Auftrag unverbindlich zum Durchlesen schicken?":"Du zahlst erst, wenn du dein fertiges Exposé gesehen und freigegeben hast. Fotos und Angaben erfasst du hier in rund 10 Minuten: https://eigenhand.ch/objekt-erfassen.html?von=nachricht\n\nMöchtest du dein Exposé einmal gratis anschauen?")+
 "\n\nLiebe Grüsse\nHaris Savran, Eigenhand\neigenhand.ch";
     }
     $("ei_subj").value=subj; $("ei_body").value=b;
@@ -2863,12 +2863,12 @@ worte+"Darum empfehle ich dir «"+pkName+"» für CHF "+eiFmt(price)+".\n"+
   /* ---------- Nachricht: Text ist fertig, du prüfst und sendest ---------- */
   function vkWert(l){
     var g=((l.grund||"")+" "+(l.notes||"")).toLowerCase(), S="https://eigenhand.ch/";
-    if(/erb/.test(g)) return "Vielleicht hilft Ihnen das am Anfang. Auf dieser Seite steht, wer zustimmen muss und was mit der Steuer passiert:\n"+S+"haus-geerbt-verkaufen.html\n\nSind sich bei Ihnen schon alle einig?";
-    if(/trenn|scheid/.test(g)) return "Vielleicht hilft Ihnen das. Auf dieser Seite steht kurz, wer beim gemeinsamen Zuhause zustimmen muss und welche Wege es gibt:\n"+S+"haus-bei-trennung-verkaufen.html\n\nWissen Sie schon, welcher Weg für Sie beide passt?";
-    if(/zu gross|alter|pension|kinder|treppe|garten/.test(g)) return "Das könnte Ihnen bei der Planung helfen. Auf dieser Seite steht, wann die Grundstückgewinnsteuer aufgeschoben wird und wie Sie genug Zeit für den Umzug einplanen:\n"+S+"haus-im-alter-verkaufen.html\n\nHaben Sie schon etwas Neues in Aussicht?";
-    if(/umzug|umzieh|zieh|neues? (haus|wohnung|zuhause)|gekauft/.test(g)) return "Das könnte Ihnen bei der Planung helfen. Auf dieser Seite steht, wie Sie Verkauf, Hypothek und Umzug aufeinander abstimmen:\n"+S+"neues-zuhause-altes-verkaufen.html\n\nWann ziehen Sie um?";
+    if(/erb/.test(g)) return "Vielleicht hilft Ihnen das am Anfang. Auf dieser Seite steht, wer zustimmen muss und was mit der Steuer passiert:\n"+S+"haus-geerbt-verkaufen.html?von=nachricht\n\nSind sich bei Ihnen schon alle einig?";
+    if(/trenn|scheid/.test(g)) return "Vielleicht hilft Ihnen das. Auf dieser Seite steht kurz, wer beim gemeinsamen Zuhause zustimmen muss und welche Wege es gibt:\n"+S+"haus-bei-trennung-verkaufen.html?von=nachricht\n\nWissen Sie schon, welcher Weg für Sie beide passt?";
+    if(/zu gross|alter|pension|kinder|treppe|garten/.test(g)) return "Das könnte Ihnen bei der Planung helfen. Auf dieser Seite steht, wann die Grundstückgewinnsteuer aufgeschoben wird und wie Sie genug Zeit für den Umzug einplanen:\n"+S+"haus-im-alter-verkaufen.html?von=nachricht\n\nHaben Sie schon etwas Neues in Aussicht?";
+    if(/umzug|umzieh|zieh|neues? (haus|wohnung|zuhause)|gekauft/.test(g)) return "Das könnte Ihnen bei der Planung helfen. Auf dieser Seite steht, wie Sie Verkauf, Hypothek und Umzug aufeinander abstimmen:\n"+S+"neues-zuhause-altes-verkaufen.html?von=nachricht\n\nWann ziehen Sie um?";
     var r=eiRange(l), p=r[1]?Math.round((r[0]+r[1])/2):0;
-    return "Vielleicht hilft Ihnen das bei den Interessenten. Damit sehen Sie in 60 Sekunden, welches Einkommen und wie viel Eigenmittel ein Käufer für Ihr Zuhause ungefähr braucht:\n"+S+"verkaufsmappe.html"+(p?"?preis="+p:"")+"\n\nHaben Sie schon Interessenten?";
+    return "Vielleicht hilft Ihnen das bei den Interessenten. Damit sehen Sie in 60 Sekunden, welches Einkommen und wie viel Eigenmittel ein Käufer für Ihr Zuhause ungefähr braucht:\n"+S+"verkaufsmappe.html?von=nachricht"+(p?"&preis="+p:"")+"\n\nHaben Sie schon Interessenten?";
   }
   function vkText(k,l){
     var n=(l.name||"").trim(), G="Guten Tag"+(n?" "+n:"")+"\n\n", o=objName(l);
