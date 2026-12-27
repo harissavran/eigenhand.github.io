@@ -95,12 +95,20 @@
     teile.forEach(function(s){ io.observe(s); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", beobachte); else beobachte();
+  /* Lebenszeichen, solange die Seite offen und sichtbar ist (für «Jetzt live») */
+  var pulse = 0, zuletzt = Date.now();
+  ["scroll","click","keydown","touchstart","mousemove"].forEach(function(n){ window.addEventListener(n, function(){ zuletzt = Date.now(); }, { passive: true }); });
+  function puls(){
+    if (document.hidden || pulse >= 25 || Date.now() - zuletzt > 180000) return;
+    pulse++; sende({ a: "ende", p: 1, t: tief, d: Math.round((aktiv + (seit ? Date.now() - seit : 0)) / 1000), g: gesehen });
+  }
+  setInterval(puls, 40000);
   var enden = 0;
   function ende(){
     if (seit) { aktiv += Date.now() - seit; seit = 0; }
     if (enden++ > 5) return;
     sende({ a: "ende", t: tief, d: Math.round(aktiv / 1000), g: gesehen });
   }
-  document.addEventListener("visibilitychange", function(){ if (document.hidden) { if (seit) ende(); } else seit = Date.now(); });
+  document.addEventListener("visibilitychange", function(){ if (document.hidden) { if (seit) ende(); } else { seit = zuletzt = Date.now(); puls(); } });
   window.addEventListener("pagehide", function(){ if (seit) ende(); });
 })();

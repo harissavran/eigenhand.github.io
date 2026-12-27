@@ -43,7 +43,7 @@ label.fl{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:va
 .tiny{font-size:12px;color:var(--muted2)}
 
 header{position:sticky;top:0;z-index:20;background:var(--green-d);color:#fff}
-.hbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
 .brand{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:800;color:#fff}
 .brand svg{width:26px;height:26px}
 .brand .sub{font-weight:500;color:#9DB8AC;font-size:13px}
@@ -79,10 +79,16 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offse
 .bz-zeit{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
 .bz-zeit button{border:0;background:#fff;padding:9px 14px;font-weight:600;font-size:14px;color:var(--muted);border-left:1px solid var(--line)}
 .bz-zeit button:first-child{border-left:0}.bz-zeit button[aria-pressed=true]{background:var(--green-d);color:#fff}
+.bz-jetzt{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.bz-jetzt>div{padding:18px;border-left:1px solid var(--line)}.bz-jetzt>div:first-child{border-left:0;background:var(--green-d);color:#fff}
+.bz-jetzt b{display:block;font-size:34px;letter-spacing:-.04em;line-height:1.05}.bz-jetzt span{display:block;font-size:14px;font-weight:600;margin-top:5px}
+.bz-jetzt small{display:block;font-size:13px;line-height:1.45;color:var(--muted2);margin-top:3px}.bz-jetzt>div:first-child small{color:#C9DAD1}
+.bz-jetzt b.an::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--mint);margin-right:10px;vertical-align:5px;animation:bzp 2s ease-in-out infinite}
+@keyframes bzp{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){.bz-jetzt b.an::before{animation:none}}
 .bz-stufen{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:18px}
-.bz-stufen div{padding:18px 18px 16px;border-left:1px solid var(--line)}.bz-stufen div:first-child{border-left:0;background:var(--green-d);color:#fff}
+.bz-stufen div{padding:18px 18px 16px;border-left:1px solid var(--line)}.bz-stufen div:first-child{border-left:0;background:var(--mint-bg);color:var(--green-d)}
 .bz-stufen b{display:block;font-size:34px;letter-spacing:-.04em;line-height:1.05}.bz-stufen span{display:block;font-size:14px;font-weight:600;line-height:1.3;margin-top:5px}
-.bz-stufen small{display:block;font-size:13px;color:var(--muted2);margin-top:3px}.bz-stufen div:first-child small{color:#C9DAD1}
+.bz-stufen small{display:block;font-size:13px;color:var(--muted2);margin-top:3px}
 .bz-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px}
 #bz_inhalt .card{margin-bottom:18px}.bz-g .card{margin-bottom:0!important;min-width:0}
 #bz_inhalt h3,.bz-links summary{font-size:18px;font-weight:800;letter-spacing:-.02em}
@@ -107,7 +113,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offse
 .bz-w:first-of-type{border-top:0}.bz-w small{display:block;color:var(--muted2);font-size:13px}.bz-w b{color:var(--green)}
 .bz-a{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
 .bz-a code{font-size:13.5px;overflow-wrap:anywhere}
-@media(max-width:860px){.bz-t{font-size:14px}.bz-g{grid-template-columns:minmax(0,1fr)}.bz-stufen{grid-template-columns:repeat(2,minmax(0,1fr))}.bz-stufen div{border-top:1px solid var(--line)}.bz-stufen div:first-child{grid-column:1/-1;border-top:0}.bz-stufen div:nth-child(even){border-left:0}.bz-w,.bz-a{grid-template-columns:minmax(0,1fr)}.bz-a{gap:4px;padding:12px 0}.bz-a button{justify-self:start}}
+@media(max-width:860px){.bz-jetzt{grid-template-columns:repeat(3,minmax(0,1fr))}.bz-jetzt>div:first-child{grid-column:1/-1}.bz-jetzt>div:nth-child(2){border-left:0}.bz-jetzt>div{padding:16px 14px}.bz-t{font-size:14px}.bz-g{grid-template-columns:minmax(0,1fr)}.bz-stufen{grid-template-columns:repeat(2,minmax(0,1fr))}.bz-stufen div{border-top:1px solid var(--line)}.bz-stufen div:first-child{grid-column:1/-1;border-top:0}.bz-stufen div:nth-child(even){border-left:0}.bz-w,.bz-a{grid-template-columns:minmax(0,1fr)}.bz-a{gap:4px;padding:12px 0}.bz-a button{justify-self:start}}
 .pipeline{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 .pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--muted);display:inline-flex;gap:7px;align-items:center}
 .pill.active{border-color:var(--green);background:var(--mint-bg);color:var(--green-d)}
@@ -523,6 +529,10 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
   <section class="view" id="v-besucher">
     <div class="vhead">
       <div><h2>Besucher</h2><p class="muted" id="bz_stand">Wer auf eigenhand.ch war, woher und was geklickt wurde. Ohne Namen.</p></div>
+      <button type="button" class="btn sec sm" id="bz_neu">Aktualisieren</button>
+    </div>
+    <div class="bz-jetzt" id="bz_jetzt"></div>
+    <div class="bz-kopf" style="margin:26px 0 12px"><h3 style="font-size:20px">Zeitraum</h3>
       <div class="bz-zeit" id="bz_zeit" role="group" aria-label="Zeitraum">
         <button type="button" data-t="1">Heute</button><button type="button" data-t="7" aria-pressed="true">7 Tage</button><button type="button" data-t="30">30 Tage</button><button type="button" data-t="90">90 Tage</button>
       </div>
@@ -1228,11 +1238,30 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
       bzZeige();
     });
   }
+  /* Jetzt live: wer in den letzten 75 Sekunden ein Zeichen gab und die Seite nicht verlassen hat */
+  var BZ_WOCHE=null, BZ_UHR=0;
+  function bzWoche(){ var b=new Date(), v=new Date(); v.setDate(v.getDate()-7); function d(x){ return x.toLocaleDateString("sv-SE",{timeZone:"Europe/Zurich"}); }
+    return SB.rpc("besuche_bericht",{p_von:d(v),p_bis:d(b)}).then(function(r){ if(!r.error) BZ_WOCHE=r.data.tage; }); }
+  function bzLive(){
+    return SB.from("besuche").select("am,wer,ansicht,art,seite,geraet,was").gte("am",new Date(Date.now()-1200000).toISOString()).order("am",{ascending:true}).then(function(r){
+      if(r.error) return; var a={}, jetzt=Date.now();
+      (r.data||[]).forEach(function(x){ var v=a[x.ansicht]||(a[x.ansicht]={wer:x.wer,seite:x.seite,geraet:x.geraet,start:+new Date(x.am)}); v.am=+new Date(x.am); v.weg=x.art==="ende"&&x.was!=="puls"; });
+      var p={}; Object.keys(a).forEach(function(k){ var v=a[k]; if(!v.weg&&jetzt-v.am<75000&&(!p[v.wer]||p[v.wer].am<v.am)) p[v.wer]=v; });
+      var l=Object.keys(p).map(function(k){ return p[k]; }), t=BZ_WOCHE||[], n=t.length;
+      var vor=t.slice(0,-1); while(vor.length&&!vor[0].leute) vor.shift(); var schnitt=vor.length?vor.reduce(function(s,x){ return s+x.leute; },0)/vor.length:0;
+      $("bz_jetzt").innerHTML='<div><b'+(l.length?' class="an"':'')+'>'+l.length+'</b><span>Jetzt live</span><small>'+(l.length?l.slice(0,4).map(function(v){ var m=Math.floor((jetzt-v.start)/60000); return esc(bzSeite(v.seite))+", "+esc(v.geraet||"")+(m?", seit "+m+" Min.":""); }).join("<br>")+(l.length>4?"<br>und "+(l.length-4)+" weitere":""):"Gerade ist niemand auf der Website.")+'</small></div>'+
+        '<div><b>'+(n?t[n-1].leute:0)+'</b><span>Heute</span><small>seit Mitternacht</small></div><div><b>'+(n>1?t[n-2].leute:0)+'</b><span>Gestern</span><small>ganzer Tag</small></div><div><b>'+(vor.length?String(Math.round(schnitt*10)/10).replace(".",","):"–")+'</b><span>Pro Tag</span><small>'+(vor.length?'Schnitt der letzten 7 Tage':'ab morgen')+'</small></div>';
+    }); }
+  function bzOffen(){ return $("v-besucher").classList.contains("active")&&!document.hidden; }
+  function bzAlles(){ bzWoche().then(bzLive); bzLade(); }
+  setInterval(function(){ if(!bzOffen()) return; BZ_UHR++; (BZ_UHR%4===0?bzWoche():Promise.resolve()).then(bzLive); },15000);
+  document.addEventListener("visibilitychange",function(){ if(bzOffen()) bzWoche().then(bzLive); });
+  $("bz_neu").addEventListener("click",bzAlles);
   function bzZeige(){
     var s=BZ.summe, n=s.leute;
     if(!n){ $("bz_inhalt").innerHTML='<div class="empty">In dieser Zeit war noch niemand auf der Website.<br>Schick jemandem den Link oder poste ihn, dann erscheint der Besuch hier nach wenigen Sekunden.</div>'; return; }
     function p(x){ return Math.round(x/n*100)+" % der Leute"; }
-    var h='<div class="bz-stufen"><div><b>'+n+'</b><span>'+(n===1?"Person":"Leute")+' auf der Website</span><small>'+s.handy+' am Handy, '+s.seiten+' Seiten angeschaut</small></div>'+
+    var h='<div class="bz-stufen"><div><b>'+n+'</b><span>'+(n===1?"Person":"Leute")+(BZ_TAGE===1?' heute':' in '+BZ_TAGE+' Tagen')+'</span><small>'+s.handy+' am Handy, '+s.seiten+' Seiten angeschaut</small></div>'+
       [["rechner","Rechner benutzt"],["begonnen","Formular begonnen"],["kontakt","WhatsApp, Telefon oder E-Mail angetippt"],["gesendet","Formular abgeschickt"]].map(function(x){ return '<div><b>'+s[x[0]]+'</b><span>'+x[1]+'</span><small>'+p(s[x[0]])+'</small></div>'; }).join("")+'</div>';
     if(BZ.tage.length>1){
       var max=Math.max.apply(null,BZ.tage.map(function(t){ return t.leute; }))||1, viele=BZ.tage.length>14;
@@ -1266,7 +1295,7 @@ body.auf-print #auf_doc{position:absolute !important;left:0;top:0;transform:none
   ["click","mouseover","focusin"].forEach(function(ev){ $("bz_inhalt").addEventListener(ev,function(e){ var b=e.target.closest(".bz-tage button"); if(b) $("bz_info").textContent=b.dataset.i; }); });
   $("bz_links").innerHTML=BZ_LINKS.map(function(l){ var u="https://eigenhand.ch/?von="+l[1]; return '<div class="bz-a"><span>'+l[0]+'</span><code>'+u+'</code><button type="button" class="btn sec sm" data-u="'+u+'">Kopieren</button></div>'; }).join("");
   $("bz_links").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; navigator.clipboard.writeText(b.dataset.u).then(function(){ b.textContent="Kopiert"; setTimeout(function(){ b.textContent="Kopieren"; },1500); }); });
-  $("tabs").addEventListener("click",function(e){ var b=e.target.closest("button"); if(b&&b.dataset.v==="besucher") bzLade(); });
+  $("tabs").addEventListener("click",function(e){ var b=e.target.closest("button"); if(b&&b.dataset.v==="besucher") bzAlles(); });
 
   /* ---------- Leads: load & CRUD ---------- */
   function loadLeads(){
