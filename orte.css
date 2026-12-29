@@ -114,3 +114,21 @@ footer a{color:#fff}
 @media(max-width:560px){.vt{font-size:14.5px;table-layout:fixed;hyphens:auto;overflow-wrap:break-word}.vt th{font-size:14px}.vt .gr{font-size:16.5px}.vt td,.vt th{padding-right:8px}}
 @media(max-width:480px){.prices div{flex-wrap:wrap;gap:0 12px}}
 @media(max-width:360px){.calc .row{flex-wrap:wrap;gap:2px 14px}h1{font-size:27px}}
+
+/* Amtliche Preise und Notariat auf den Ortsseiten */
+.ap{width:100%;border-collapse:collapse;margin-top:20px;font-size:16px;line-height:1.4}
+.ap th{text-align:right;font-size:15px;padding:10px 0 10px 14px;border-bottom:2px solid var(--ink);vertical-align:bottom}
+.ap th:first-child{padding-left:0;text-align:left}
+.ap td{text-align:right;padding:12px 0 12px 14px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top;font-variant-numeric:tabular-nums}
+.ap td:first-child{text-align:left;padding-left:0;color:var(--ink);font-weight:600}
+.ap .gr{font-size:20px;font-weight:800;color:var(--green-d);white-space:nowrap}
+.ap .nw{white-space:nowrap}
+.qu{font-size:14px;line-height:1.55;color:var(--muted2);margin-top:14px}
+.qu a,.body a{font-weight:700;color:var(--green-d);text-decoration:underline;text-underline-offset:3px}
+.nt{border-left:4px solid var(--green);padding:2px 0 2px 20px;margin-top:18px;font-size:16.5px;line-height:1.55;color:var(--muted)}
+.nt b{color:var(--ink)}
+.nt a{color:var(--green-d);font-weight:700}
+@media(max-width:560px){.ap{font-size:15px}.ap th{font-size:14px}.ap .gr{font-size:16px;letter-spacing:-.02em}.ap td,.ap th{padding-left:8px}.ap td .nw{display:block}}
+@media(max-width:480px){.calc .row{flex-wrap:wrap;gap:2px 14px}}
+@media(max-width:360px){.ap{font-size:13.5px}.ap th{font-size:12.5px}.ap .gr{font-size:13.5px}.ap td,.ap th{padding-left:6px}}
+/* Ende amtliche Preise */
